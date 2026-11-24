@@ -99,7 +99,7 @@ def check_secrets(files: list[Path]) -> tuple[bool, str]:
 
 
 def check_hygiene(files: list[Path]) -> tuple[bool, str]:
-    rel = [str(p.relative_to(ROOT)) for p in files]
+    rel = [p.relative_to(ROOT).as_posix() for p in files]
     problems = [r for r in rel if r == ".env" or (r.startswith(".env.") and r != ".env.example")]
     problems += [
         r for r in rel if r.lower().endswith(".pdf") and not r.startswith("evaluation/fixtures/")

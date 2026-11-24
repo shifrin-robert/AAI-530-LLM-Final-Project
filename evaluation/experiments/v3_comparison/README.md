@@ -126,6 +126,7 @@ cases.
 | `prompts/robert_v3/`, `prompts/josue_v3/` | Byte-identical copies of the two evaluated files |
 | `run_josue_v3.py` | Harness that ran `josue_v3` (free estimate without `--allow-paid`) |
 | `results/` | The `josue_v3` run (JSON and Markdown, as written by the runner) and its provenance |
+| `results/20261121T200504Z_…_v3_live-v3-x3.*` | PR #1's `josue_v3` benchmark run, byte-identical to `evaluation/results/` at `b0dc869` (moved here because its run ID says `v3`, which now means `robert_v3`) |
 | `audit/` | Revised-rule audit of v2, `robert_v3` and `josue_v3` on the generalization set |
 | `audit/benchmark/` | Re-score of PR #1's `josue_v3` benchmark run and `robert_v3`'s benchmark run |
 | `manifest.json` | Commits, blobs and SHA-256 hashes of every prompt and run compared |
