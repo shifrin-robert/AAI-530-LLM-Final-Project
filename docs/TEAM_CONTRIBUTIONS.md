@@ -8,7 +8,7 @@ Do not list work that was done by an AI tool as personal work; list your review 
 | Team member | Proposed responsibility | Verified contributions (fill in) | Presentation segment (proposed) |
 |---|---|---|---|
 | Robert | Application architecture, integration, repository coordination, technical review | | Introduction: problem, users, architecture, API choice; demo driver |
-| Josue | Prompt engineering, instruction customization, prompt testing | | Prompt customization; prompt v1 vs v2 experiment; Q&A demo segment |
+| Josue | Prompt engineering, instruction customization, prompt testing | Ran the live `gpt-6-luna` evaluations of 2026-11-21 (prompt v1, v2, v2 x 3, and v3 x 3) and checked their failure reasons; proposed a v3 prompt (PR #1, kept for comparison as `josue_v3` in `evaluation/experiments/v3_comparison/`); found and fixed the Windows test failures (UTF-8 file reads, forward-slash paths); reviewed PR #2 (BYOK security, v3 comparison). Written with Claude Code; what was checked, changed and rejected is in `docs/ai_use_log.md` | Prompt customization; prompt v1 vs v2 experiment; Q&A demo segment |
 | Marie | Evaluation, testing, safety, limitations | | Evaluation method and results; safety demo; limitations and responsible use |
 
 ## AI contributions (documented)

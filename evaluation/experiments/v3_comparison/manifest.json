@@ -134,6 +134,7 @@
       },
       "josue_v3_from_pr1": {
         "file": "evaluation/results/20261121T200504Z_openai_gpt-6-luna_v3_live-v3-x3.json",
+        "copy": "evaluation/experiments/v3_comparison/results/20261121T200504Z_openai_gpt-6-luna_v3_live-v3-x3.json",
         "commit": "b0dc869b017d4b7a4d2c5752c0b1bc720a27dae4",
         "blob": "cafb94199f90a378ef7c193bf09a4352f822f1f2",
         "note": "Run by PR #1's author from an uncommitted working tree on top of 6a93cee, with Python 3.13.9 and openai 3.57.0. Run files record no prompt hash, so it cannot be verified that this run used exactly the b0dc869 prompt.",
