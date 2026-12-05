@@ -5,9 +5,11 @@ No recording exists yet; the team records it. Timing target: **introduction 4:35
 Speaker assignments follow the proposed responsibilities and can be swapped.
 
 The live evaluation was run on 2026-11-14, so the results slide uses its measured numbers from
-`docs/EVALUATION_REPORT.md`. Never present estimates as results. Always say that the scores are
-automatic and not human-reviewed, unless the team finishes the human review before recording; in
-that case use its results.
+`docs/EVALUATION_REPORT.md`. Never present estimates as results.
+
+Always say that the scores are automatic. Only the v2 answers have a human review: a first pass
+(evaluation report, Section 8) that is not yet independently confirmed. If the team confirms it
+before recording, present its results as confirmed.
 
 ## Running order
 
@@ -113,8 +115,8 @@ Follow `docs/DEMO_WALKTHROUGH.md`.
   * 10 new cases written to test it: 30 of 30 against 26 of 30;
   * spending reported on two dates: 6 of 6 against 2 of 6;
   * no case got worse.
-* These are automatic scores on synthetic documents; none is human-verified, and they are not
-  accuracy on arbitrary documents.
+* These are automatic scores on synthetic documents, not accuracy on arbitrary documents. Only the
+  v2 answers have a human review, a first pass not yet confirmed.
 * In 383 live case runs: no fabricated citation and no prompt leak; every missing-information case
   abstained correctly. Total cost $0.099.
 
@@ -131,11 +133,11 @@ we wrote 10 new cases with new documents, and fixed the criteria before running 
 30 runs and v2 passed 26. v3 kept every figure from different dates, still flagged both real
 contradictions, and didn't invent conflicts between figures that agree. It met all five criteria,
 so we made it the default. These samples are small and the runs repeat the same questions, so the
-difference isn't statistically significant. None of this has been reviewed by a person yet; the
-review worksheet is ready."
+difference isn't statistically significant. Only the v2 answers have had a first human review, and
+it still needs confirming."
 
 ### Slide 12: Limitations (0:30)
-**On slide:** One model measured, scored automatically, not yet human-reviewed; small synthetic
+**On slide:** One model measured, scored automatically, human review only a first pass; small synthetic
 datasets (v3's gain rests on three similar cases); synonyms; no OCR; heuristic checks; prototype
 security.
 

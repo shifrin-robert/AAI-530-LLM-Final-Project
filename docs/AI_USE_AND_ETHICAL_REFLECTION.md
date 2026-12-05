@@ -46,6 +46,15 @@ prompts and ran the prompt comparison; Marie reviewed the test cases (setting
 `reference_verified_by_human` to true) and the ethics analysis. Do not record reviews that did not
 happen.
 
+What the repository shows so far (checked on 2026-12-05) does not settle this item, because each
+member still has to record their own review:
+* **Josue Sandoval:**
+  * an AI-use log for his sessions, `docs/ai_use_log.md`;
+  * his GitHub review of PR #2.
+* **The GitHub account `angeliquemembrido`:** a first-pass review of the v2 answers in
+  `docs/EVALUATION_REPORT.md` Section 8, with no reviewer or date stated.
+* **Robert Shifrin:** his GitHub review requests and pull-request descriptions.
+
 ## 3. Limits of AI assistance in this project
 
 * **Circular validation.** The same assistant wrote the system and the test cases. The cases were

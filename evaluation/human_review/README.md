@@ -3,9 +3,13 @@
 `20261114T203837Z_openai_gpt-6-luna_v2_live-v2_human_review.csv` lists all 40 evaluation cases with
 the answers from the main live run (GPT-6 Luna, prompt v2, 2026-11-14).
 
-**Status: not reviewed.** No case has been checked by a person yet. The reviewer columns are blank
-on purpose and must stay blank until someone has actually reviewed the case. Until then, every
-result in `docs/EVALUATION_REPORT.md` is an automatic score, not a human judgement.
+**Status: worksheet not filled in.** The reviewer columns are still blank. They must stay blank
+until someone has actually reviewed a case.
+
+A first-pass qualitative review of these 40 answers is in `docs/EVALUATION_REPORT.md`, Section 8
+(added on 2026-12-05). It doesn't name its reviewer or date, and it is not yet independently
+confirmed. To complete the record, copy its judgments into this sheet with the reviewer's name and
+the review date.
 
 The sheet was generated with:
 

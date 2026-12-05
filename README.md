@@ -228,8 +228,14 @@ human judgements, and they don't measure accuracy on arbitrary documents: a 30/3
 that every automatic check passed on these 10 cases.
 
 * **Citation support** is a word-overlap heuristic, not a semantic check.
-* **Human review:** no case has been reviewed by a person yet; the worksheet is in
-  `evaluation/human_review/`.
+* **Human review:** a first-pass qualitative review of the 40 prompt v2 answers of 2026-11-14 is in
+  the evaluation report, Section 8 (added on 2026-12-05). It is not yet independently confirmed:
+  * the reviewer and date are not recorded;
+  * the worksheet in `evaluation/human_review/` is still blank;
+  * no reference answer is marked as human-verified.
+
+  Every other answer is scored automatically only: v1, v3, the replication runs and the
+  generalization set.
 * **Prompts:** v1 and v2 do not differ significantly on 40 cases.
 * **Scoring audit** (`python -m evaluation.scoring_audit`): it found two automatic rules stricter
   than the cases' own criteria, for conflicts and for quoted injections. It re-scores the saved
@@ -293,7 +299,8 @@ assets/screenshots/          Screenshots of the running app (offline demo mode)
 ## Known limitations
 
 * Live LLM behavior is measured for one model (`gpt-6-luna`) on 50 synthetic cases, scored
-  automatically and not yet human-reviewed. Prompt v3's gain on dated figures rests on three
+  automatically. Only the v2 answers have a human review, and it is a first pass, not yet
+  confirmed. Prompt v3's gain on dated figures rests on three
   similar cases (CF-02, GEN-01, GEN-02).
 * Lexical retrieval misses pure synonyms; embeddings are the planned next step.
 * No OCR for scanned pages; complex tables may extract imperfectly.
@@ -328,7 +335,7 @@ verified record is in [docs/TEAM_CONTRIBUTIONS.md](docs/TEAM_CONTRIBUTIONS.md).
 
 ## Future improvements
 
-Complete the human review; extend the generalization set with team-written cases and real
+Confirm the human review (record the reviewer and date, fill in the worksheet, add a second reviewer); extend the generalization set with team-written cases and real
 documents; benchmark other models; add embedding
 retrieval; optional OCR; semantic citation checking; a larger independent evaluation set; prompt caching and streaming; authentication
 for multi-user deployment.
