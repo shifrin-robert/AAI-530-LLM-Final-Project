@@ -1224,21 +1224,38 @@ The most significant limitations involved temporal reasoning, conflicting inform
 
 Overall, the application demonstrated strong performance on direct factual questions, numerical extraction, missing-information scenarios, and prompt-injection resistance. Nevertheless, source verification remains necessary when using generated answers for consequential decisions.
 
-### 8.6 Record status
+### 8.6 Record status and evidence
 
-*Added on 2026-12-05, when the documentation was reconciled. For the reviewer to confirm or correct.*
+*Added on 2026-12-05, when the documentation was reconciled, from the repository and the saved run
+files. For Angelique to confirm or correct.*
 
-* **Consistency with the saved answers.** The factual findings above match the saved answers in
-  `evaluation/results/20261114T203837Z_openai_gpt-6-luna_v2_live-v2.json`:
-  * CF-02 leaves out $112,400;
-  * AMB-02 and MI-02 abstain without citations;
-  * the automatic scorer passed 39 of 40 answers.
-* **Not yet recorded:**
-  * the reviewer's name, the review date, and whether any tool helped;
-  * the worksheet's reviewer columns, which are still blank;
-  * `reference_verified_by_human`, which is false for every case.
-* **Status.** Until those are recorded and a second person confirms the judgments, this report
-  treats them as a first pass.
+Four kinds of evaluation evidence are kept apart in this report:
+
+| Kind | Status |
+|---|---|
+| Automated evaluation | Complete for every saved run: the scorer of record and the scoring audit (Sections 5 to 7) |
+| Human-written assessment of model outputs | Sections 8.1 to 8.5, for the 40 prompt v2 answers of 2026-11-14 only |
+| Human verification of reference answers | None. `reference_verified_by_human` is false for all 50 cases, and both relationship-annotation files are marked "not yet reviewed by a team member" |
+| Independent human review (a second reviewer) | None yet. The confirmation sheet in `evaluation/human_review/` is ready for it |
+
+What the repository shows about Sections 8.1 to 8.5:
+
+| Question | Evidence |
+|---|---|
+| Who wrote it | Angelique Membrido (Marie), as two web edits on 2026-12-05 (commits `f4de217` and `a69cfb4`). The section names no reviewer, gives no review date, and doesn't say whether a tool helped |
+| What was assessed | The 40 answers of the main prompt v2 run of 2026-11-14, the worksheet's run. No v1, v3, replication or generalization answer |
+| Criteria | The worksheet's: correctness (correct, partially correct, incorrect), citation support (supported, partially supported, no citations) and usefulness (1 to 5) |
+| Where the judgments are recorded | Only in Section 8.2. The worksheet's reviewer columns are blank, and there are no per-case notes, reviewer or date |
+| Agreement with the saved answers | Every factual finding was checked against the run file and holds. CF-02 leaves out $112,400. AMB-02 and MI-02 abstain without citations. SUM-02 says the table doesn't show which milestone November 3 belongs to. EXT-02 gives the date without the staff-training milestone. The counts in 8.1 follow from 8.2, and 39 of 40 answers passed the automatic scorer, which gives the reported 90% agreement |
+| Use of the source documents | Every detail the findings cite also appears in the worksheet's expected answers or responses. The one exception is SUM-02's remark that the milestone can be identified in the original document. The findings therefore neither show nor rule out that the PDFs were checked case by case |
+| Disagreements and corrections | Section 8.5 lists four answers the automatic scorer passed but this assessment did not: CF-01, AMB-02, SUM-02 and EXT-02. AMB-02 is a case the dataset leaves to human judgment (`evaluation_method: human`): its automatic pass accepts any of three statuses. No reference answer was corrected, and there is no second reviewer to disagree with |
+
+**Status.** This is a first-pass qualitative assessment written by a team member. It is consistent
+with the saved answers, but no review process is recorded. It is separate from both the automatic
+scores and a verified human evaluation. This report treats it as a first pass until:
+
+* the reviewer, the date and the method are recorded;
+* a second team member confirms the judgments, using the confirmation sheet.
 
 ## 9. Threats to validity
 

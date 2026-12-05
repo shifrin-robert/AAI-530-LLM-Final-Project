@@ -1,6 +1,6 @@
 # DocIntel AI: Project Documentation
 
-AAI-530 Large Language Model Engineering, final project. Team: Robert, Josue, Marie.
+AAI-530 Large Language Model Engineering, final project. Team: Robert Shifrin, Josue Sandoval and Angelique Membrido (Marie).
 Version 1.0.0, 2026-11-13.
 
 ## 1. Executive summary

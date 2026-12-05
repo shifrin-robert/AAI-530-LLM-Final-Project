@@ -7,9 +7,9 @@ Do not list work that was done by an AI tool as personal work; list your review 
 
 | Team member | Proposed responsibility | Verified contributions (fill in) | Presentation segment (proposed) |
 |---|---|---|---|
-| Robert | Application architecture, integration, repository coordination, technical review | | Introduction: problem, users, architecture, API choice; demo driver |
+| Robert Shifrin | Application architecture, integration, repository coordination, technical review | **From GitHub, for Robert to confirm:** opened PR #2 (bring-your-own-key security, live evaluation, prompt v3 and the comparison of the two v3 proposals) and PR #5 (Gemini key sealing, evaluation reproducibility, CI on Ubuntu and Windows), and merged #5. Their code and documents were written with Claude Code (`Co-Authored-By: Claude` trailers). He requested Josue's review of #2 and replied to it, requested Josue's and Angelique's reviews of #6, and reviewed #4 (comment) | Introduction: problem, users, architecture, API choice; demo driver |
 | Josue | Prompt engineering, instruction customization, prompt testing | Ran the live `gpt-6-luna` evaluations of 2026-11-21 (prompt v1, v2, v2 x 3, and v3 x 3) and checked their failure reasons; proposed a v3 prompt (PR #1, kept for comparison as `josue_v3` in `evaluation/experiments/v3_comparison/`); found and fixed the Windows test failures (UTF-8 file reads, forward-slash paths); reviewed PR #2 (BYOK security, v3 comparison). Written with Claude Code; what was checked, changed and rejected is in `docs/ai_use_log.md` | Prompt customization; prompt v1 vs v2 experiment; Q&A demo segment |
-| Marie | Evaluation, testing, safety, limitations | | Evaluation method and results; safety demo; limitations and responsible use |
+| Angelique Membrido (Marie) | Evaluation, testing, safety, limitations | **From GitHub, for Angelique to confirm:** wrote Section 5.12 of `docs/EVALUATION_REPORT.md`, which summarizes the 2026-11-21 replication runs (every figure matches the run files). She also wrote Section 8, a first-pass qualitative assessment of the 40 prompt v2 answers whose findings match the saved answers (both on 2026-12-05). She merged PR #3. **[TO CONFIRM]** Who carried out the Section 8 assessment, when and how, and whether any tool helped | Evaluation method and results; safety demo; limitations and responsible use |
 
 ## GitHub record (checked on 2026-12-05)
 
@@ -28,7 +28,9 @@ own row in the table above.
   trailer.
 * **Reviews and merges:**
   * requested Josue's review of #2 and commented on it (2026-11-24);
-  * commented on #4 (2026-12-05).
+  * commented on #4 (2026-12-05);
+  * merged #5 after CI passed on Ubuntu and Windows, recording the basis on the PR;
+  * requested Josue's and Angelique's reviews of #6 (2026-12-05).
 
 **`josuesandoval-beep` (Josue Sandoval)**
 * **Pull requests:**
@@ -47,17 +49,16 @@ own row in the table above.
   * the `josue_v3` prompt, kept in `evaluation/experiments/v3_comparison/`;
   * his row above.
 
-**`angeliquemembrido` (no name shown on GitHub)**
+**`angeliquemembrido` (Angelique Membrido, also known as Marie)**
 * **Pull requests:** none opened.
 * **Commits on `main`:** f4de217 and a69cfb4, direct web edits of `docs/EVALUATION_REPORT.md` on
   2026-12-05: Section 5.12 and Section 8 (no AI trailer). Also merge commit d041ec0.
 * **Reviews and merges:** merged #3.
 * **Main files:** `docs/EVALUATION_REPORT.md`.
 
-**[TEAM TO CONFIRM]** The project brief lists Marie for evaluation, testing, safety and limitations.
-The account `angeliquemembrido` did the evaluation-report work above, and `docs/ai_use_log.md` and
-PR #1 refer to "Angelique". Confirm whether this is Marie's account or a fourth team member, then
-fill in that person's row above, including how Section 8's review was done.
+**Identity.** The project owner confirmed on 2026-12-05 that the account `angeliquemembrido` belongs
+to Angelique Membrido, the team member the project brief calls Marie. The documents use "Angelique
+Membrido (Marie)" on first mention and "Angelique" after that.
 
 ## AI contributions (documented)
 

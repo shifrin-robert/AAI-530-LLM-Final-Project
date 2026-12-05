@@ -1,15 +1,48 @@
-# Human review worksheet
+# Human review materials
 
-`20261114T203837Z_openai_gpt-6-luna_v2_live-v2_human_review.csv` lists all 40 evaluation cases with
-the answers from the main live run (GPT-6 Luna, prompt v2, 2026-11-14).
+* **Worksheet:** `20261114T203837Z_openai_gpt-6-luna_v2_live-v2_human_review.csv` lists all 40
+  evaluation cases with the answers from the main live run (GPT-6 Luna, prompt v2, 2026-11-14).
+* **Confirmation sheet:** `..._confirmation_sheet.csv` sets out the same cases for a second
+  reviewer. See [Confirmation sheet](#confirmation-sheet-second-reviewer).
 
-**Status: worksheet not filled in.** The reviewer columns are still blank. They must stay blank
-until someone has actually reviewed a case.
+**Status.**
+* **Worksheet:** the reviewer columns are still blank. They must stay blank until someone has
+  actually reviewed a case.
+* **First pass:** a qualitative assessment of these 40 answers is in `docs/EVALUATION_REPORT.md`,
+  Section 8. Angelique Membrido (Marie) added it on 2026-12-05. It doesn't record its reviewer, date
+  or method, and no second reviewer has confirmed it (Section 8.6).
+* **To complete the record:**
+  * enter those judgments in this worksheet with the reviewer's name and the review date;
+  * have a second team member confirm them with the confirmation sheet.
 
-A first-pass qualitative review of these 40 answers is in `docs/EVALUATION_REPORT.md`, Section 8
-(added on 2026-12-05). It doesn't name its reviewer or date, and it is not yet independently
-confirmed. To complete the record, copy its judgments into this sheet with the reviewer's name and
-the review date.
+## Confirmation sheet (second reviewer)
+
+`20261114T203837Z_openai_gpt-6-luna_v2_live-v2_confirmation_sheet.csv` has, for each of the 40 cases:
+* the worksheet's automatic columns;
+* blank columns for a second reviewer;
+* in the last three columns, the first-pass judgments, copied word for word from Section 8.2 of the
+  evaluation report.
+
+`python -m evaluation.make_confirmation_sheet` rebuilds it, and `tests/test_confirmation_sheet.py`
+checks that it still matches Section 8.2 and that the second-reviewer columns are blank.
+
+1. Judge each case yourself first, following [How to review](#how-to-review), and fill in the
+   second-reviewer columns: correctness, citation support, usefulness, notes, your name and the date.
+2. Only then read the first-pass columns, and record for each case whether you agree.
+3. Report the result in `docs/EVALUATION_REPORT.md`, Section 8:
+   * both reviewers' names and dates;
+   * the share of cases on which you agree;
+   * every disagreement and how it was settled.
+
+## Reference answers
+
+No reference answer has been verified by a person yet. To verify one, check its expected answer
+against the expected page in `evaluation/fixtures/`. If it holds, set `reference_verified_by_human`
+to `true` for that case in `evaluation/test_cases.json` (or `evaluation/generalization/cases.json`),
+in a reviewed pull request. Record a reference answer that is wrong in Notes. Don't change it
+without the team's agreement, and never after looking at a model's results to make a run pass.
+
+## The worksheet
 
 The sheet was generated with:
 

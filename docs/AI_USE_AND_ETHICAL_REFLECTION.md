@@ -42,7 +42,7 @@ The full list of defects found and fixed is in `docs/PROMPT_AND_TESTING_APPENDIX
 
 **Human review.** **[TEAM TO CONFIRM]** Before submission each team member should record what they
 personally reviewed, for example: Robert reviewed the architecture and ran the app; Josue reviewed the
-prompts and ran the prompt comparison; Marie reviewed the test cases (setting
+prompts and ran the prompt comparison; Angelique Membrido (Marie) reviewed the test cases (setting
 `reference_verified_by_human` to true) and the ethics analysis. Do not record reviews that did not
 happen.
 
@@ -51,8 +51,9 @@ member still has to record their own review:
 * **Josue Sandoval:**
   * an AI-use log for his sessions, `docs/ai_use_log.md`;
   * his GitHub review of PR #2.
-* **The GitHub account `angeliquemembrido`:** a first-pass review of the v2 answers in
-  `docs/EVALUATION_REPORT.md` Section 8, with no reviewer or date stated.
+* **Angelique Membrido (GitHub `angeliquemembrido`):** a first-pass review of the v2 answers in
+  `docs/EVALUATION_REPORT.md` Section 8. It doesn't state the reviewer, the date, or whether a tool
+  helped.
 * **Robert Shifrin:** his GitHub review requests and pull-request descriptions.
 
 ## 3. Limits of AI assistance in this project

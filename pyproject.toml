@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "DocIntel AI: grounded question answering, summarization, extraction and comparison over uploaded PDFs (AAI-530 final project)."
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "AAI-530 team: Robert, Josue, Marie" }]
+authors = [{ name = "AAI-530 team: Robert Shifrin, Josue Sandoval, Angelique Membrido" }]
 # Lower bounds reflect the major versions this project was actually tested with
 # (see requirements-lock.txt for the exact tested environment).
 dependencies = [

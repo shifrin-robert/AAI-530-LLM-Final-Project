@@ -13,7 +13,7 @@ list prices.
 |---|---|
 | Date of research | 2026-11-13 |
 | Researched by | Claude Code (implementation assistant), from official provider documentation |
-| Decision owner | The team (Robert, Josue, Marie), after the live benchmark |
+| Decision owner | The team (Robert, Josue, Angelique), after the live benchmark |
 | Recommended provider / model | **OpenAI `gpt-6-luna`**, reasoning effort `low` (provisional) |
 | Escalation model if quality is insufficient | OpenAI `gpt-6.1-terra` |
 | Implemented alternatives | Anthropic `claude-haiku-5-5`; Google `gemini-3.1-flash-lite`; offline extractive baseline |

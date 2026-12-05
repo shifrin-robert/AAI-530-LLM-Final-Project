@@ -329,9 +329,12 @@ direction. Details and the team's verification record:
 
 ## Team
 
-Robert (architecture, integration, repository coordination), Josue (prompt engineering and testing),
-Marie (evaluation, testing, safety and limitations). These are the proposed responsibilities; the
-verified record is in [docs/TEAM_CONTRIBUTIONS.md](docs/TEAM_CONTRIBUTIONS.md).
+These are the proposed responsibilities; the verified record is in
+[docs/TEAM_CONTRIBUTIONS.md](docs/TEAM_CONTRIBUTIONS.md).
+
+* **Robert Shifrin:** architecture, integration and repository coordination.
+* **Josue Sandoval:** prompt engineering and testing.
+* **Angelique Membrido, also known as Marie:** evaluation, testing, safety and limitations.
 
 ## Future improvements
 
