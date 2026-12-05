@@ -44,14 +44,22 @@ _KEY_CHARACTERS = re.compile(r"[A-Za-z0-9_\-.:+/=]+")
 # OpenAI and Anthropic prefixes are refused.
 _FOREIGN_PREFIXES: dict[str, tuple[tuple[str, str], ...]] = {
     "openai": (("sk-ant-", "an Anthropic"), ("AIza", "a Google")),
-    "anthropic": (
-        ("sk-proj-", "an OpenAI"),
-        ("sk-svcacct-", "an OpenAI"),
-        ("sk-admin-", "an OpenAI"),
-        ("AIza", "a Google"),
-    ),
+    # Every Anthropic key starts with "sk-ant-", so any other "sk-" key belongs to OpenAI,
+    # including legacy keys with no "proj-", "svcacct-" or "admin-" part (see _foreign_owner).
+    "anthropic": (("AIza", "a Google"),),
     "gemini": (("sk-ant-", "an Anthropic"), ("sk-", "an OpenAI")),
 }
+
+
+def _foreign_owner(provider: str, key: str) -> str | None:
+    """Which other provider a key appears to belong to, if any."""
+    for prefix, owner in _FOREIGN_PREFIXES[provider]:
+        if key.startswith(prefix):
+            return owner
+    if provider == "anthropic" and key.startswith("sk-") and not key.startswith("sk-ant-"):
+        return "an OpenAI"
+    return None
+
 
 # Environment variables that the installed provider SDKs apply to every request by themselves,
 # even when DocIntel passes the key and endpoint explicitly (checked against openai 3.51,
@@ -112,12 +120,12 @@ def check_key_format(provider: str, raw: str | None) -> str:
             "API keys don't contain spaces or unusual characters. Copy the key again, exactly as "
             "the provider shows it."
         )
-    for prefix, owner in _FOREIGN_PREFIXES[provider]:
-        if key.startswith(prefix):
-            raise KeyFormatError(
-                f"That looks like {owner} key, so it was not used or sent anywhere. Choose the "
-                f"matching provider, or paste your {name} key."
-            )
+    owner = _foreign_owner(provider, key)
+    if owner:
+        raise KeyFormatError(
+            f"That looks like {owner} key, so it was not used or sent anywhere. Choose the "
+            f"matching provider, or paste your {name} key."
+        )
     return key
 
 

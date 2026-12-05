@@ -2,10 +2,10 @@
 
     python -m evaluation.make_report_charts
 
-Writes three figures to docs/figures/. Every value comes from the run files in
-evaluation/results/ (read only) and from the scoring audit's rules (evaluation/scoring_audit.py);
-none is typed in by hand. The figures are static images, so docs/EVALUATION_REPORT.md also gives
-every value in a table.
+Writes three figures to docs/figures/. Every value comes from the run files listed in REPORT_RUNS
+(read only) and from the scoring audit's rules (evaluation/scoring_audit.py); none is typed in by
+hand. The figures are static images, so docs/EVALUATION_REPORT.md also gives every value in a
+table.
 """
 
 from __future__ import annotations
@@ -73,6 +73,25 @@ def _pct(value: float | None) -> str:
 
 REQUIRED_RUNS = {"offline", "v1", "v2", "v2x3"}
 OPTIONAL_RUNS = {"v3x3"}
+# The runs the figures show, as described in docs/EVALUATION_REPORT.md (Sections 5 and 6). Named by
+# run ID, so a run saved later in evaluation/results/ (such as the 2026-11-21 replication runs of
+# v1, v2 and v2 x 3) neither changes the figures nor gives two runs the same name.
+REPORT_RUNS = (
+    "20261114T011747Z_offline_extractive-baseline_v2_offline-baseline",
+    "20261114T203837Z_openai_gpt-6-luna_v2_live-v2",
+    "20261114T204344Z_openai_gpt-6-luna_v1_live-v1",
+    "20261114T205255Z_openai_gpt-6-luna_v2_live-v2-x3",
+    "20261115T053139Z_openai_gpt-6-luna_v3_live-v3-x3",
+)
+
+
+def report_runs() -> list:
+    """Paths of the saved runs in REPORT_RUNS, in run-ID order."""
+    paths = [scoring_audit.RESULTS_DIR / f"{run_id}.json" for run_id in sorted(REPORT_RUNS)]
+    missing = [p.name for p in paths if not p.is_file()]
+    if missing:
+        raise SystemExit(f"Missing saved runs: {', '.join(missing)}")
+    return paths
 
 
 def run_key(run: dict) -> str:
@@ -85,7 +104,7 @@ def run_key(run: dict) -> str:
 
 def load_audit() -> dict[str, dict]:
     """Audit entries keyed by run_key. Two runs with the same key are refused, never guessed."""
-    runs = scoring_audit.build_audit(scoring_audit.default_runs(), with_context_check=False)["runs"]
+    runs = scoring_audit.build_audit(report_runs(), with_context_check=False)["runs"]
     named: dict[str, dict] = {}
     for run in runs:
         key = run_key(run)
@@ -337,7 +356,7 @@ def scoring_comparison(audit: dict[str, dict]) -> str:
 def cost_chart() -> str:
     """Actual cost from API token counts against the runner's pre-run estimate."""
     runs = []
-    for path in scoring_audit.default_runs():
+    for path in report_runs():
         run = json.loads(path.read_text(encoding="utf-8"))
         meta = run["metadata"]
         if meta["offline"]:
@@ -416,16 +435,21 @@ def cost_chart() -> str:
     )
 
 
-def main() -> int:
+def figures() -> dict[str, str]:
+    """Each figure's file name and SVG text."""
     audit = load_audit()
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    figures = {
+    return {
         "live_case_outcomes.svg": outcome_grid(audit),
         "scoring_audit_comparison.svg": scoring_comparison(audit),
         "live_run_costs.svg": cost_chart(),
     }
-    for name, svg in figures.items():
-        (FIGURES_DIR / name).write_text(svg, encoding="utf-8")
+
+
+def main() -> int:
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    for name, svg in figures().items():
+        # newline="\n": the same bytes on every platform, so a rebuild matches the committed files.
+        (FIGURES_DIR / name).write_text(svg, encoding="utf-8", newline="\n")
         print(f"Wrote {FIGURES_DIR / name}")
     return 0
 

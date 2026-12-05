@@ -1,0 +1,8 @@
+# Evaluation artifacts and report figures are checksummed or rebuilt byte for byte (see the
+# SHA-256 values in evaluation/audit/ and evaluation/experiments/*/manifest.json). Git must not
+# convert their line endings on checkout, so the recorded checksums also hold on Windows.
+evaluation/results/** -text
+evaluation/audit/** -text
+evaluation/experiments/** -text
+evaluation/generalization/** -text
+docs/figures/*.svg -text

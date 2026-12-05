@@ -131,7 +131,7 @@ git check-ignore -v .env
 
 It should print the rule that ignores the file (`.gitignore:2:.env`), and `git status` must not list
 `.env`. The test suite stays offline with the key present: `python -m pytest` should still report
-307 passed.
+that every test passed (314 at the time of writing).
 
 ## Step 6. Dry run (free)
 

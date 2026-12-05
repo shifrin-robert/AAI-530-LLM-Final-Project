@@ -118,6 +118,9 @@ def test_an_unusable_key_is_not_stored():
         ("openai", "sk-ant-" + "x" * 16, "Anthropic"),
         ("openai", "AIza" + "x" * 20, "Google"),
         ("anthropic", "sk-proj-" + "x" * 16, "OpenAI"),
+        ("anthropic", "sk-svcacct-" + "x" * 16, "OpenAI"),
+        ("anthropic", "sk-admin-" + "x" * 16, "OpenAI"),
+        ("anthropic", "sk-" + "x" * 48, "OpenAI"),  # legacy OpenAI key, no project prefix
         ("anthropic", "AIza" + "x" * 20, "Google"),
         ("gemini", "sk-ant-" + "x" * 16, "Anthropic"),
         ("gemini", "sk-" + "x" * 20, "OpenAI"),

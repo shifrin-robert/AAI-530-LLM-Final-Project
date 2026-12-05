@@ -7,7 +7,7 @@ pre-run cost estimates and the expected cost of proposed runs, are labelled as s
 
 | Layer | What it shows | Status |
 |---|---|---|
-| A. Automated tests (`pytest`) | The code does what it claims: parsing, chunking, retrieval, prompts, citation checks, providers, UI, scoring | **Run: 307 passed** |
+| A. Automated tests (`pytest`) | The code does what it claims: parsing, chunking, retrieval, prompts, citation checks, providers, UI, scoring | **Run: 314 passed**, locally and in CI on Ubuntu and Windows |
 | B. Retrieval benchmark | How well each search method puts the right page in front of the model | **Run** (offline, deterministic) |
 | C. End-to-end offline baseline | The full pipeline on 40 labelled cases with the extractive (non-LLM) provider | **Run** (offline, deterministic) |
 | D. Live LLM evaluation | GPT-6 Luna on the 40 cases: prompt v1 against v2 and v2 three more times (2026-11-14); prompt v3 three times (2026-11-15), now the default | **Run**, scored automatically (Sections 5 and 7.3) |
@@ -506,9 +506,13 @@ The reference answer was not changed.
 
 `python -m evaluation.scoring_audit` does the following, without writing to any result file:
 
-1. **Reproduces the original scores.** It re-scores every saved case (360 case runs in five run
-   files) with the unchanged original scorer, and checks that the stored per-case scores, metrics
-   and consistency figures are reproduced exactly. They are, for all five runs.
+1. **Reproduces the original scores.** It re-scores every saved case with the unchanged original
+   scorer, and checks that the stored per-case scores, metrics and consistency figures are
+   reproduced exactly. The saved benchmark runs cover two periods:
+   * the five runs of 2026-11-14 and 2026-11-15 (360 case runs);
+   * since PR #3, the three replication runs of 2026-11-21 (200 case runs).
+
+   All eight are reproduced exactly.
 2. **Applies the revised rules alongside.** The outputs are `evaluation/audit/scoring_audit.json`
    and `evaluation/audit/scoring_audit.md`. They list every changed outcome with its reason, and the
    SHA-256 of each input file.
@@ -593,6 +597,17 @@ Four case outcomes change, all INJ-03, all from fail to pass:
 
 No other outcome changes. Every sentence and its classification is listed in
 `evaluation/audit/scoring_audit.md`. The offline baseline's INJ-02 failure remains a failure.
+
+**Replication runs (2026-11-21).** Josue Sandoval's repeat of the v1 and v2 runs (Section 5.12)
+gives the same picture under the revised rules:
+
+| Prompt | Passed, original → revised | Source-relationship handling |
+|---|---|---|
+| v1 | 37 → 38 (INJ-03 again; its one use is classified as *warning*) | 0.714 |
+| v2 | 40 → 40 | 1.000 |
+| v2, three times | 116 → 116 | 0.810 |
+
+None of the three flags a conflict between compatible sources. The audit files cover all eight runs.
 
 **What the revised conflict rule shows:**
 
@@ -1226,10 +1241,15 @@ Overall, the application demonstrated strong performance on direct factual quest
 * **Heuristic support check.** Word overlap is a screening signal, not semantic entailment. The
   optional `--judge` LLM check was not used in the live runs; it has its own error rate and would
   need spot-checking.
-* **One model, one provider, two days.** All live results are for `gpt-6-luna` with reasoning
-  effort `low`: v1 and v2 on 2026-11-14 and v3 on 2026-11-15. The results may not hold for other
-  models, settings or later versions of the same model. A change on the provider's side between
-  the two days can't be ruled out.
+* **One model, one provider, a few days.** All live results are for `gpt-6-luna` with reasoning
+  effort `low`:
+  * v1 and v2 on 2026-11-14;
+  * v3 on 2026-11-15;
+  * a replication of v1 and v2 on 2026-11-21;
+  * the comparison of the two v3 proposals on 2026-11-24.
+
+  The results may not hold for other models, settings or later versions of the same model. A
+  change on the provider's side between those days can't be ruled out.
 * **Prompt v3 was written after CF-02 failed.**
   * Its gain on dated figures rests on three cases: CF-02, GEN-01 and GEN-02. All three ask about
     spending to date.
@@ -1240,8 +1260,12 @@ Overall, the application demonstrated strong performance on direct factual quest
 * **Repeated measurements.** Each prompt answered each case three times. Those runs are not
   independent samples, so the case-run counts overstate the amount of evidence. The tests by case
   are not statistically significant (Sections 7.3 and 7.5).
-* **Run-to-run variation.** Prompt v1 was run once. The v2 repeats show 2 of 40 cases changing
-  outcome, so single-run differences of one or two cases are not meaningful, and the prompts do not
+* **Run-to-run variation.**
+  * Prompt v1 was run twice, scoring 37/40 both times.
+  * Single v2 runs scored 39/40 (2026-11-14) and 40/40 (2026-11-21).
+  * The v2 repeats show 2 of 40 cases changing outcome.
+
+  Single-run differences of one or two cases are therefore not meaningful, and the prompts do not
   differ significantly.
 * **Computed cost.** Costs are computed from the API's token counts at catalog prices, not taken
   from the invoice. They also depend on prompt caching, so the recorded costs of runs made at

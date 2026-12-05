@@ -32,14 +32,37 @@ def test_two_runs_with_the_same_name_are_refused(monkeypatch):
         charts.load_audit()
 
 
+def _report_runs_present() -> bool:
+    return all(
+        (charts.scoring_audit.RESULTS_DIR / f"{run_id}.json").is_file()
+        for run_id in charts.REPORT_RUNS
+    )
+
+
+needs_saved_runs = pytest.mark.skipif(
+    not _report_runs_present(), reason="the saved runs the figures show are not present"
+)
+
+
+@needs_saved_runs
 def test_saved_runs_are_labelled_with_their_own_prompt():
-    try:
-        audit = charts.load_audit()
-    except SystemExit:
-        pytest.skip("saved live runs are not present")
-    if "v3x3" not in audit:
-        pytest.skip("the prompt v3 run is not present")
+    audit = charts.load_audit()
     assert audit["v2x3"]["prompt_version"] == "v2" and audit["v3x3"]["prompt_version"] == "v3"
     grid = charts.outcome_grid(audit)
     assert "Prompt v2, repeat 1: 38 of 40" in grid and "Prompt v3, repeat 1: 39 of 40" in grid
     assert "9 runs in rows" in grid
+
+
+@needs_saved_runs
+def test_later_runs_in_the_results_folder_do_not_change_which_runs_are_drawn():
+    # The 2026-11-21 replication runs repeat v1, v2 and v2 x 3; the figures keep their own runs.
+    drawn = [path.stem for path in charts.report_runs()]
+    assert drawn == sorted(charts.REPORT_RUNS)
+    saved = {path.stem for path in charts.scoring_audit.default_runs()}
+    assert set(drawn) <= saved
+
+
+@needs_saved_runs
+def test_the_committed_figures_match_a_rebuild_from_the_saved_runs():
+    for name, svg in charts.figures().items():
+        assert svg == (charts.FIGURES_DIR / name).read_text(encoding="utf-8"), name
