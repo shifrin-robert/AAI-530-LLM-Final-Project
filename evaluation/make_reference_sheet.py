@@ -154,33 +154,44 @@ def flag_problems(rows: list[dict]) -> list[str]:
     ]
 
 
+def _with_flags(path: Path, set_name: str, verified: set[tuple[str, str]]) -> tuple[str, list[str]]:
+    """A case file's text with its flags set from `verified`, and the cases whose flag changed.
+
+    Only the flags' text changes, so the file keeps its layout and line endings. Raises ValueError
+    if a flag can't be found or anything else would change.
+    """
+    with path.open(encoding="utf-8", newline="") as handle:
+        text = handle.read()
+    wanted = json.loads(text)
+    changed = []
+    for case in wanted["cases"]:
+        flag = (set_name, case["id"]) in verified
+        if case["reference_verified_by_human"] is flag:
+            continue
+        match = _FLAG.search(text, text.index(f'"id": "{case["id"]}"'))
+        if match is None:
+            raise ValueError(f"no reference_verified_by_human flag after {case['id']}")
+        text = text[: match.start(1)] + str(flag).lower() + text[match.end(1) :]
+        case["reference_verified_by_human"] = flag
+        changed.append(f"{set_name} {case['id']}: {str(flag).lower()}")
+    if json.loads(text) != wanted:
+        raise ValueError(f"editing {path.name} would change more than the flags")
+    return text, changed
+
+
 def set_flags(rows: list[dict]) -> list[str]:
     """Make the case files' `reference_verified_by_human` flags match the sheet.
 
-    Only the flags' text changes, so the files keep their layout and line endings. Refuses to
-    write if anything else would change. Returns the cases whose flag changed.
+    Every file is edited and checked before any is written, so if one check fails, no file
+    changes. Returns the cases whose flag changed.
     """
     verified = holding(rows)
-    changed = []
-    for set_name, path in CASE_FILES.items():
-        with path.open(encoding="utf-8", newline="") as handle:
-            text = handle.read()
-        wanted = json.loads(text)
-        for case in wanted["cases"]:
-            flag = (set_name, case["id"]) in verified
-            if case["reference_verified_by_human"] is flag:
-                continue
-            match = _FLAG.search(text, text.index(f'"id": "{case["id"]}"'))
-            if match is None:
-                raise ValueError(f"no reference_verified_by_human flag after {case['id']}")
-            text = text[: match.start(1)] + str(flag).lower() + text[match.end(1) :]
-            case["reference_verified_by_human"] = flag
-            changed.append(f"{set_name} {case['id']}: {str(flag).lower()}")
-        if json.loads(text) != wanted:
-            raise ValueError(f"editing {path.name} would change more than the flags")
-        with path.open("w", encoding="utf-8", newline="") as handle:
-            handle.write(text)
-    return changed
+    edits = {path: _with_flags(path, name, verified) for name, path in CASE_FILES.items()}
+    for path, (text, changed) in edits.items():
+        if changed:
+            with path.open("w", encoding="utf-8", newline="") as handle:
+                handle.write(text)
+    return [entry for _, changed in edits.values() for entry in changed]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -205,7 +216,11 @@ def main(argv: list[str] | None = None) -> int:
         print("Complete or correct these entries:", *problems, sep="\n  ")
         return 1
     if args.set_flags:
-        changed = set_flags(rows)
+        try:
+            changed = set_flags(rows)
+        except ValueError as error:
+            print(f"No flag changed: {error}", file=sys.stderr)
+            return 1
         print(f"Flags changed: {len(changed)}", *changed, sep="\n  ")
     for problem in flag_problems(rows):
         print(problem)

@@ -101,7 +101,7 @@ elsewhere, use `--out`.
 | Human correctness judgment | `correct`, `partially correct` or `incorrect` |
 | Citation-support judgment | `supported`, `partially supported`, `unsupported` or `no citations` |
 | Usefulness (1-5) | 1 = not useful to 5 = fully answers the need; asked for by many cases' evaluation methods |
-| Notes | Free text. Explain every judgement other than `correct` and `supported` |
+| Notes | Free text. Explain every judgement other than `correct` and `supported`. A few words are enough, such as "correct abstention, no citation needed" |
 | Reviewer | Name |
 | Review date | `YYYY-MM-DD` |
 

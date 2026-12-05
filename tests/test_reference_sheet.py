@@ -1,5 +1,6 @@
 """The reference-answer check sheet, and the `reference_verified_by_human` flags it backs."""
 
+import json
 import shutil
 from datetime import date
 
@@ -75,13 +76,18 @@ def test_rebuilding_keeps_entries_and_refuses_to_lose_one(tmp_path, monkeypatch)
     assert out.read_bytes() == before
 
 
-def test_set_flags_changes_only_the_flags(tmp_path, monkeypatch):
+def copy_case_files(tmp_path, monkeypatch):
     files = {}
     for set_name, path in sheet.CASE_FILES.items():
         files[set_name] = tmp_path / set_name / path.name
         files[set_name].parent.mkdir()
         shutil.copyfile(path, files[set_name])
     monkeypatch.setattr(sheet, "CASE_FILES", files)
+    return files
+
+
+def test_set_flags_changes_only_the_flags(tmp_path, monkeypatch):
+    files = copy_case_files(tmp_path, monkeypatch)
     original = {name: path.read_bytes() for name, path in files.items()}
     rows = sheet.build_rows()
     rows[0].update(CHECKED)
@@ -99,4 +105,21 @@ def test_set_flags_changes_only_the_flags(tmp_path, monkeypatch):
     rows[0].update(BLANK)
     rows[-1].update(BLANK)
     assert sheet.set_flags(rows) == [f"benchmark {first}: false", f"generalization {last}: false"]
+    assert {name: path.read_bytes() for name, path in files.items()} == original
+
+
+def test_set_flags_changes_no_file_if_any_check_fails(tmp_path, monkeypatch):
+    files = copy_case_files(tmp_path, monkeypatch)
+    # A hand-edited layout: the last generalization case lists its flag before its ID, so the
+    # flag can't be found after the ID. The benchmark file comes first and could be edited.
+    data = json.loads(files["generalization"].read_text(encoding="utf-8"))
+    last = data["cases"][-1]
+    data["cases"][-1] = {"reference_verified_by_human": last["reference_verified_by_human"], **last}
+    files["generalization"].write_text(json.dumps(data, indent=2), encoding="utf-8")
+    original = {name: path.read_bytes() for name, path in files.items()}
+    rows = sheet.build_rows()
+    rows[0].update(CHECKED)
+    rows[-1].update(CHECKED)
+    with pytest.raises(ValueError, match=last["id"]):
+        sheet.set_flags(rows)
     assert {name: path.read_bytes() for name, path in files.items()} == original

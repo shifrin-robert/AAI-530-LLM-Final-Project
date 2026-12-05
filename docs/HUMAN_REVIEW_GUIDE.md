@@ -39,6 +39,8 @@ PR #4, which is waiting for her.
 * **Never change** the run files (`evaluation/results/`), the audit files (`evaluation/audit/`) or
   a sheet's automatic columns.
 * **Don't guess.** If you don't remember a date or how something was done, write "not recorded".
+* **Notes.** Every judgment other than correct and supported needs a note. A few words are enough,
+  for example "correct abstention, no citation needed" for an answer that rightly cites nothing.
 * **Spreadsheets.** Save as CSV UTF-8 (Excel: File > Save As > CSV UTF-8; Google Sheets: File >
   Download > CSV). Type dates as `YYYY-MM-DD`, and format the date column as text first:
   spreadsheet programs may otherwise change them to 12/10/2026.
