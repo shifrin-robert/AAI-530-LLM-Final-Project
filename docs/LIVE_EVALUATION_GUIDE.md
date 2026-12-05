@@ -9,7 +9,13 @@ the live evaluation in stages.
 * **2026-11-15:** the prompt v3 test was run for $0.032, and the generalization set for v2 and v3
   for $0.011. v3 then became the default prompt.
 * **Results:** in [EVALUATION_REPORT.md](EVALUATION_REPORT.md), Sections 5, 7.3 and 7.5.
-* **Not yet run:** the human review (7d) and the other models.
+* **2026-11-21:** Josue Sandoval repeated the v1, v2 and v2 x 3 runs for $0.055 (evaluation report,
+  Section 5.12).
+* **2026-11-24:** the two prompt v3 proposals were compared on the generalization set for $0.006
+  (`evaluation/experiments/v3_comparison/`).
+* **Human review (7d):** a first pass of the 40 v2 answers is in the evaluation report, Section 8.
+  The worksheet itself is still blank.
+* **Not yet run:** the other models.
 * **Prompt versions in the commands:** every command below passes `--prompt-version` explicitly,
   so each earlier run can be reproduced exactly. Without the flag, the runner uses v3.
 

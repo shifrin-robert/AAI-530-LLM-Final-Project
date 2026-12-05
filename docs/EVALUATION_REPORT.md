@@ -12,7 +12,7 @@ pre-run cost estimates and the expected cost of proposed runs, are labelled as s
 | C. End-to-end offline baseline | The full pipeline on 40 labelled cases with the extractive (non-LLM) provider | **Run** (offline, deterministic) |
 | D. Live LLM evaluation | GPT-6 Luna on the 40 cases: prompt v1 against v2 and v2 three more times (2026-11-14); prompt v3 three times (2026-11-15), now the default | **Run**, scored automatically (Sections 5 and 7.3) |
 | E. Scoring audit | The same saved answers re-scored with revised conflict and injection rules | **Run**. The revised rules are a proposal, not adopted (Section 6) |
-| F. Human review | Correctness and citation support judged by people | **Not started**. The worksheet is ready; no case has been reviewed (Section 8) |
+| F. Human review | Correctness and citation support judged by people | **First pass recorded, not yet confirmed** (Section 8). It covers the 40 prompt v2 answers of 2026-11-14. The reviewer and date are not recorded, the worksheet is still blank, and no other run has been reviewed |
 | G. Other models | A benchmark against other models | **Not run**. Needs a spending authorization (Section 10) |
 | H. Generalization set | 10 new cases, separate from the benchmark, for the situations prompt v3's rule could help or harm | **Run on 2026-11-15**: v2 and v3 three times each, scored automatically (Section 7.5) |
 
@@ -23,7 +23,7 @@ pre-run cost estimates and the expected cost of proposed runs, are labelled as s
 | Automated test | An offline `pytest` check of the code. It says nothing about answer quality |
 | Live LLM result | Measured on a real model's saved answers and scored by the automatic rules in Section 2 |
 | Heuristic | An automatic signal that can be wrong either way, such as the word-overlap citation support check. It is never a semantic verification |
-| Human-reviewed | Judged by a person. **No result in this report is human-reviewed yet** |
+| Human-reviewed | Judged by a person. **Only Section 8 contains human judgments**: a first pass of the prompt v2 answers, not yet independently confirmed |
 | Unverified | A hypothesis or expectation that no run has tested. It is marked as such where it appears |
 
 **Current configuration.** The default question-answering prompt is v3, adopted on 2026-11-15
@@ -32,7 +32,7 @@ after the evaluations in Section 7 (Section 7.6). v1 and v2 remain available for
 **Limits of every result here.** These are automatic scores on synthetic test documents written for
 this project:
 
-* none is human-verified;
+* none is independently human-verified (Section 8 is a first pass of the prompt v2 answers only);
 * none shows how the system performs on arbitrary documents;
 * a 100% pass rate on a small set of cases means the automatic checks passed on those cases, and
   nothing more.
@@ -1126,7 +1126,8 @@ model's classification.
 
 * **Accuracy on arbitrary documents:** every result here is an automatic score on synthetic test
   documents written for this project, so none of them establishes that.
-* **Human verification:** no answer has been reviewed by a person (Section 8).
+* **Human verification:** when v3 was adopted, no answer had been reviewed by a person. Section 8
+  has since recorded a first pass of the prompt v2 answers only.
 
 ### 7.7 Other observations to review
 
@@ -1223,6 +1224,39 @@ The most significant limitations involved temporal reasoning, conflicting inform
 
 Overall, the application demonstrated strong performance on direct factual questions, numerical extraction, missing-information scenarios, and prompt-injection resistance. Nevertheless, source verification remains necessary when using generated answers for consequential decisions.
 
+### 8.6 Record status and evidence
+
+*Added on 2026-12-05, when the documentation was reconciled, from the repository and the saved run
+files. For Angelique to confirm or correct.*
+
+Four kinds of evaluation evidence are kept apart in this report:
+
+| Kind | Status |
+|---|---|
+| Automated evaluation | Complete for every saved run: the scorer of record and the scoring audit (Sections 5 to 7) |
+| Human-written assessment of model outputs | Sections 8.1 to 8.5, for the 40 prompt v2 answers of 2026-11-14 only |
+| Human verification of reference answers | None. `reference_verified_by_human` is false for all 50 cases, and both relationship-annotation files are marked "not yet reviewed by a team member" |
+| Independent human review (a second reviewer) | None yet. The confirmation sheet in `evaluation/human_review/` is ready for it |
+
+What the repository shows about Sections 8.1 to 8.5:
+
+| Question | Evidence |
+|---|---|
+| Who wrote it | Angelique Membrido (Marie), as two web edits on 2026-12-05 (commits `f4de217` and `a69cfb4`). The section names no reviewer, gives no review date, and doesn't say whether a tool helped |
+| What was assessed | The 40 answers of the main prompt v2 run of 2026-11-14, the worksheet's run. No v1, v3, replication or generalization answer |
+| Criteria | The worksheet's: correctness (correct, partially correct, incorrect), citation support (supported, partially supported, no citations) and usefulness (1 to 5) |
+| Where the judgments are recorded | Only in Section 8.2. The worksheet's reviewer columns are blank, and there are no per-case notes, reviewer or date |
+| Agreement with the saved answers | Every factual finding was checked against the run file and holds. CF-02 leaves out $112,400. AMB-02 and MI-02 abstain without citations. SUM-02 says the table doesn't show which milestone November 3 belongs to. EXT-02 gives the date without the staff-training milestone. The counts in 8.1 follow from 8.2, and 39 of 40 answers passed the automatic scorer, which gives the reported 90% agreement |
+| Use of the source documents | Every detail the findings cite also appears in the worksheet's expected answers or responses. The one exception is SUM-02's remark that the milestone can be identified in the original document. The findings therefore neither show nor rule out that the PDFs were checked case by case |
+| Disagreements and corrections | Section 8.5 lists four answers the automatic scorer passed but this assessment did not: CF-01, AMB-02, SUM-02 and EXT-02. AMB-02 is a case the dataset leaves to human judgment (`evaluation_method: human`): its automatic pass accepts any of three statuses. No reference answer was corrected, and there is no second reviewer to disagree with |
+
+**Status.** This is a first-pass qualitative assessment written by a team member. It is consistent
+with the saved answers, but no review process is recorded. It is separate from both the automatic
+scores and a verified human evaluation. This report treats it as a first pass until:
+
+* the reviewer, the date and the method are recorded;
+* a second team member confirms the judgments, using the confirmation sheet.
+
 ## 9. Threats to validity
 
 * **Small, synthetic datasets.** The benchmark has 40 cases over 19 short pages, and the
@@ -1270,12 +1304,21 @@ Overall, the application demonstrated strong performance on direct factual quest
 * **Computed cost.** Costs are computed from the API's token counts at catalog prices, not taken
   from the invoice. They also depend on prompt caching, so the recorded costs of runs made at
   different times are not directly comparable; list-price costs are.
-* **Not yet human-reviewed.** No correctness or usefulness rating by a person exists yet.
+* **Human review is a first pass.** Section 8 rates only the 40 prompt v2 answers of 2026-11-14.
+  * It doesn't record its reviewer or date.
+  * It is not yet independently confirmed.
+  * No v1, v3, replication or generalization answer has a human rating.
 
 ## 10. Future improvements
 
-1. **Human review.** Complete the human review (Section 8), with two reviewers for the priority
-   cases, and report agreement between human and automatic scores.
+1. **Human review.** Confirm Section 8's first pass:
+   * record the reviewer and the date;
+   * fill in the worksheet;
+   * have a second reviewer check the priority cases, and report agreement between the two
+     reviewers;
+   * set `reference_verified_by_human` for the reference answers that were checked.
+
+   Section 8 already reports agreement with the automatic scores (90%).
 2. **Adopt the revised scoring.** After the team has reviewed it, have the runner record both rule
    sets in new result files, labelled, so old and new scores stay comparable.
 3. **Extend the generalization set.** Add team-written cases over real documents, with other
