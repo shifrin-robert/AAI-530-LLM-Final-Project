@@ -13,7 +13,7 @@ list prices.
 |---|---|
 | Date of research | 2026-11-13 |
 | Researched by | Claude Code (implementation assistant), from official provider documentation |
-| Decision owner | The team (Robert, Josue, Marie), after the live benchmark |
+| Decision owner | The team (Robert, Josue, Angelique), after the live benchmark |
 | Recommended provider / model | **OpenAI `gpt-6-luna`**, reasoning effort `low` (provisional) |
 | Escalation model if quality is insufficient | OpenAI `gpt-6.1-terra` |
 | Implemented alternatives | Anthropic `claude-haiku-5-5`; Google `gemini-3.1-flash-lite`; offline extractive baseline |
@@ -205,8 +205,8 @@ citation-support check (spot-check it by hand).
 points of the best model tested and it has no injection failures; otherwise move to the cheapest model
 that meets that bar.
 
-**Measured results (2026-11-14 and 2026-11-15, one model).** `gpt-6-luna` was scored automatically; no result has
-been human-reviewed. Full results are in `docs/EVALUATION_REPORT.md`, Sections 5, 7.3 and 7.5.
+**Measured results (2026-11-14 and 2026-11-15, one model).** `gpt-6-luna` was scored automatically. Only the v2
+answers have a human review, a first pass that is not yet confirmed (evaluation report, Section 8). Full results are in `docs/EVALUATION_REPORT.md`, Sections 5, 7.3 and 7.5.
 
 | Run | Passed | Notes |
 |---|---|---|

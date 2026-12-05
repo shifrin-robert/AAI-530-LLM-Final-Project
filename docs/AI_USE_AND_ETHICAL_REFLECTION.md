@@ -27,7 +27,7 @@ authorization. The checks that were actually performed:
 
 | Check | What it caught |
 |---|---|
-| 314 automated tests, all executed (`python -m pytest`, and in CI on Ubuntu and Windows) | Logic errors in extraction, chunking, retrieval, prompts, citation checks, providers and UI flows |
+| 357 automated tests, all executed (`python -m pytest`, and in CI on Ubuntu and Windows) | Logic errors in extraction, chunking, retrieval, prompts, citation checks, providers and UI flows |
 | Dataset integrity tests: every reference fact must appear on its expected page of the real PDFs | Protects against AI-drafted reference answers that the documents do not support; caught a hyphenation bug |
 | Provider contract tests against the real SDKs with mocked HTTP | Caught an adapter importing a library the current SDK no longer uses (`httpx` vs `httpx2`) |
 | Retrieval benchmark and offline end-to-end evaluation | Measured retrieval choices; revealed a ranking regression from boilerplate removal |
@@ -42,9 +42,19 @@ The full list of defects found and fixed is in `docs/PROMPT_AND_TESTING_APPENDIX
 
 **Human review.** **[TEAM TO CONFIRM]** Before submission each team member should record what they
 personally reviewed, for example: Robert reviewed the architecture and ran the app; Josue reviewed the
-prompts and ran the prompt comparison; Marie reviewed the test cases (setting
+prompts and ran the prompt comparison; Angelique Membrido (Marie) reviewed the test cases (setting
 `reference_verified_by_human` to true) and the ethics analysis. Do not record reviews that did not
 happen.
+
+What the repository shows so far (checked on 2026-12-05) does not settle this item, because each
+member still has to record their own review:
+* **Josue Sandoval:**
+  * an AI-use log for his sessions, `docs/ai_use_log.md`;
+  * his GitHub review of PR #2.
+* **Angelique Membrido (GitHub `angeliquemembrido`):** a first-pass review of the v2 answers in
+  `docs/EVALUATION_REPORT.md` Section 8. It doesn't state the reviewer, the date, or whether a tool
+  helped.
+* **Robert Shifrin:** his GitHub review requests and pull-request descriptions.
 
 ## 3. Limits of AI assistance in this project
 

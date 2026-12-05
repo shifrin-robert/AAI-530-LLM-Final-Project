@@ -1316,7 +1316,8 @@ def about_tab(settings: Settings, provider: LLMProvider) -> None:
     st.markdown("### About this project")
     st.markdown(
         md(
-            "Built for AAI-530 (Large Language Model Engineering) by Robert, Josue and Marie. Implementation was "
+            "Built for AAI-530 (Large Language Model Engineering) by Robert Shifrin, Josue Sandoval and "
+            "Angelique Membrido. Implementation was "
             "assisted by Claude Code and planning/review by ChatGPT; see `docs/AI_USE_AND_ETHICAL_REFLECTION.md`. "
             "All sample documents are synthetic."
         )

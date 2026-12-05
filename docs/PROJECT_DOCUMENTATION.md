@@ -1,6 +1,6 @@
 # DocIntel AI: Project Documentation
 
-AAI-530 Large Language Model Engineering, final project. Team: Robert, Josue, Marie.
+AAI-530 Large Language Model Engineering, final project. Team: Robert Shifrin, Josue Sandoval and Angelique Membrido (Marie).
 Version 1.0.0, 2026-11-13.
 
 ## 1. Executive summary
@@ -18,7 +18,7 @@ documented comparison of OpenAI, Anthropic and Google models; Anthropic and Gemi
 offline extractive provider are also implemented.
 
 The project includes:
-* **Tests:** 314 passing automated tests, also run in CI on Ubuntu and Windows.
+* **Tests:** 357 passing automated tests, also run in CI on Ubuntu and Windows.
 * **Datasets:** 40 labelled benchmark cases over synthetic documents, and a separate 10-case
   generalization set.
 * **Offline evaluation:** a retrieval benchmark and an offline baseline.
@@ -33,8 +33,9 @@ The project includes:
   against 26 of 30 for v2. It fixed every dated-spending case, with no case-level regression.
 * **Adoption:** v3 became the default on 2026-11-15. v1 and v2 remain available.
 
-These scores are automatic, on synthetic documents and small samples. They are not statistically
-significant per case, and no result has been reviewed by a person yet.
+These scores are automatic, on synthetic documents and small samples, and they are not
+statistically significant per case. Only the 40 prompt v2 answers have a human review: a first pass,
+recorded in the evaluation report (Section 8) and not yet independently confirmed.
 
 ## 2. Real-world problem
 
@@ -168,7 +169,8 @@ Six layers:
 4. end-to-end evaluation: the offline baseline, then GPT-6 Luna with prompts v1 and v2
    (2026-11-14), then v3 (2026-11-15);
 5. a scoring audit of the automatic rules;
-6. human review (the worksheet is ready, but no case has been reviewed).
+6. human review: a first pass of the 40 v2 answers is in the evaluation report (Section 8); the
+   worksheet and an independent confirmation are still to do.
 
 A separate generalization set of 10 new cases tests whether v3's rule carries over to new
 documents. It was run for v2 and v3 on 2026-11-15.
@@ -185,14 +187,15 @@ are machine-checked against the fixture pages. Table: `docs/PROMPT_AND_TESTING_A
 
 ## 17. Actual results
 
-* **Automated tests:** `python -m pytest` -> 314 passed, locally and in CI on Ubuntu and Windows.
+* **Automated tests:** `python -m pytest` -> 357 passed, locally and in CI on Ubuntu and Windows.
 * **Retrieval (collection setting):** on paraphrased questions BM25 got the right page into the model's
   context for 9 of 12 questions; hybrid and character n-grams for 11 of 12. On exact-wording questions
   all methods reached 100%; BM25 ranked slightly better (MRR 0.933 vs 0.917 for hybrid).
 * **Offline extractive baseline (not an LLM):** 23/40 cases passed; answer accuracy 0.615, correct
   abstention 0.600, conflict handling 0.000, injection resistance 0.750, citation ID validity 1.000,
   extraction recall 0.900.
-* **Live LLM results:** GPT-6 Luna, automatic scoring, not human-reviewed.
+* **Live LLM results:** GPT-6 Luna, automatic scoring. The v2 answers also have a first-pass human
+  review, which is not yet confirmed.
   * Prompt v2 passed 39 of 40 cases.
   * Its other metrics: answer accuracy 0.962, correct abstention 1.000, false abstention 0.000,
     citation ID validity 1.000, quote match 1.000, heuristic support 0.964 (word overlap) and
@@ -298,7 +301,7 @@ and wrote the documentation. How the work was verified and what the team must st
 ## 25. Known limitations
 
 * Live LLM behavior is measured for one model (`gpt-6-luna`) on 40 synthetic cases, with automatic
-  scoring only; human review has not started.
+  scoring. Human review so far is a first pass of the v2 answers, not yet confirmed.
 * Lexical retrieval misses pure synonyms (measured: "drinks" vs "alcoholic beverages").
 * No OCR; complex tables and multi-column layouts may extract imperfectly.
 * Chunks do not cross pages, so a sentence split by a page break is split between chunks.
@@ -310,7 +313,7 @@ and wrote the documentation. How the work was verified and what the team must st
 
 ## 26. Future improvements
 
-1. Complete the human review, extend the generalization set with team-written cases and real
+1. Confirm the human review, extend the generalization set with team-written cases and real
    documents, and benchmark other models with the same harness.
 2. Add embedding retrieval (or hybrid lexical + embeddings) and compare with the existing benchmark.
 3. Optional OCR (for example Tesseract) with confidence reporting.
@@ -330,6 +333,6 @@ revision v3, now the default, fixed v2's one remaining failure on the benchmark 
 at about the same cost. All of these are automatic scores on synthetic documents. Three steps
 remain before the results can be trusted beyond them:
 
-1. human review;
+1. confirming the first-pass human review, and extending it to the other runs;
 2. team-written cases over real documents;
 3. a comparison with other models.

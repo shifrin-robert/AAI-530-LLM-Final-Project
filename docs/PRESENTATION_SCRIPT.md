@@ -2,12 +2,15 @@
 
 No recording exists yet; the team records it. Timing target: **introduction 4:35** (limit 5:00),
 **live demonstration 7:00** (minimum 5:00), **results and conclusion 2:30**, total about 14 minutes.
-Speaker assignments follow the proposed responsibilities and can be swapped.
+Speaker assignments follow the proposed responsibilities and can be swapped. Angelique Membrido is
+the team member the brief calls Marie.
 
 The live evaluation was run on 2026-11-14, so the results slide uses its measured numbers from
-`docs/EVALUATION_REPORT.md`. Never present estimates as results. Always say that the scores are
-automatic and not human-reviewed, unless the team finishes the human review before recording; in
-that case use its results.
+`docs/EVALUATION_REPORT.md`. Never present estimates as results.
+
+Always say that the scores are automatic. Only the v2 answers have a human review: a first pass
+(evaluation report, Section 8) that is not yet independently confirmed. If the team confirms it
+before recording, present its results as confirmed.
 
 ## Running order
 
@@ -20,18 +23,18 @@ that case use its results.
 | 5 | API and model selection | Robert | 0:40 |
 | 6 | Prompt engineering | Josue | 0:40 |
 | 7 | Grounding and citation checks | Josue | 0:25 |
-| 8 | Evaluation design | Marie | 0:30 |
-| 9 | Responsible use | Marie | 0:25 |
-| 10 | Live demonstration (see `DEMO_WALKTHROUGH.md`) | Robert drives; Josue and Marie narrate their parts | 7:00 |
-| 11 | Results | Marie | 1:00 |
-| 12 | Limitations | Marie | 0:30 |
+| 8 | Evaluation design | Angelique | 0:30 |
+| 9 | Responsible use | Angelique | 0:25 |
+| 10 | Live demonstration (see `DEMO_WALKTHROUGH.md`) | Robert drives; Josue and Angelique narrate their parts | 7:00 |
+| 11 | Results | Angelique | 1:00 |
+| 12 | Limitations | Angelique | 0:30 |
 | 13 | AI-assisted development | Josue | 0:30 |
 | 14 | Future work and close | Robert | 0:30 |
 
 ## Slides and speaker notes
 
 ### Slide 1: DocIntel AI (0:10)
-**On slide:** DocIntel AI. Grounded answers from your PDFs. AAI-530 Final Project. Robert, Josue, Marie.
+**On slide:** DocIntel AI. Grounded answers from your PDFs. AAI-530 Final Project. Robert, Josue, Angelique.
 **Notes:** "We built DocIntel AI, an assistant that answers questions about your documents and shows
 you exactly where every answer comes from."
 
@@ -87,8 +90,8 @@ matched against the passage text, and the evidence panel highlights them."
 ### Slide 8: Evaluation design (0:30)
 **On slide:** 40 labelled cases in 11 categories over synthetic PDFs; 12 paraphrase retrieval
 questions; metrics: accuracy, abstention, conflicts, injection resistance, citation validity, quote
-match, cost; 314 automated tests.
-**Notes (Marie):** "Every reference answer is checked automatically against the actual PDF page, so
+match, cost; 357 automated tests.
+**Notes (Angelique):** "Every reference answer is checked automatically against the actual PDF page, so
 our labels can be verified."
 
 ### Slide 9: Responsible use (0:25)
@@ -102,7 +105,7 @@ Follow `docs/DEMO_WALKTHROUGH.md`.
 ### Slide 11: Results (1:00)
 **On slide (measured, automatic scoring):**
 
-* 314 tests pass, also in CI on Ubuntu and Windows.
+* 357 tests pass, also in CI on Ubuntu and Windows.
 * Retrieval: on paraphrased questions, keyword search got the right page to the model 9 of 12
   times, hybrid 11 of 12. One synonym question ("drinks" vs "alcoholic beverages") defeats every
   lexical method.
@@ -113,12 +116,12 @@ Follow `docs/DEMO_WALKTHROUGH.md`.
   * 10 new cases written to test it: 30 of 30 against 26 of 30;
   * spending reported on two dates: 6 of 6 against 2 of 6;
   * no case got worse.
-* These are automatic scores on synthetic documents; none is human-verified, and they are not
-  accuracy on arbitrary documents.
+* These are automatic scores on synthetic documents, not accuracy on arbitrary documents. Only the
+  v2 answers have a human review, a first pass not yet confirmed.
 * In 383 live case runs: no fabricated citation and no prompt leak; every missing-information case
   abstained correctly. Total cost $0.099.
 
-**Notes (Marie):** "The baseline's failures show why an LLM with our prompts is needed. The live
+**Notes (Angelique):** "The baseline's failures show why an LLM with our prompts is needed. The live
 model fixes most of them. Its one real failure is CF-02: asked how much has been spent to date, it
 usually gave only the latest figure, although both figures were in its context. It passed once in
 four tries. Our scoring audit found two automatic rules that were too strict. For example, an answer
@@ -131,11 +134,11 @@ we wrote 10 new cases with new documents, and fixed the criteria before running 
 30 runs and v2 passed 26. v3 kept every figure from different dates, still flagged both real
 contradictions, and didn't invent conflicts between figures that agree. It met all five criteria,
 so we made it the default. These samples are small and the runs repeat the same questions, so the
-difference isn't statistically significant. None of this has been reviewed by a person yet; the
-review worksheet is ready."
+difference isn't statistically significant. Only the v2 answers have had a first human review, and
+it still needs confirming."
 
 ### Slide 12: Limitations (0:30)
-**On slide:** One model measured, scored automatically, not yet human-reviewed; small synthetic
+**On slide:** One model measured, scored automatically, human review only a first pass; small synthetic
 datasets (v3's gain rests on three similar cases); synonyms; no OCR; heuristic checks; prototype
 security.
 
