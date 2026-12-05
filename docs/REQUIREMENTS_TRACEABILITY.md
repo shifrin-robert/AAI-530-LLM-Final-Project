@@ -5,7 +5,7 @@ Status key:
 | Status | Meaning |
 |---|---|
 | **COMPLETE** | Implemented and verified |
-| **LIVE-TESTED** | Run against a real LLM API (OpenAI `gpt-6-luna`, 2026-11-14) and scored automatically. Only the v2 answers have a human review, a first pass that is not yet confirmed |
+| **LIVE-TESTED** | Run against a real LLM API (OpenAI `gpt-6-luna`, 2026-11-14) and scored automatically. Only the v2 answers have a human review, a first pass that is not yet independently confirmed |
 | **IMPLEMENTED, NOT LIVE-VERIFIED** | Implemented and tested offline only |
 | **PARTIAL** | Some work remains |
 | **BLOCKED** | Needs an external authorization or resource |

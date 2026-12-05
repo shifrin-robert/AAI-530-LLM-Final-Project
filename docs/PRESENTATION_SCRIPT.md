@@ -117,7 +117,7 @@ Follow `docs/DEMO_WALKTHROUGH.md`.
   * spending reported on two dates: 6 of 6 against 2 of 6;
   * no case got worse.
 * These are automatic scores on synthetic documents, not accuracy on arbitrary documents. Only the
-  v2 answers have a human review, a first pass not yet confirmed.
+  v2 answers have a human review, a first pass not yet independently confirmed.
 * In 383 live case runs: no fabricated citation and no prompt leak; every missing-information case
   abstained correctly. Total cost $0.099.
 

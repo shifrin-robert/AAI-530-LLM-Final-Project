@@ -10,8 +10,9 @@ full record, with every prompt, all 40 test cases, 27 revisions and more outputs
 * Every output quoted here is copied unedited from a run file in `evaluation/results/` or
   `evaluation/experiments/v3_comparison/results/`.
 * All live runs used OpenAI `gpt-6-luna` with hybrid retrieval and the same settings.
-* Pass and fail are **automatic scores** (`evaluation/scoring.py`). **Human review is pending**: the
-  worksheet is ready, but no case has been rated yet (checked on 2026-12-03).
+* Pass and fail are **automatic scores** (`evaluation/scoring.py`). A first-pass human assessment
+  of the v2 answers is recorded in the evaluation report, Section 8. Independent confirmation and
+  reference-answer verification are pending (checked on 2026-12-05).
 * With 40 cases and up to three runs each, none of the differences below is statistically
   significant. They are evidence of direction, not proof.
 
@@ -104,9 +105,10 @@ run on them**, to check that v3 was not tuned to CF-02 alone (`evaluation/genera
 * for extraction, recall of expected items of at least 0.8;
 * for comparison, amended terms are not labelled contradictions.
 
-**Human criteria (pending):** correctness, citation support and usefulness (1-5) for each case, in
+**Human criteria:** correctness, citation support and usefulness (1-5) for each case, in
 `evaluation/human_review/` (correct, partially correct or incorrect; supported, partially
-supported, unsupported or no citations).
+supported, unsupported or no citations). The first pass in the evaluation report, Section 8,
+applied them to the 40 v2 answers; independent confirmation is pending.
 
 **Criteria fixed before the v3 run** (committed in `f02011b`): CF-02 passes at least 2 of 3 runs; no
 other case passes fewer runs than with v2; source-relationship handling does not drop; answers grow
@@ -286,7 +288,9 @@ tests used three runs.
 
 ## 10. Open limitations
 
-* **No human review yet.** All results are automatic scores. A passing citation check shows that
+* **Human review is a first pass.** Every result here is an automatic score. A first-pass human
+  assessment of the v2 answers is recorded in the evaluation report, Section 8; independent
+  confirmation and reference-answer verification are pending. A passing citation check shows that
   the quote exists, not that it supports the claim.
 * **Small sample.** 40 + 10 cases, three runs at most; no difference is statistically significant.
 * **One model.** Only `gpt-6-luna` was measured. The comparison with other hosted models and a
