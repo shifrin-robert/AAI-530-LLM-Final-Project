@@ -7,7 +7,7 @@ pre-run cost estimates and the expected cost of proposed runs, are labelled as s
 
 | Layer | What it shows | Status |
 |---|---|---|
-| A. Automated tests (`pytest`) | The code does what it claims: parsing, chunking, retrieval, prompts, citation checks, providers, UI, scoring | **Run: 314 passed**, locally and in CI on Ubuntu and Windows |
+| A. Automated tests (`pytest`) | The code does what it claims: parsing, chunking, retrieval, prompts, citation checks, providers, UI, scoring | **Run: 356 passed**, locally and in CI on Ubuntu and Windows |
 | B. Retrieval benchmark | How well each search method puts the right page in front of the model | **Run** (offline, deterministic) |
 | C. End-to-end offline baseline | The full pipeline on 40 labelled cases with the extractive (non-LLM) provider | **Run** (offline, deterministic) |
 | D. Live LLM evaluation | GPT-6 Luna on the 40 cases: prompt v1 against v2 and v2 three more times (2026-11-14); prompt v3 three times (2026-11-15), now the default | **Run**, scored automatically (Sections 5 and 7.3) |
@@ -1235,7 +1235,7 @@ Four kinds of evaluation evidence are kept apart in this report:
 |---|---|
 | Automated evaluation | Complete for every saved run: the scorer of record and the scoring audit (Sections 5 to 7) |
 | Human-written assessment of model outputs | Sections 8.1 to 8.5, for the 40 prompt v2 answers of 2026-11-14 only |
-| Human verification of reference answers | None. `reference_verified_by_human` is false for all 50 cases, and both relationship-annotation files are marked "not yet reviewed by a team member" |
+| Human verification of reference answers | None. `reference_verified_by_human` is false for all 50 cases, and both relationship-annotation files are marked "not yet reviewed by a team member". The reference-check sheet in `evaluation/human_review/` is ready for it |
 | Independent human review (a second reviewer) | None yet. The confirmation sheet in `evaluation/human_review/` is ready for it |
 
 What the repository shows about Sections 8.1 to 8.5:
@@ -1256,6 +1256,8 @@ scores and a verified human evaluation. This report treats it as a first pass un
 
 * the reviewer, the date and the method are recorded;
 * a second team member confirms the judgments, using the confirmation sheet.
+
+The steps, and who does each, are in `docs/HUMAN_REVIEW_GUIDE.md`.
 
 ## 9. Threats to validity
 
@@ -1311,7 +1313,7 @@ scores and a verified human evaluation. This report treats it as a first pass un
 
 ## 10. Future improvements
 
-1. **Human review.** Confirm Section 8's first pass:
+1. **Human review.** Confirm Section 8's first pass (steps in `docs/HUMAN_REVIEW_GUIDE.md`):
    * record the reviewer and the date;
    * fill in the worksheet;
    * have a second reviewer check the priority cases, and report agreement between the two

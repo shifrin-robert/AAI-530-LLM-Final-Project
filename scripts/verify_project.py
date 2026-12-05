@@ -45,6 +45,7 @@ REQUIRED_FILES = [
     "docs/DEMO_WALKTHROUGH.md",
     "docs/REQUIREMENTS_TRACEABILITY.md",
     "docs/TEAM_CONTRIBUTIONS.md",
+    "docs/HUMAN_REVIEW_GUIDE.md",
     "docs/LIVE_EVALUATION_GUIDE.md",
     "docs/BYOK_SECURITY_REVIEW.md",
 ]

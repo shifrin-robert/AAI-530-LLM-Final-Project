@@ -10,29 +10,35 @@
     python -m evaluation.make_review_sheet evaluation/results/<run>.json --repeats evaluation/results/<run_x3>.json
 
 The automatic columns are copied from the saved run files, which are only read. The reviewer
-columns (correctness, citation support, usefulness, notes, reviewer, review date) are always left blank:
-only a person who has reviewed the case fills them in. See evaluation/human_review/README.md.
+columns (correctness, citation support, usefulness, notes, reviewer, review date) are left blank:
+only a person who has reviewed the case fills them in. Running the script again over a sheet that
+has entries rewrites the automatic columns and keeps the entries. See evaluation/human_review/README.md
+and docs/HUMAN_REVIEW_GUIDE.md.
 """
 
 from __future__ import annotations
 
 import argparse
-import csv
 import json
+import sys
 from pathlib import Path
+
+from evaluation import review_records
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE_PATH = HERE / "human_review_template.csv"
 REVIEW_DIR = HERE / "human_review"
 
-REVIEWER_COLUMNS = [
-    "Human correctness judgment",
-    "Citation-support judgment",
-    "Usefulness (1-5)",
-    "Notes",
-    "Reviewer",
-    "Review date",
-]
+JUDGMENT = review_records.Judgment(
+    correctness="Human correctness judgment",
+    citation="Citation-support judgment",
+    usefulness="Usefulness (1-5)",
+    notes="Notes",
+    reviewer="Reviewer",
+    date="Review date",
+)
+REVIEWER_COLUMNS = list(JUDGMENT)
+ROW_KEY = ("Test ID", "Run ID")  # how a rebuild finds the row an entry belongs to
 COLUMNS = [
     "Test ID",
     "Category",
@@ -150,7 +156,13 @@ def citation_text(grounding: dict | None) -> str:
     )
 
 
-def _expected_pages(case: dict) -> str:
+def question_text(case: dict) -> str:
+    if case.get("question"):
+        return case["question"]
+    return f"Focus: {case['focus']}" if case.get("focus") else "(whole document)"
+
+
+def expected_pages(case: dict) -> str:
     evidence = case["expected"].get("evidence") or []
     if evidence:
         return "; ".join(f"{e['document']} p{e['page']}" for e in evidence)
@@ -177,10 +189,9 @@ def build_rows(run: dict | None, repeats: dict | None = None) -> list[dict]:
             "Test ID": case["id"],
             "Category": case["category"],
             "Task": task,
-            "User question": case.get("question")
-            or (f"Focus: {case['focus']}" if case.get("focus") else "(whole document)"),
+            "User question": question_text(case),
             "Expected answer": case["criteria"],
-            "Expected source pages": _expected_pages(case),
+            "Expected source pages": expected_pages(case),
             "Response status": (result.get("output") or {}).get("status", ""),
             "Actual response": response_text(task, result.get("output")),
             "Source references": "; ".join(result.get("cited_pages") or []),
@@ -196,12 +207,7 @@ def build_rows(run: dict | None, repeats: dict | None = None) -> list[dict]:
 
 
 def write_rows(path: Path, rows: list[dict]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # utf-8-sig so that Excel shows curly quotes and dashes correctly
-    with path.open("w", newline="", encoding="utf-8-sig") as handle:
-        writer = csv.DictWriter(handle, fieldnames=COLUMNS)
-        writer.writeheader()
-        writer.writerows(rows)
+    review_records.write(path, COLUMNS, rows)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -219,8 +225,19 @@ def main(argv: list[str] | None = None) -> int:
     else:
         out = REVIEW_DIR / f"{run['metadata']['run_id']}_human_review.csv"
     rows = build_rows(run, repeats)
+    if out.is_file():
+        try:
+            rows = review_records.keep_entries(
+                rows, review_records.read(out), REVIEWER_COLUMNS, ROW_KEY
+            )
+        except ValueError as error:
+            print(
+                f"Not written, to avoid losing reviewer entries in {out}: {error}", file=sys.stderr
+            )
+            return 1
     write_rows(out, rows)
-    print(f"Wrote {out} ({len(rows)} rows; reviewer columns left blank)")
+    kept = sum(review_records.has_entries(row, REVIEWER_COLUMNS) for row in rows)
+    print(f"Wrote {out} ({len(rows)} rows; reviewer entries kept for {kept})")
     return 0
 
 

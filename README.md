@@ -170,7 +170,7 @@ sidebar to use a hosted model. See the [user guide](docs/USER_GUIDE.md).
 python -m pytest
 ```
 
-All 314 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
+All 356 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
 are tested against the real SDKs with mocked HTTP; the UI is tested headlessly with Streamlit's
 AppTest.
 
@@ -234,6 +234,8 @@ that every automatic check passed on these 10 cases.
   * the worksheet in `evaluation/human_review/` is still blank;
   * no reference answer is marked as human-verified.
 
+  The steps to finish it are in [docs/HUMAN_REVIEW_GUIDE.md](docs/HUMAN_REVIEW_GUIDE.md).
+
   Every other answer is scored automatically only: v1, v3, the replication runs and the
   generalization set.
 * **Prompts:** v1 and v2 do not differ significantly on 40 cases.
@@ -270,7 +272,7 @@ src/docintel/                Application package
   qa.py, summarization.py, extraction.py, comparison.py   Task workflows
   session.py, security.py, workflow_utils.py
 prompts/                     Versioned prompt templates (QA v1, v2 and v3 (default), summary, extraction, comparison)
-tests/                       314 automated tests (offline)
+tests/                       356 automated tests (offline)
 evaluation/                  Fixtures, labelled cases, runners, scoring, scoring audit, results, review worksheet,
                              generalization set
 scripts/                     Cost estimate and project audit
@@ -295,6 +297,7 @@ assets/screenshots/          Screenshots of the running app (offline demo mode)
 | [Presentation script](docs/PRESENTATION_SCRIPT.md), [demo walkthrough](docs/DEMO_WALKTHROUGH.md) | Recorded presentation materials |
 | [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) | Course requirements mapped to evidence |
 | [Team contributions](docs/TEAM_CONTRIBUTIONS.md) | Editable contribution record |
+| [Human review guide](docs/HUMAN_REVIEW_GUIDE.md) | What is left of the human review, who does each step, and the fields the team must confirm |
 
 ## Known limitations
 

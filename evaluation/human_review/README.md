@@ -1,46 +1,69 @@
 # Human review materials
 
-* **Worksheet:** `20261114T203837Z_openai_gpt-6-luna_v2_live-v2_human_review.csv` lists all 40
-  evaluation cases with the answers from the main live run (GPT-6 Luna, prompt v2, 2026-11-14).
-* **Confirmation sheet:** `..._confirmation_sheet.csv` sets out the same cases for a second
-  reviewer. See [Confirmation sheet](#confirmation-sheet-second-reviewer).
+The steps to finish the human review, and who does each, are in
+[docs/HUMAN_REVIEW_GUIDE.md](../../docs/HUMAN_REVIEW_GUIDE.md).
+
+| Sheet | What it is for |
+|---|---|
+| `20261114T203837Z_openai_gpt-6-luna_v2_live-v2_human_review.csv` (the worksheet) | The first pass, case by case: the 40 answers of the main live run (GPT-6 Luna, prompt v2, 2026-11-14) |
+| `20261114T203837Z_openai_gpt-6-luna_v2_live-v2_confirmation_sheet.csv` | The same cases for a second reviewer, with the first-pass judgments in the last three columns |
+| `reference_answer_check.csv` | The reference answers of all 50 labelled cases, for a person to check |
 
 **Status.**
-* **Worksheet:** the reviewer columns are still blank. They must stay blank until someone has
-  actually reviewed a case.
+* **Worksheet:** the reviewer columns are still blank. They stay blank until someone has actually
+  reviewed a case.
 * **First pass:** a qualitative assessment of these 40 answers is in `docs/EVALUATION_REPORT.md`,
   Section 8. Angelique Membrido (Marie) added it on 2026-12-05. It doesn't record its reviewer, date
   or method, and no second reviewer has confirmed it (Section 8.6).
-* **To complete the record:**
-  * enter those judgments in this worksheet with the reviewer's name and the review date;
-  * have a second team member confirm them with the confirmation sheet.
+* **Confirmation sheet and reference check:** not started.
+
+**Checks.** Each sheet has automatic columns, rebuilt from the repository's files, and columns that
+only a person fills in. The tests require:
+* the automatic columns to match a fresh build;
+* each row to be either untouched or complete: allowed values, a note for any judgment other than
+  correct and supported, a name, and a `YYYY-MM-DD` date;
+* the worksheet's judgments to match Section 8.2 of the report, and its counts in 8.1 to follow
+  from 8.2;
+* `reference_verified_by_human` to be true exactly for the cases the reference check records as
+  holding.
+
+Running a sheet's build command again rewrites its automatic columns and keeps every entry. It
+refuses to write if an entry would be lost.
 
 ## Confirmation sheet (second reviewer)
 
-`20261114T203837Z_openai_gpt-6-luna_v2_live-v2_confirmation_sheet.csv` has, for each of the 40 cases:
+Each of the 40 cases has:
 * the worksheet's automatic columns;
-* blank columns for a second reviewer;
+* six blank columns for the second reviewer: correctness, citation support, usefulness, notes, name
+  and review date;
 * in the last three columns, the first-pass judgments, copied word for word from Section 8.2 of the
   evaluation report.
 
-`python -m evaluation.make_confirmation_sheet` rebuilds it, and `tests/test_confirmation_sheet.py`
-checks that it still matches Section 8.2 and that the second-reviewer columns are blank.
+Commands:
+* `python -m evaluation.make_confirmation_sheet` rebuilds the sheet, for example after a correction
+  to Section 8.2;
+* `python -m evaluation.make_confirmation_sheet --summary` reports how often the two reviews agree
+  and lists the disagreements to settle. It writes nothing.
 
-1. Judge each case yourself first, following [How to review](#how-to-review), and fill in the
-   second-reviewer columns: correctness, citation support, usefulness, notes, your name and the date.
-2. Only then read the first-pass columns, and record for each case whether you agree.
-3. Report the result in `docs/EVALUATION_REPORT.md`, Section 8:
-   * both reviewers' names and dates;
-   * the share of cases on which you agree;
-   * every disagreement and how it was settled.
+The second reviewer judges each case first, following [How to review](#how-to-review), and commits
+those entries before reading the first-pass columns. Disagreements are settled in the report, not in
+the sheet (guide, step 3).
 
 ## Reference answers
 
-No reference answer has been verified by a person yet. To verify one, check its expected answer
-against the expected page in `evaluation/fixtures/`. If it holds, set `reference_verified_by_human`
-to `true` for that case in `evaluation/test_cases.json` (or `evaluation/generalization/cases.json`),
-in a reviewed pull request. Record a reference answer that is wrong in Notes. Don't change it
-without the team's agreement, and never after looking at a model's results to make a run pass.
+`reference_answer_check.csv` lists the 40 benchmark cases and the 10 generalization cases. For
+each, it shows the question, the expected answer, what the scorer requires, and the expected source
+pages. The checker fills in four columns: whether the reference holds (yes or no), the problem found
+if not, their name and the date.
+
+Commands:
+* `python -m evaluation.make_reference_sheet` rebuilds the sheet;
+* `python -m evaluation.make_reference_sheet --set-flags` sets `reference_verified_by_human` in
+  `evaluation/test_cases.json` and `evaluation/generalization/cases.json` from the sheet. It changes
+  only those flags.
+
+A reference answer that is wrong stays as it is until the team agrees on a correction, and it is
+never changed after looking at a model's results to make a run pass.
 
 ## The worksheet
 
@@ -50,8 +73,8 @@ The sheet was generated with:
 python -m evaluation.make_review_sheet evaluation/results/20261114T203837Z_openai_gpt-6-luna_v2_live-v2.json --repeats evaluation/results/20261114T205255Z_openai_gpt-6-luna_v2_live-v2-x3.json
 ```
 
-Running it again overwrites the sheet. Once reviewing has started, write any new version to a
-different file with `--out`.
+Running it again rewrites the automatic columns and keeps the reviewer entries. To write a copy
+elsewhere, use `--out`.
 
 ## Columns
 
@@ -90,7 +113,8 @@ different file with `--out`.
    `evaluation/fixtures/` and check that they say what the response says.
 3. Judge the response against the question, not only against the expected answer. A response can
    contain every expected fact and still be wrong, or be phrased differently and still be right.
-4. If two people review a case, record any disagreement in Notes.
+4. A second reviewer uses the confirmation sheet. Disagreements are settled in the report, not in
+   the sheets (guide, step 3).
 5. Never edit the run files in `evaluation/results/`. When the review is finished, add the counts
    from this sheet to `docs/EVALUATION_REPORT.md`, Section 8, with the reviewers' names and dates.
 

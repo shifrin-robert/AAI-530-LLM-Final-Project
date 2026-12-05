@@ -68,7 +68,8 @@ def test_two_cases_for_each_situation_with_matching_annotations():
     for case in CASES:
         annotation = RELATIONSHIPS["cases"][case["id"]]
         assert annotation["relationship"] == TYPE_TO_RELATIONSHIP[case["generalization_type"]]
-        assert case["reference_verified_by_human"] is False
+        # true only for a case the reference check records: tests/test_reference_sheet.py
+        assert isinstance(case["reference_verified_by_human"], bool)
         assert case["criteria"] and case["question"] and case["expected"]["evidence"]
 
 
