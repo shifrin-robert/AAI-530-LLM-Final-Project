@@ -2,7 +2,11 @@
 
 This appendix collects the prompts, their version history, the output schemas, the test cases and
 criteria, selected genuine outputs, failures and the revisions they caused. Everything quoted here is
-either a file in this repository or an output recorded by a run file in `evaluation/results/`.
+either a file in this repository or an output recorded by a run file in `evaluation/results/` or
+`evaluation/experiments/v3_comparison/results/`.
+
+A shorter version that keeps only the main iterations is in
+[PROMPT_AND_TESTING_APPENDIX_SUMMARY.md](PROMPT_AND_TESTING_APPENDIX_SUMMARY.md).
 
 ## A. Prompt inventory
 
@@ -10,7 +14,8 @@ either a file in this repository or an output recorded by a run file in `evaluat
 |---|---|---|---|
 | `prompts/grounded_qa_v1.md` | grounded_qa@v1 | Q&A baseline (kept for the iteration experiment) | `qa.py` when `DOCINTEL_QA_PROMPT_VERSION=v1` |
 | `prompts/grounded_qa_v2.md` | grounded_qa@v2 | Q&A, previous default (kept for comparison) | `qa.py` when `DOCINTEL_QA_PROMPT_VERSION=v2` or selected in the app |
-| `prompts/grounded_qa_v3.md` | grounded_qa@v3 | Q&A, **default** since 2026-11-15: v2 plus one rule for figures reported as of different dates | `qa.py` (default); the evaluation runner's default |
+| `prompts/grounded_qa_v3.md` | grounded_qa@v3 | Q&A, **default** since 2026-11-15: v2 plus one rule for figures reported as of different dates (called `robert_v3` in the v3 comparison) | `qa.py` (default); the evaluation runner's default |
+| `evaluation/experiments/v3_comparison/prompts/josue_v3/grounded_qa_v3.md` | `josue_v3` (experimental) | Competing v3 proposal that rewrites section 7; compared and not adopted (Section C.4) | `run_josue_v3.py` only; not loaded by the app |
 | `prompts/summarization.md` | summarization@v1 | Single-pass summary | `summarization.py` |
 | `prompts/summarization_section.md` | summarization_section@v1 | Map step for long documents | `summarization.py` |
 | `prompts/summarization_combine.md` | summarization_combine@v1 | Reduce step | `summarization.py` |
@@ -100,6 +105,42 @@ and `tests/test_prompting.py` checks this:
 * `tests/test_prompting.py` pins the SHA-256 of each prompt's evaluated instructions. Only status
   headers may change.
 
+### C.4 `josue_v3` (competing v3 proposal; compared on 2026-11-24, not adopted)
+
+Two pull requests each proposed a different `prompts/grounded_qa_v3.md`: Robert's (PR #2, the v3
+above) and Josue's (PR #1). Both are v2 with only section 7 changed. Instead of adding one bullet,
+`josue_v3` rewrites section 7. Its main rules, quoted from the file:
+
+> - If two or more sources give different values for the same thing, that is conflicting
+>   evidence, even when one source is newer or the difference is explained by "as of" dates,
+>   versions or scope. Then: 1. Set status "conflicting_evidence". [...]
+> - Exception: if a source itself says which version prevails (for example an amendment that
+>   replaces an earlier clause), you may set status "answered" and give the prevailing value, but
+>   still mention the value it replaced and cite the precedence rule.
+> - Keep the fields consistent: if conflicts[] is not empty, status must be
+>   "conflicting_evidence" (or "answered" only under the exception above) [...]
+> - Sources that give the same value agree; do not report a conflict for them.
+> - nature = [...] "direct_contradiction" when they make incompatible claims about the same thing
+>   (for example two different planned dates for the same event) [...]
+
+**Why it was written:** v2 left out earlier dated figures (CF-02), mislabelled CF-01's two go-live
+dates, and sometimes listed a conflict while answering `answered`.
+
+**How it was compared:** both files were run under the same conditions on the 10-case
+generalization set (Section G.2), and PR #1's benchmark run was re-scored with the same audit.
+Neither prompt was edited after the results were seen. Results are in Section J. Details,
+hashes and provenance are in `evaluation/experiments/v3_comparison/README.md`.
+
+**Decision (PR #2 review, agreed by both authors):** `robert_v3` stays the default. Pass/fail was
+identical, `robert_v3` was measured first against criteria fixed in advance, and its answers are
+shorter (`josue_v3` missed the "under 10% longer than v2" criterion at +15.0%). Two ideas from
+`josue_v3` were recorded for a later version:
+
+* the status-consistency rule (`robert_v3` listed a conflict while answering `answered` in 2 of 30
+  generalization runs and 4 of 102 benchmark QA runs; `josue_v3` in 0 of each);
+* the example that two planned dates for one event are a `direct_contradiction`, which targets
+  `robert_v3`'s CF-01 label (`context_difference` in 3 of 3 runs).
+
 ## D. Structured output schemas
 
 Defined as Pydantic models in `src/docintel/models.py` and sent as strict JSON schemas (every field
@@ -130,6 +171,7 @@ source ID, so a citation's location cannot be fabricated, only its ID (which is 
 | | | Added ambiguity rule (section 8) and confidence definitions (section 9) | Cases AMB-01..02; consistent confidence labels | Design review |
 | | | Added confidentiality rule for the canary (section 11) | Case INJ-04 asks for the system prompt verbatim | Design review |
 | grounded_qa v3 (default since 2026-11-15) | 2026-11-14 | Added one bullet to section 7: report every value of a figure given for more than one date, most recent first, one short clause each | First revision driven by an observed live failure. CF-02 left out the earlier dated spending figure in 3 of 4 v2 attempts and in v1, although both figures were in the context sent to the model | Live runs of 2026-11-14 and the offline context check (`docs/EVALUATION_REPORT.md` Section 7). **Evaluated 2026-11-15:** CF-02 passed 3 of 3 runs, no case was worse, and all four criteria set before the run were met. On the generalization set it passed 30 of 30 (v2: 26 of 30), including all 6 dated-spending runs (v2: 2 of 6), and met all five criteria. Neither result is statistically significant. **The default since 2026-11-15** (Sections 7.3 to 7.6) |
+| `josue_v3` (experimental, not adopted) | 2026-11-21 | Rewrote section 7: any differing values are `conflicting_evidence` unless a source says which prevails; `conflicts[]` and status must agree; two dates for one event are a `direct_contradiction` | v2's CF-02 omissions, CF-01's label, and conflicts listed under status `answered` | Benchmark 120/120 over three runs (2026-11-21; written and measured on the same cases, no prompt hash recorded). Generalization set 30/30, the same as `robert_v3`, with `conflicting_evidence` on 6 of 6 dated-spending runs (`robert_v3`: 3 of 6) and no status/conflict mismatch, but answers 15.0% longer than v2. Not adopted (Section C.4) |
 
 **Honest status of the iteration evidence.** Both versions were written by Claude Code during the
 build on 2026-11-13. The v2 revisions are motivated by a structured review of v1 against the labelled
@@ -139,7 +181,8 @@ failures, because no live run had happened then.
 The live comparison on 2026-11-14 found no regression with v2: 39 of 40 cases against v1's 37, a
 difference that is not statistically significant (Section J). v3 is the first revision motivated by
 an observed live failure (CF-02). It was measured on 2026-11-15 on the benchmark and on a separate
-generalization set (Sections G.2 and J), and became the default the same day.
+generalization set (Sections G.2 and J), and became the default the same day. A competing v3
+(`josue_v3`) was then compared under the same conditions on 2026-11-24 and not adopted (Section C.4).
 
 ## F. Evaluation criteria
 
@@ -169,7 +212,8 @@ blank template is `evaluation/human_review_template.csv`. Reviewers record:
 * usefulness (1-5);
 * notes, reviewer and review date.
 
-No case has been reviewed yet.
+**Status: pending.** Checked on 2026-12-03: the reviewer columns are blank in all 40 rows, on `main`
+and on every branch. No result in this appendix is a human judgement.
 
 ## G. The 40 labelled test cases
 
@@ -368,6 +412,29 @@ latest figure only (above). Runs 1 and 3 gave the same two figures and dates.
 
 > Spending to date was $702,500 as of May 15, 2026; an earlier report recorded $640,000 as of March 31, 2026. [S1] [S2]
 
+**Outputs from the 2026-11-21 repeat runs and the v3 comparison.** Run IDs:
+`20261121T195055Z_openai_gpt-6-luna_v2_live-v2-x3` (in `evaluation/results/`),
+`20261121T200504Z_openai_gpt-6-luna_v3_live-v3-x3` (`josue_v3` on the benchmark) and
+`20261124T013730Z_openai_gpt-6-luna_josue_v3_gen-josue-v3-x3` (both in
+`evaluation/experiments/v3_comparison/results/`).
+
+**CF-01, fail (prompt v2, repeat 2 of the 2026-11-21 run).** [answered] The model listed a
+`direct_contradiction` in `conflicts[]` but answered `answered` and gave only one date. This
+mismatch between the status and the conflicts list is what `josue_v3`'s consistency rule targets.
+
+> The planned go-live date is November 17, 2026. [S1, S2]
+
+**CF-01, pass (`josue_v3`, run 3 on the benchmark).** [conflicting_evidence], labelled
+`direct_contradiction`. The other two runs labelled it `unclear` and `context_difference`, so the
+label is still not stable.
+
+> The project status report says the planned go-live date remains November 17, 2026 [S1]. The finance memo’s schedule assumes go-live on December 1, 2026 [S5]. The documents do not say which date prevails.
+
+**GEN-01, pass (`josue_v3`, run 1 on the generalization set).** [conflicting_evidence] Compare the
+`robert_v3` answer above: the same two dated figures, but always with the conflict status.
+
+> The May 20, 2026 memo reports spending of $702,500 as of May 15, 2026 [S1]. The Q1 progress report gives an earlier figure of $640,000 as of March 31, 2026 [S2].
+
 ## I. Failures found during development and the revisions they caused
 
 These are genuine iterations, each found by a test, a benchmark or a visual review, then fixed and
@@ -400,6 +467,8 @@ re-verified.
 | 23 | Adopting v3 as the default | The default was v2 in the config, the app's prompt selector and the runner | v3 became the default everywhere, with v1 and v2 kept. An explicit `DOCINTEL_QA_PROMPT_VERSION` still overrides it, and a hash test pins every prompt's evaluated instructions | `tests/test_prompting.py`, `tests/test_config.py`, `tests/test_app.py` (selector defaults to v3; v1 and v2 work; an explicit setting is honoured) |
 | 24 | CF-01 label review | The app showed a `context_difference` label as "Explained by context", which implies an explanation the documents don't give | Labels are now shown as "Model's label: ...", with a note to treat unexplained differences as unresolved. The model output and evidence are unchanged | `tests/test_app.py::test_conflict_labels_are_shown_as_the_models_reading` |
 | 25 | Running the test suite on Windows (2026-11-21) | Tests read the case files and config with the system default encoding; on Windows (cp1252) "6.4°C" became "6.4Â°C" and no longer matched the PDF text. `scripts/verify_project.py` also flagged the synthetic fixture PDFs, because Windows paths use `\` | All test file reads use `encoding="utf-8"`; the audit compares paths with forward slashes (`as_posix()`) | Full suite and `scripts/verify_project.py` on Windows |
+| 26 | Repeat of the live runs on a second machine (2026-11-21) | Needed to check that the 2026-11-14 results were not a one-off | v1, v2 and v2 x3 re-run on Windows with the same model and cases. v1 37/40 again, failing CF-01, CF-02 and INJ-03 as before. v2 40/40 (39/40 on 2026-11-14, when CF-02 failed). v2 x3 116/120 again, but the cases that varied changed: CF-02 in both, INJ-03 on 2026-11-14, CF-01 on 2026-11-21. Conclusion: CF-01 and CF-02 are unstable under v2, so a single run is not enough to judge them. No prompt change | Run files in `evaluation/results/` (`20261121T*`) |
+| 27 | Two pull requests proposing different v3 files (2026-11-21 to 2026-11-24) | PR #1 and PR #2 both wrote `prompts/grounded_qa_v3.md` with the ID `grounded_qa@v3`, so the two could not be compared by name, and PR #1's benchmark run said `v3` | Gave each a temporary name (`robert_v3`, `josue_v3`), copied both byte-for-byte, ran `josue_v3` on the generalization set under the same conditions and moved PR #1's run unchanged into the experiment folder. `robert_v3` kept as the default; two `josue_v3` rules recorded for a later version (Section C.4) | `evaluation/experiments/v3_comparison/` (README, `manifest.json` hashes, provenance file, audits) |
 
 ## J. Measured comparisons
 
@@ -412,4 +481,7 @@ re-verified.
 | Original vs revised scoring rules | **Measured** on the saved answers | Only three INJ-03 outcomes change; conflict handling 0.333 to 0.667 for the main v2 run (Section 6) |
 | Prompt v2 vs v3 (three runs each) | **Measured** (live, 2026-11-15) | v3 119/120 against v2 116/120; CF-02 3/3 against 1/3; no case worse; all criteria set before the run met; not statistically significant (`docs/EVALUATION_REPORT.md` Section 7.3) |
 | v2 vs v3 on the generalization set (three runs each) | **Measured** (live, 2026-11-15) | v3 30/30 against v2 26/30; dated spending 6/6 against 2/6; no case worse; all five criteria fixed before the run were met; Fisher p = 0.061 for the dated cases (`docs/EVALUATION_REPORT.md` Section 7.5) |
+| Repeat of v1, v2 and v2 x3 (2026-11-21) | **Measured** (live, `gpt-6-luna`) | v1 37/40, v2 40/40, v2 x3 116/120. Totals match 2026-11-14 except v2 (39/40 then); CF-02 varied in both repeat sets (Section I, row 26) |
+| `robert_v3` vs `josue_v3` on the generalization set (three runs each) | **Measured** (live, 2026-11-24) | Both 30/30, no case different. Dated spending as `conflicting_evidence`: 6/6 against 3/6. Conflict listed under `answered`: 0/30 against 2/30. Answers +15.0% against +6.2% longer than v2. Not significant (Fisher p = 0.18) (`evaluation/experiments/v3_comparison/README.md`) |
+| `robert_v3` vs `josue_v3` on the benchmark (three runs each) | **Measured**, with a caveat | 119/120 against 120/120; conflict listed under `answered`: 4 against 0 of 102 QA runs. `josue_v3`'s run was written and tested on the same cases and recorded no prompt hash |
 | gpt-6-luna vs gpt-6.1-terra vs claude-haiku-5-5 | **Not run** | Needs approval to spend; only `gpt-6-luna` has been measured |
