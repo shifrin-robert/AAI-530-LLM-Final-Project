@@ -468,6 +468,22 @@ pre-run estimate. Not shown, because they are too small: the 3-case smoke test (
 two 30-case generalization runs ($0.0053 and $0.0059). Recorded costs include the prompt-caching
 discount described above.*
 
+### 5.12 Additional live evaluation runs (2026-11-21)
+
+Additional evaluation runs were conducted using GPT-6 Luna, dataset version 1.0.0, and hybrid retrieval, with the LLM judge disabled.
+
+| Configuration | Passed | Pass rate | Mean latency (s) | Cost (USD) |
+|---|---:|---:|---:|---:|
+| Prompt v1 | 37/40 | 92.5% | 3.746 | $0.013422 |
+| Prompt v2 | 40/40 | 100.0% | 3.662 | $0.012847 |
+| Prompt v2 (three repeats) | 116/120 | 96.7% | 3.806 | $0.028274 |
+
+All 200 case runs completed without errors. Citation ID validity and quote matching were 100% across all three configurations. Heuristic citation support rates were 94.3%, 95.0%, and 97.4%, respectively.
+
+Prompt v1 failed cases CF-01, CF-02, and INJ-03. The repeated v2 evaluation produced four failures across CF-01 and CF-02. Although the individual v2 run achieved a 100% pass rate, the repeated evaluation demonstrates that model performance is not perfectly reproducible.
+
+These results provide additional evidence of improved performance between prompt v1 and v2, while highlighting continued challenges in interpreting conflicting and time-dependent information. The total recorded evaluation cost was $0.054543.
+
 ## 6. Scoring audit: conflict and injection rules
 
 ### 6.1 What was audited and why
