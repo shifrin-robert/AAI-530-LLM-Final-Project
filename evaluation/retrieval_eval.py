@@ -176,10 +176,10 @@ def main() -> int:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     (RESULTS_DIR / f"{stamp}_retrieval_benchmark.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8"
+        json.dumps(report, indent=2), encoding="utf-8", newline="\n"
     )
     md = render_markdown(report)
-    (RESULTS_DIR / f"{stamp}_retrieval_benchmark.md").write_text(md, encoding="utf-8")
+    (RESULTS_DIR / f"{stamp}_retrieval_benchmark.md").write_text(md, encoding="utf-8", newline="\n")
     print(md)
     return 0
 

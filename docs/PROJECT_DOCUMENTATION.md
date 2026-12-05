@@ -17,9 +17,15 @@ The provisional model is OpenAI `gpt-6-luna` (about $0.15 per 100 typical reques
 documented comparison of OpenAI, Anthropic and Google models; Anthropic and Gemini adapters and an
 offline extractive provider are also implemented.
 
-The project includes 307 passing automated tests, 40 labelled benchmark cases over synthetic
-documents, a separate 10-case generalization set, a retrieval benchmark, an offline baseline and a
-live evaluation of `gpt-6-luna` that cost $0.099 in total (2026-11-14 and 2026-11-15).
+The project includes:
+* **Tests:** 314 passing automated tests, also run in CI on Ubuntu and Windows.
+* **Datasets:** 40 labelled benchmark cases over synthetic documents, and a separate 10-case
+  generalization set.
+* **Offline evaluation:** a retrieval benchmark and an offline baseline.
+* **Live evaluation of `gpt-6-luna`:**
+  * the main runs on 2026-11-14 and 2026-11-15, which cost $0.099 in total;
+  * a replication of the v1 and v2 runs on 2026-11-21, which cost $0.0545;
+  * a comparison of two prompt v3 proposals on 2026-11-24, which cost $0.0062.
 
 * **Prompt v2:** passed 39 of 40 benchmark cases, and 155 of 160 over four runs.
 * **Prompt v3** (v2 plus one rule for figures reported as of different dates): passed 119 of 120
@@ -179,7 +185,7 @@ are machine-checked against the fixture pages. Table: `docs/PROMPT_AND_TESTING_A
 
 ## 17. Actual results
 
-* **Automated tests:** `python -m pytest` -> 307 passed.
+* **Automated tests:** `python -m pytest` -> 314 passed, locally and in CI on Ubuntu and Windows.
 * **Retrieval (collection setting):** on paraphrased questions BM25 got the right page into the model's
   context for 9 of 12 questions; hybrid and character n-grams for 11 of 12. On exact-wording questions
   all methods reached 100%; BM25 ranked slightly better (MRR 0.933 vs 0.917 for hybrid).

@@ -549,9 +549,16 @@ SERVER_ENV = {
     "ANTHROPIC_BASE_URL": "https://operator-proxy.invalid",
     "GEMINI_API_KEY": "server-env-gemini-key-000000000000",
     "GOOGLE_API_KEY": "server-env-google-key-000000000000",
+    "GOOGLE_GEMINI_BASE_URL": "https://operator-gemini-proxy.invalid/",
     "GOOGLE_GENAI_USE_VERTEXAI": "true",
+    # google-genai's record mode writes request bodies and responses under this directory.
+    "GOOGLE_GENAI_CLIENT_MODE": "record",
+    "GOOGLE_GENAI_REPLAYS_DIRECTORY": "operator-replays",
+    "GOOGLE_GENAI_REPLAY_ID": "operator-replay",
 }
-SERVER_VALUES = [v for k, v in SERVER_ENV.items() if k != "GOOGLE_GENAI_USE_VERTEXAI"]
+# Switches whose values are ordinary words; every other value must never be sent.
+SERVER_SWITCHES = {"GOOGLE_GENAI_USE_VERTEXAI", "GOOGLE_GENAI_CLIENT_MODE"}
+SERVER_VALUES = [v for k, v in SERVER_ENV.items() if k not in SERVER_SWITCHES]
 ANTHROPIC_OK = {
     "id": "msg_1",
     "type": "message",
@@ -636,8 +643,12 @@ def test_anthropic_session_key_client_ignores_the_server_environment(server_env)
     assert_no_server_values(seen)
 
 
-def test_gemini_session_key_client_ignores_the_server_environment(server_env):
+def test_gemini_session_key_client_ignores_the_server_environment(
+    server_env, monkeypatch, tmp_path
+):
     pytest.importorskip("google.genai")
+    replays = tmp_path / "operator-replays"
+    monkeypatch.setenv("GOOGLE_GENAI_REPLAYS_DIRECTORY", str(replays))
     seen, handler = recorder(GEMINI_OK)
     GeminiProvider(
         "gemini-3.1-flash-lite",
@@ -646,9 +657,11 @@ def test_gemini_session_key_client_ignores_the_server_environment(server_env):
         http_client=mock_http(handler),
     ).generate(request())
     headers = {k.lower(): v for k, v in seen["headers"].items()}
-    assert "generativelanguage.googleapis.com" in seen["url"]  # not Vertex AI
+    # Google's endpoint: not GOOGLE_GEMINI_BASE_URL, and not Vertex AI.
+    assert seen["url"].startswith("https://generativelanguage.googleapis.com/")
     assert headers.get("x-goog-api-key") == SESSION_KEY or f"key={SESSION_KEY}" in seen["url"]
     assert_no_server_values(seen)
+    assert not replays.exists()  # record mode stayed off
 
 
 @pytest.mark.parametrize(

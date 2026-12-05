@@ -43,6 +43,7 @@ T = TypeVar("T", bound=BaseModel)
 
 OPENAI_API_BASE = "https://api.openai.com/v1"
 ANTHROPIC_API_BASE = "https://api.anthropic.com"
+GEMINI_API_BASE = "https://generativelanguage.googleapis.com/"
 
 
 # --------------------------------------------------------------------------- errors
@@ -654,6 +655,7 @@ class GeminiProvider(LLMProvider):
             try:
                 from google import genai
                 from google.genai import types
+                from google.genai.client import DebugConfig
             except ImportError:
                 raise LLMConfigurationError(
                     "The 'google-genai' package is not installed. Run: pip install -e '.[gemini]'"
@@ -661,12 +663,24 @@ class GeminiProvider(LLMProvider):
             options: dict[str, Any] = {"timeout": int(settings.request_timeout_s * 1000)}
             if http_client is not None:
                 options["httpx_client"] = http_client
+            sealed: dict[str, Any] = {}
+            if credential.is_session_key:
+                # Without an explicit base URL, google-genai sends requests to
+                # GOOGLE_GEMINI_BASE_URL from the server environment, which would hand a user's key
+                # to the operator's endpoint. Without an explicit debug config it reads
+                # GOOGLE_GENAI_CLIENT_MODE, whose record mode writes request bodies and responses
+                # to the operator's disk (replay mode answers from saved files instead).
+                options["base_url"] = GEMINI_API_BASE
+                sealed["debug_config"] = DebugConfig(
+                    client_mode=None, replays_directory=None, replay_id=None
+                )
             client = genai.Client(
                 api_key=credential.secret.get_secret_value(),
                 # An explicit False stops GOOGLE_GENAI_USE_VERTEXAI / _ENTERPRISE in the server
                 # environment from re-routing a session key to Vertex AI.
                 vertexai=False if credential.is_session_key else None,
                 http_options=types.HttpOptions(**options),
+                **sealed,
             )
         self.client = client
 

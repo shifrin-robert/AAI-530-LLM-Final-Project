@@ -477,6 +477,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     json_path = out_dir / f"{run_id}.json"
+    # newline="\n": run files are checksummed, so they are written with the same bytes everywhere.
     json_path.write_text(
         json.dumps(
             run,
@@ -484,9 +485,10 @@ def main(argv: list[str] | None = None) -> int:
             default=lambda o: asdict(o) if hasattr(o, "__dataclass_fields__") else str(o),
         ),
         encoding="utf-8",
+        newline="\n",
     )
     md_path = out_dir / f"{run_id}.md"
-    md_path.write_text(render_markdown(run), encoding="utf-8")
+    md_path.write_text(render_markdown(run), encoding="utf-8", newline="\n")
     print(f"\nWrote {json_path}\nWrote {md_path}")
     m = run["metrics"]
     print(

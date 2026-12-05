@@ -772,10 +772,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     audit = build_audit(paths, dataset=args.dataset)
     out.mkdir(parents=True, exist_ok=True)
+    # newline="\n": the same bytes on every platform, so a rebuild matches the committed files.
     (out / "scoring_audit.json").write_text(
-        json.dumps(audit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(audit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )
-    (out / "scoring_audit.md").write_text(render_markdown(audit), encoding="utf-8")
+    (out / "scoring_audit.md").write_text(render_markdown(audit), encoding="utf-8", newline="\n")
     for r in audit["runs"]:
         print(
             f"{r['run_id']}: passed {r['original']['passed']} -> {r['revised']['passed']} of "

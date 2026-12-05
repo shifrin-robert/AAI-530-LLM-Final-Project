@@ -57,7 +57,10 @@ SECRET_PATTERNS = [
 
 
 def run(cmd: list[str]) -> tuple[bool, str]:
-    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    # UTF-8 with replacement: Windows would otherwise decode the tools' output as cp1252.
+    proc = subprocess.run(
+        cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
+    )
     output = (proc.stdout + proc.stderr).strip().splitlines()
     return proc.returncode == 0, (output[-1] if output else "")
 
@@ -70,6 +73,8 @@ def repo_files() -> list[Path]:
             cwd=ROOT,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         return [ROOT / line for line in proc.stdout.splitlines() if line]
     return [

@@ -43,10 +43,11 @@ owner's own tool, so it passes the server key explicitly (`server_credential`), 
 | 8 | Display | n/a (new UI) | Password field; the sidebar shows provider, model and whose key, never any part of the key | Every UI test scans all rendered text and widget values for the key |
 | 9 | Error messages | Providers echo part of a rejected key (for example OpenAI's "Incorrect API key provided: user-s...0001") | Fixed messages; SDK exceptions are not chained (`from None`) | `test_key_check_errors_are_clear_and_never_echo_the_key`, `test_unusable_keys_are_refused_without_echoing_them` |
 | 10 | Logs | DocIntel logs counts and kinds only. SDK debug logging (`OPENAI_LOG`, `ANTHROPIC_LOG`) would log request content | Session keys are refused while SDK debug logging is on | as #4 |
-| 11 | Wrong provider | A pasted key could be sent to the wrong company | Recognizable foreign prefixes (`sk-ant-`, `sk-proj-`, `AIza`, ...) are refused before anything is sent | `test_unusable_keys_are_refused_without_echoing_them`, `test_a_key_for_another_provider_is_refused_without_being_shown` |
+| 11 | Wrong provider | A pasted key could be sent to the wrong company | Recognizable foreign prefixes (`sk-ant-`, `sk-proj-`, `AIza`, ...) are refused before anything is sent. Since 2026-12-05 the Anthropic field also refuses every other `sk-` key that doesn't start with `sk-ant-`, which covers legacy OpenAI keys (suggested in Josue Sandoval's review of PR #2) | `test_unusable_keys_are_refused_without_echoing_them`, `test_a_key_for_another_provider_is_refused_without_being_shown` |
 | 12 | Evaluation artifacts | The runner never had session keys; result files store a fixed list of settings | Unchanged; now tested | `test_runner_uses_the_owners_server_key_and_never_writes_it` |
 | 13 | URLs, browser storage, disk | `st.query_params` is unused; no custom JavaScript; nothing is written to disk | The key field sets `autocomplete="off"` | review |
 | 14 | Screenshots | The committed screenshots were taken in offline mode with no key | Keys are never displayed (#8) | review |
+| 15 | Gemini endpoint and request recording (found 2026-11-24 in Josue Sandoval's review of PR #2; fixed 2026-12-05) | Given no base URL, google-genai 3.3 sends requests to `GOOGLE_GEMINI_BASE_URL` from the server environment. Given no debug config, it reads `GOOGLE_GENAI_CLIENT_MODE`, whose record mode writes request bodies and responses to disk. Session-key clients set neither, so the operator's environment could send a user's Gemini key to another endpoint or record the user's requests. Reproduced with a fake key: the request went to the address in `GOOGLE_GEMINI_BASE_URL` | Session keys get the explicit endpoint `https://generativelanguage.googleapis.com/` and a debug config with recording and replay off | `test_gemini_session_key_client_ignores_the_server_environment`. Its server environment now includes these variables, and it fails when either safeguard is removed |
 
 ## Provider SDKs and the server environment
 
@@ -61,6 +62,9 @@ These SDK versions are installed; each constructor was read line by line.
 | | `ANTHROPIC_CUSTOM_HEADERS`, `ANTHROPIC_LOG`, `ANTHROPIC_OPEN_TELEMETRY_TRACES_CONTENT_MODE=content` | Session keys are refused while any is set |
 | google-genai 3.3.0 | `GEMINI_API_KEY`, `GOOGLE_API_KEY` | Not used when `api_key` is passed |
 | | `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_GENAI_USE_ENTERPRISE` | `vertexai=False` passed explicitly |
+| | `GOOGLE_GEMINI_BASE_URL` | Explicit `https://generativelanguage.googleapis.com/` (since 2026-12-05; finding #15) |
+| | `GOOGLE_GENAI_CLIENT_MODE`, `GOOGLE_GENAI_REPLAYS_DIRECTORY`, `GOOGLE_GENAI_REPLAY_ID` | Explicit debug config with recording and replay off (since 2026-12-05; finding #15) |
+| | `GOOGLE_GENAI_API_VERSION`, `GOOGLE_GENAI_HTTP_CLIENT` | Not overridden: they choose the API version and the HTTP library, and don't change where the key goes or who can see the requests |
 
 The sealing tests set all of these variables to fake values and capture the HTTP request each SDK
 actually builds. They assert three things:
@@ -114,6 +118,14 @@ interface says that too.
   server log.
 * **Not done:** no request was sent to a real provider; the tests use the real SDKs against a mocked
   HTTP transport.
+* **Update, 2026-12-05 (finding #15).**
+  * **Scope.** Every environment variable that google-genai 3.3.0 reads was listed again, and each
+    one is handled in the SDK table above.
+  * **Mutation check.** Removing either new Gemini safeguard on its own makes the sealing test
+    fail; with both in place, it passes.
+  * **Tests.** The full offline suite has 314 tests and passes.
+  * **Continuous integration.** The suite now also runs on Ubuntu and Windows in GitHub Actions
+    (`.github/workflows/ci.yml`), with no API keys configured.
 
 ## Remaining limitations
 
@@ -129,9 +141,13 @@ interface says that too.
   absence of shared caches and globals (tested). There is no authentication, per-user rate limiting
   or audit logging, and no multi-server or high-concurrency testing. This is not a multi-tenant
   security guarantee.
-* **SDK upgrades.** The sealing was verified for openai 3.51, anthropic 2.8 and google-genai 3.3.
-  After upgrading, rerun the tests (they inspect real SDK requests) and reread the constructors for
-  new environment variables.
+* **SDK upgrades.** The sealing was verified for openai 3.51, anthropic 2.8 and google-genai 3.3
+  (google-genai again on 2026-12-05). After upgrading, rerun the tests (they inspect real SDK
+  requests) and reread the constructors for new environment variables. Finding #15 shows why:
+  the first review read the constructors but missed a variable read deeper in the SDK.
+* **Rejected keys stay stored.** If **Check key** reports that a provider rejected a key, the key
+  stays in the session until the user removes it or the session ends. Removing it automatically
+  was suggested in the same review and is not done yet.
 * **Heuristics.** Anthropic billing detection matches message phrases. The foreign-prefix check
   can't recognize every format; Google documents no prefix for its newer auth keys.
 * **Browser.** `autocomplete="off"` is a hint; a password manager may still offer to save the key.

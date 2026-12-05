@@ -170,9 +170,15 @@ sidebar to use a hosted model. See the [user guide](docs/USER_GUIDE.md).
 python -m pytest
 ```
 
-All 307 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
+All 314 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
 are tested against the real SDKs with mocked HTTP; the UI is tested headlessly with Streamlit's
 AppTest.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the suite and the project audit below on Ubuntu and
+Windows:
+* when it runs: every pull request and every push to `main`;
+* what it adds: a Linux startup check of the app in offline demo mode;
+* what it doesn't need: API keys. None are configured, so it never calls a paid API.
 
 ```bash
 python scripts/verify_project.py
@@ -258,10 +264,11 @@ src/docintel/                Application package
   qa.py, summarization.py, extraction.py, comparison.py   Task workflows
   session.py, security.py, workflow_utils.py
 prompts/                     Versioned prompt templates (QA v1, v2 and v3 (default), summary, extraction, comparison)
-tests/                       307 automated tests (offline)
+tests/                       314 automated tests (offline)
 evaluation/                  Fixtures, labelled cases, runners, scoring, scoring audit, results, review worksheet,
                              generalization set
 scripts/                     Cost estimate and project audit
+.github/workflows/ci.yml     CI: tests and project audit on Ubuntu and Windows
 docs/                        Documentation, appendix, evaluation, ethics, presentation materials
 assets/screenshots/          Screenshots of the running app (offline demo mode)
 ```
