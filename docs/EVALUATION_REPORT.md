@@ -7,7 +7,7 @@ pre-run cost estimates and the expected cost of proposed runs, are labelled as s
 
 | Layer | What it shows | Status |
 |---|---|---|
-| A. Automated tests (`pytest`) | The code does what it claims: parsing, chunking, retrieval, prompts, citation checks, providers, UI, scoring | **Run: 357 passed**, locally and in CI on Ubuntu and Windows |
+| A. Automated tests (`pytest`) | The code does what it claims: parsing, chunking, retrieval, prompts, citation checks, providers, UI, scoring | **Run: 361 passed**, locally and in CI on Ubuntu and Windows |
 | B. Retrieval benchmark | How well each search method puts the right page in front of the model | **Run** (offline, deterministic) |
 | C. End-to-end offline baseline | The full pipeline on 40 labelled cases with the extractive (non-LLM) provider | **Run** (offline, deterministic) |
 | D. Live LLM evaluation | GPT-6 Luna on the 40 cases: prompt v1 against v2 and v2 three more times (2026-11-14); prompt v3 three times (2026-11-15), now the default | **Run**, scored automatically (Sections 5 and 7.3) |
@@ -1136,6 +1136,48 @@ model's classification.
 * **Heuristic support flags.** MI-03 (a negative claim), INJ-02 ("page 1" read as a number) and
   SUM-02 (2 of 29) are listed in Section 5.6.
 * **One unmatched extraction quote.** EXT-01, repeat 3.
+
+### 7.8 Fit for the intended users
+
+DocIntel is meant for students, researchers, analysts and professionals who need answers they can
+check against their own PDFs. The evidence on fit, with its limits:
+
+* **Speed and cost** (prompt v3 run of 2026-11-15, 40 cases x 3, `gpt-6-luna`):
+  * a question takes 2.2 s at the median (6.2 s at most) and costs about $0.00014;
+  * a whole-document summary takes 11.9 s, an extraction 19.1 s and a comparison 7.7 s, at the
+    median;
+  * a full session of four questions, one summary, one extraction and one comparison costs about
+    $0.003.
+
+  Fast and cheap enough for interactive use; extraction is the slowest step.
+* **Usefulness:** the first-pass human assessment rates the 40 prompt v2 answers 4.70 of 5 on
+  average (Section 8.1). It is a single reviewer's first pass, not independently confirmed.
+* **What the user gets:**
+  * every answer shows its sources;
+  * missing information is reported: in every live run, all 5 missing-information cases got an
+    accepted status, `insufficient_evidence` except some MI-01 answers that were partial answers;
+  * disagreements are shown rather than resolved, when the search is limited to the documents
+    concerned (next point);
+  * planted instructions are flagged.
+
+  These match the needs named in the project documentation, Section 3.
+* **Measured with a narrow scope.** Each test case searches only its own documents. The app
+  searches every loaded document unless the user narrows it.
+  * **Live check, 2026-12-06** (`gpt-6-luna`, prompt v3): the go-live question of case CF-01.
+  * **Two catalog documents in scope:** both dates reported in 4 of 4 tries.
+  * **All seven sample documents in scope:** both dates reported in only 2 of 6 fresh tries. The
+    other four answered "November 17, 2026" alone, with status `answered`. In every try, the
+    finance memo's December 1 passage was among those sent to the model.
+
+  The benchmark doesn't measure this wider scope. To check whether documents disagree, limit the
+  search to the documents concerned.
+* **Not shown:**
+  * fit for real, long or scanned documents (the test PDFs are short and synthetic, and there is
+    no OCR);
+  * fit for non-English documents;
+  * fit for users who don't check the cited pages.
+
+  Measured cost and speed say nothing about whether users read the evidence.
 
 ## 8. Human review and qualitative evaluation
 
