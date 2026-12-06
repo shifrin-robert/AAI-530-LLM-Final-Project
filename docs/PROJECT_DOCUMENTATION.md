@@ -18,7 +18,7 @@ documented comparison of OpenAI, Anthropic and Google models; Anthropic and Gemi
 offline extractive provider are also implemented.
 
 The project includes:
-* **Tests:** 361 passing automated tests, also run in CI on Ubuntu and Windows.
+* **Tests:** 362 passing automated tests, also run in CI on Ubuntu and Windows.
 * **Datasets:** 40 labelled benchmark cases over synthetic documents, and a separate 10-case
   generalization set.
 * **Offline evaluation:** a retrieval benchmark and an offline baseline.
@@ -189,7 +189,7 @@ are machine-checked against the fixture pages. Table: `docs/PROMPT_AND_TESTING_A
 
 ## 17. Actual results
 
-* **Automated tests:** `python -m pytest` -> 361 passed, locally and in CI on Ubuntu and Windows.
+* **Automated tests:** `python -m pytest` -> 362 passed, locally and in CI on Ubuntu and Windows.
 * **Retrieval (collection setting):** on paraphrased questions BM25 got the right page into the model's
   context for 9 of 12 questions; hybrid and character n-grams for 11 of 12. On exact-wording questions
   all methods reached 100%; BM25 ranked slightly better (MRR 0.933 vs 0.917 for hybrid).
