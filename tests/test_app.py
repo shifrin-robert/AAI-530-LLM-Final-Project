@@ -334,7 +334,7 @@ def prompt_selector(at: AppTest):
 
 def test_prompt_selector_defaults_to_v3_and_keeps_v1_and_v2(offline_env):
     at = run_app()
-    assert prompt_selector(at).options == ["v3", "v2", "v1"]
+    assert prompt_selector(at).options == ["v4", "v3", "v2", "v1"]
     assert prompt_selector(at).value == "v3"
     button(at, "Load sample documents").click().run()
     question = "What is the monthly service fee in the master services agreement?"

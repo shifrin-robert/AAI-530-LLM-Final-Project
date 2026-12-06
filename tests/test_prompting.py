@@ -21,6 +21,7 @@ ALL_PROMPTS = [
     "grounded_qa_v1",
     "grounded_qa_v2",
     "grounded_qa_v3",
+    "grounded_qa_v4",
     "summarization",
     "summarization_section",
     "summarization_combine",
@@ -154,18 +155,34 @@ def test_v3_adds_only_the_dated_figures_rule_to_v2():
 
 def test_v3_is_the_default_and_v1_and_v2_remain_available():
     assert Settings().qa_prompt_version == "v3"
-    assert set(QA_PROMPTS) == set(QA_PROMPT_VERSIONS) == {"v1", "v2", "v3"}
+    assert set(QA_PROMPTS) == set(QA_PROMPT_VERSIONS) == {"v1", "v2", "v3", "v4"}
     for version in QA_PROMPT_VERSIONS:
         assert Settings(qa_prompt_version=version).qa_prompt_version == version
         assert qa_prompt(version).version == version
     with pytest.raises(ValueError):
-        Settings(qa_prompt_version="v4")
+        Settings(qa_prompt_version="v5")
 
     def status(name):
         return (PROMPTS_DIR / f"{name}.md").read_text(encoding="utf-8").split("---")[1]
 
     assert "status: default" in status("grounded_qa_v3")
     assert "status: previous default" in status("grounded_qa_v2")
+
+
+def test_v4_adds_only_the_check_every_source_rule_to_v3():
+    v3, v4 = qa_prompt("v3"), qa_prompt("v4")
+    assert v4.user == v3.user
+    diff = list(difflib.ndiff(v3.system.splitlines(), v4.system.splitlines()))
+    assert not [line for line in diff if line.startswith("- ")]
+    added = " ".join(line[2:].strip() for line in diff if line.startswith("+ "))
+    assert added.startswith("- Before you answer, check every source")
+    assert "Values that agree, or that a source itself reconciles, are not a" in added
+
+
+def test_v4_does_not_contain_evaluation_answers():
+    system = qa_prompt("v4").system
+    for leaked in ("November 17", "December 1", "go-live", "catalog", "finance memo", "112,400"):
+        assert leaked not in system
 
 
 def test_v3_example_does_not_contain_evaluation_answers():
@@ -181,6 +198,7 @@ EVALUATED_INSTRUCTIONS_SHA256 = {
     "v1": "0d603ecb339631a9d86eed59f821f5d21dc8326f8784e9765cbd34d4376033eb",
     "v2": "e11b8949105b153d9eb866a29219186d3ae07b3b5f57eba69726a05c98cfeab8",
     "v3": "c6a5feecb14ffd47a73369cc75fd44d70c9fa88e900211c8e1180aa8e564da03",
+    "v4": "63af462534c34d92692ab7b936df427e8c16f79a5cd5039a0971cb2e6f899230",
 }
 
 

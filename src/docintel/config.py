@@ -29,7 +29,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
 # Question-answering prompt versions. v3 is the default since 2026-11-15; v1 and v2 are kept so
 # that earlier evaluation runs can be reproduced and compared (docs/EVALUATION_REPORT.md).
-QA_PROMPT_VERSIONS = ("v1", "v2", "v3")
+QA_PROMPT_VERSIONS = ("v1", "v2", "v3", "v4")
 FIXTURES_DIR = PROJECT_ROOT / "evaluation" / "fixtures"
 
 API_KEY_ENV_VARS: dict[str, str] = {
