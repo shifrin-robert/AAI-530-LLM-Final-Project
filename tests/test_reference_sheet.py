@@ -77,11 +77,19 @@ def test_rebuilding_keeps_entries_and_refuses_to_lose_one(tmp_path, monkeypatch)
 
 
 def copy_case_files(tmp_path, monkeypatch):
+    """Copies of the case files with every flag false, whatever the committed flags say."""
     files = {}
     for set_name, path in sheet.CASE_FILES.items():
         files[set_name] = tmp_path / set_name / path.name
         files[set_name].parent.mkdir()
         shutil.copyfile(path, files[set_name])
+        with files[set_name].open(encoding="utf-8", newline="") as handle:
+            text = handle.read()
+        text = text.replace(
+            '"reference_verified_by_human": true', '"reference_verified_by_human": false'
+        )
+        with files[set_name].open("w", encoding="utf-8", newline="") as handle:
+            handle.write(text)
     monkeypatch.setattr(sheet, "CASE_FILES", files)
     return files
 
