@@ -76,8 +76,8 @@ Membrido (Marie)" on first mention and "Angelique" after that.
 - [ ] Each member has filled in verified contributions.
 - [ ] The first pass of Section 8 is confirmed and independently reviewed (steps 1 to 3 of
   `docs/HUMAN_REVIEW_GUIDE.md`).
-- [ ] Someone has checked every reference answer in `evaluation/human_review/reference_answer_check.csv`,
+- [x] Someone has checked every reference answer in `evaluation/human_review/reference_answer_check.csv`,
   and `reference_verified_by_human` matches it (step 4 of the guide).
-- [ ] The live evaluation was run (or the report says clearly why not).
+- [x] The live evaluation was run (or the report says clearly why not).
 - [ ] The [TEAM TO CONFIRM] items in `docs/AI_USE_AND_ETHICAL_REFLECTION.md` are resolved.
 - [ ] Speaking assignments in `docs/PRESENTATION_SCRIPT.md` match who will present.

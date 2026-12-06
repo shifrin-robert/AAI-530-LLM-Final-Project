@@ -92,9 +92,13 @@ matched against the passage text, and the evidence panel highlights them."
 ### Slide 8: Evaluation design (0:30)
 **On slide:** 40 labelled cases in 11 categories over synthetic PDFs; 12 paraphrase retrieval
 questions; metrics: accuracy, abstention, conflicts, injection resistance, citation validity, quote
-match, cost; 362 automated tests.
+match, cost; 362 automated tests. Reference check: all 50 expected answers supported; none meets
+the full review standard.
 **Notes (Angelique):** "Every reference answer is checked automatically against the actual PDF page, so
-our labels can be verified."
+our labels can be verified. Robert also checked all 50 against the source PDFs: every expected
+answer is supported, but no case meets our review guide's full standard, mainly because the scorer
+matches text fragments. That judges our test cases, not the model, and we kept every historical
+score."
 
 ### Slide 9: Responsible use (0:25)
 **On slide:** Bring your own API key (per session, never shown or stored), in-memory only, no logs of
@@ -145,9 +149,11 @@ questions, so the difference isn't statistically significant. Only the v2 answer
 it still needs confirming."
 
 ### Slide 12: Limitations (0:30)
-**On slide:** One model measured, scored automatically, human review only a first pass; small synthetic
-datasets (v3's gain rests on three similar cases); synonyms; no OCR; heuristic checks; prototype
-security.
+**On slide:** One model measured, scored automatically, human review only a first pass; scoring not
+fair in every case (no case meets the full review standard); conflicts need a narrow search (with
+all seven documents searched, one of two conflicting dates was missed in 4 of 6 live tries); small
+synthetic datasets (v3's gain rests on three similar cases); synonyms; no OCR; heuristic checks;
+prototype security.
 
 ### Slide 13: AI-assisted development (0:30)
 **On slide:** AIAS Level 4. ChatGPT: planning and review. Claude Code: implementation, tests,
