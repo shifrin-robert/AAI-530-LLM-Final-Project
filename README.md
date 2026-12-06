@@ -170,7 +170,7 @@ sidebar to use a hosted model. See the [user guide](docs/USER_GUIDE.md).
 python -m pytest
 ```
 
-All 361 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
+All 362 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
 are tested against the real SDKs with mocked HTTP; the UI is tested headlessly with Streamlit's
 AppTest.
 
@@ -275,7 +275,7 @@ src/docintel/                Application package
   qa.py, summarization.py, extraction.py, comparison.py   Task workflows
   session.py, security.py, workflow_utils.py
 prompts/                     Versioned prompt templates (QA v1, v2 and v3 (default), summary, extraction, comparison)
-tests/                       361 automated tests (offline)
+tests/                       362 automated tests (offline)
 evaluation/                  Fixtures, labelled cases, runners, scoring, scoring audit, results, review worksheet,
                              generalization set
 scripts/                     Cost estimate and project audit
