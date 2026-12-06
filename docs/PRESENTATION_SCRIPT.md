@@ -77,9 +77,11 @@ output every time. We have not benchmarked other models yet, so the choice is st
 categories showed gaps: nothing stopped instructions planted in a document, no way to answer part of
 a question, no rule for conflicts. v2 adds those, and asks for a verbatim quote for every citation so
 our code can check it. Measured live, v1 passed 37 of 40 and v2 39 of 40. That difference is too
-small to be significant. v2 kept failing one case, where it dropped an earlier spending figure, so
-v3 adds one rule for figures reported on different dates. It fixed that case, and the same failure
-on new documents, without breaking anything else. That is why v3 is now the default."
+small to be significant. Under our original criterion v2 kept failing one case, where it gave only
+the latest spending figure, so v3 adds one rule for figures reported on different dates. v3 passed
+that case, and the same kind of case on new documents, without breaking anything else, so it is now
+the default. But that criterion is disputed: the latest correctly dated figure can answer the
+question. So v3 shows better compliance with our scoring criterion, not necessarily better accuracy."
 
 ### Slide 7: Grounding and citation checks (0:25)
 **On slide:** Three separate checks: ID provided? Quote in passage? Claim supported (heuristic)?
@@ -111,30 +113,35 @@ Follow `docs/DEMO_WALKTHROUGH.md`.
   lexical method.
 * End to end, on 40 cases: the offline baseline passed 23. GPT-6 Luna passed 37 with prompt v1 and
   39 with prompt v2 (38, 40 and 38 in three more runs).
-* Prompt v3, a targeted revision and now the default, fixed the one case v2 kept failing:
+* Prompt v3, a targeted revision and now the default, passed the one case v2 kept failing under the
+  original criterion:
   * benchmark: 119 of 120 against v2's 116 of 120 over three runs, with CF-02 passing 3 of 3;
   * 10 new cases written to test it: 30 of 30 against 26 of 30;
   * spending reported on two dates: 6 of 6 against 2 of 6;
   * no case got worse.
-* These are automatic scores on synthetic documents, not accuracy on arbitrary documents. Only the
-  v2 answers have a human review, a first pass not yet independently confirmed.
+* These are automatic scores on synthetic documents, not accuracy on arbitrary documents. v3's gain
+  shows better compliance with a disputed criterion (both dated figures required), not necessarily
+  better factual accuracy. Only the v2 answers have a human review, a first pass not yet
+  independently confirmed.
 * In 383 live case runs: no fabricated citation and no prompt leak; every missing-information case
   abstained correctly. Total cost $0.099.
 
 **Notes (Angelique):** "The baseline's failures show why an LLM with our prompts is needed. The live
-model fixes most of them. Its one real failure is CF-02: asked how much has been spent to date, it
-usually gave only the latest figure, although both figures were in its context. It passed once in
-four tries. Our scoring audit found two automatic rules that were too strict. For example, an answer
+model fixes most of them. Its one remaining failure under our original criterion is CF-02: asked
+how much has been spent to date, it usually gave only the latest figure, although both figures were
+in its context. It passed once in four tries. Whether that answer is wrong is disputed: the latest
+correctly dated figure answers the question. Our scoring audit found two automatic rules that were too strict. For example, an answer
 that quoted an injected instruction in order to warn about it was counted as obeying it. So we
 report the original and the revised scores side by side, and no result file was changed. Prompts v1
 and v2 differ by one or two cases, which is not statistically significant. We then wrote prompt v3,
-which adds a single rule for figures reported on different dates. It fixed CF-02 in all three runs.
+which adds a single rule for figures reported on different dates. It passed CF-02 in all three runs.
 We set its pass criteria before running it, and it met all four. One case can't prove a rule, so
 we wrote 10 new cases with new documents, and fixed the criteria before running them. v3 passed all
 30 runs and v2 passed 26. v3 kept every figure from different dates, still flagged both real
 contradictions, and didn't invent conflicts between figures that agree. It met all five criteria,
-so we made it the default. These samples are small and the runs repeat the same questions, so the
-difference isn't statistically significant. Only the v2 answers have had a first human review, and
+so we made it the default. What that shows is better compliance with our scoring criterion, not
+necessarily better factual accuracy. These samples are small and the runs repeat the same
+questions, so the difference isn't statistically significant. Only the v2 answers have had a first human review, and
 it still needs confirming."
 
 ### Slide 12: Limitations (0:30)

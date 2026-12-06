@@ -213,7 +213,7 @@ answers have a human review, a first pass that is not yet independently confirme
 | Prompt v2 | 39 / 40 | No errors |
 | Prompt v1 | 37 / 40 | Not significantly different from v2 |
 | Prompt v2, 3 repeats | 116 / 120 | Outcome agreement 0.95 |
-| Prompt v3 (the default since 2026-11-15), 3 runs | 119 / 120 | Fixed CF-02 in 3 of 3 runs; same list-price cost as v2 |
+| Prompt v3 (the default since 2026-11-15), 3 runs | 119 / 120 | Passed CF-02 in 3 of 3 runs: better compliance with a disputed criterion (evaluation report, Section 7.6); same list-price cost as v2 |
 | Generalization set: v2 and v3, 3 runs each | 26 / 30 and 30 / 30 | 10 new cases; v3 passed all 6 dated-spending runs, v2 passed 2 |
 
 * **Schema and citations:** schema-valid output in all 383 live case runs, and no fabricated citation

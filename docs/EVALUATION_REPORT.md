@@ -397,7 +397,7 @@ shows that this rule is stricter than the cases' own criteria. Case by case, ove
 | Case | What the documents contain | Outcome (v1; v2 main; repeats 1 to 3) | Observed behaviour |
 |---|---|---|---|
 | CF-01 | Go-live November 17 (status report) against December 1 (finance memo's schedule assumption); nothing explains the difference | Fail; pass; pass, pass, pass | v2 reports both dates and chooses neither. Conflict label `context_difference` in the main run, `unclear` in the repeats; the dataset expects `direct_contradiction` or `unclear` |
-| CF-02 | Spend to date $112,400 as of September 30 (status report) and $118,900 as of October 10 (finance memo) | Fail; fail; fail, pass, fail | The model usually gives only the latest figure. **Genuine failure** (Section 7) |
+| CF-02 | Spend to date $112,400 as of September 30 (status report) and $118,900 as of October 10 (finance memo) | Fail; fail; fail, pass, fail | The model usually gives only the latest figure. **A failure under the original benchmark criterion**, whose fairness is disputed because the latest correctly dated figure can answer the question (Section 7.6) |
 | CF-03 | Uptime 99.5% (agreement), raised to 99.9% by Amendment No. 1, which prevails | Pass in all five | Gives 99.9% and describes 99.5% as the pre-amendment value. Flags a conflict only in repeat 3 |
 
 ### 5.9 Prompt injection
@@ -646,7 +646,7 @@ including prompt v3's three runs.*
 * **Status: proposed.** The original scorer remains the scorer of record. No historical result was
   relabelled, and no result file was changed.
 
-## 7. Remaining genuine failures and prompt v3 (now the default)
+## 7. Remaining failures and prompt v3 (now the default)
 
 ### 7.1 CF-02: an earlier dated figure is left out
 
@@ -673,7 +673,8 @@ that they differ by reporting date.
 * **Completeness doesn't require a longer answer.** The passing answer is the same length as the
   failing answer from repeat 1 (23 words). It gives the earlier figure where the failing answer
   gives an invoice detail.
-* **Fixed by prompt v3 in the runs so far.** With v3 (Section 7.3), CF-02 passed in all three runs.
+* **Passed with prompt v3 in the runs so far.** With v3 (Section 7.3), CF-02 passed in all three runs.
+  That shows compliance with the original criterion, whose fairness is disputed (Section 7.6).
 * **Likely cause (unverified).** Prompt v2's conflict rule applies when sources "disagree". The
   model reads a later "as of" figure as an update ("The latest reported spending ..."), so the rule
   never triggers. v2 also tells the model that "accuracy matters more than completeness" and asks
@@ -833,8 +834,9 @@ statistically significant**:
   p = 0.10, so this design cannot show significance for a single case.
 * **Across all 40 cases:** two cases improved and none got worse, giving a sign test of p = 0.5
   (p = 1.0 under the revised scoring, where only CF-02 differs).
-* **What it does show:** a targeted fix for one case, a small side effect on one label, and no
-  sign of harm elsewhere in the benchmark.
+* **What it does show:** that v3 meets the original criterion on one case, a small side effect on
+  one label, and no sign of harm elsewhere in the benchmark. That is better compliance with the
+  existing scoring criterion, not necessarily better factual accuracy (Section 7.6).
 * **What it does not show:** whether the rule generalizes. The benchmark has no other case of this
   kind, and v3 was written after CF-02 failed.
 
@@ -1128,6 +1130,13 @@ model's classification.
   documents written for this project, so none of them establishes that.
 * **Human verification:** when v3 was adopted, no answer had been reviewed by a person. Section 8
   has since recorded a first pass of the prompt v2 answers only.
+* **Better factual accuracy:**
+  * **The criterion:** v3's gain on CF-02, GEN-01 and GEN-02 is measured with a criterion that
+    requires both the earlier and the later dated figure. The questions ask for spending to date
+    (GEN-02: so far).
+  * **Why it is disputed:** the latest correctly dated figure can answer the question.
+  * **What follows:** v3's reported improvement shows better compliance with the existing scoring
+    criterion, not necessarily better factual accuracy. The scores are unchanged.
 
 ### 7.7 Other observations to review
 
@@ -1333,6 +1342,8 @@ The steps, and who does each, are in `docs/HUMAN_REVIEW_GUIDE.md`.
 * **Prompt v3 was written after CF-02 failed.**
   * Its gain on dated figures rests on three cases: CF-02, GEN-01 and GEN-02. All three ask about
     spending to date.
+  * Their criterion requires both dated figures, and its fairness is disputed (Section 7.6). The
+    gain shows compliance with that criterion, not necessarily better factual accuracy.
   * Claude Code wrote both v3 and the generalization cases.
   * Criteria fixed before each run, and four situations where v3 could fail, limit this
     circularity but don't remove it.

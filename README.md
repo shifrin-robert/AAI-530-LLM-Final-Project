@@ -244,8 +244,11 @@ that every automatic check passed on these 10 cases.
   answers with proposed revisions without changing any result file.
 * **Prompt v3 is the default** (since 2026-11-15). It is v2 plus one rule for figures reported as
   of different dates.
-  * It fixed the one genuine v2 failure (CF-02: 3 of 3 runs) and the same failure on new documents
-    (2 of 6 runs with v2, 6 of 6 with v3).
+  * It passed CF-02 in 3 of 3 runs, and the same kind of case on new documents (2 of 6 runs with
+    v2, 6 of 6 with v3). CF-02 was v2's one remaining failure under the original benchmark
+    criterion. That criterion's fairness is disputed, because the latest correctly dated spending
+    figure can answer the question. v3's gain therefore shows better compliance with the existing
+    scoring criterion, not necessarily better factual accuracy.
   * No case did worse, and all nine adoption criteria set before the runs were met.
   * The differences are not statistically significant on samples this small, and repeated runs of
     the same cases are not independent.
