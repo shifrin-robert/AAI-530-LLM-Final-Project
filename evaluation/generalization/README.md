@@ -114,6 +114,11 @@ before the runs and were unchanged afterwards.
 
 * **Where v2 failed:** all four failures kept only the latest figure, for example "Spending to date
   was $702,500 as of May 15, 2026."
+* **Criterion under review:** GEN-01 and GEN-02 ask for spending to date (GEN-02: so far) but also
+  require the earlier figure. An answer giving only the latest correctly dated figure, like v2's four
+  failures, can answer the question, so the criterion's fairness is disputed. The scores stand as
+  recorded: v3's gain shows better compliance with the existing scoring criterion, not necessarily
+  better factual accuracy (evaluation report, Section 7.6).
 * **Regressions:** none at case level, under the original or the revised scoring.
 * **Criteria:** v3 met all five fixed before the run.
 * **Significance:** the difference is not significant. On the dated cases Fisher's exact test gives

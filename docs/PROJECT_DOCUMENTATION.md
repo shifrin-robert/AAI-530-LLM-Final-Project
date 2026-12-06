@@ -30,7 +30,9 @@ The project includes:
 * **Prompt v2:** passed 39 of 40 benchmark cases, and 155 of 160 over four runs.
 * **Prompt v3** (v2 plus one rule for figures reported as of different dates): passed 119 of 120
   over three runs, against 116 for v2's three runs. On the generalization set it passed 30 of 30,
-  against 26 of 30 for v2. It fixed every dated-spending case, with no case-level regression.
+  against 26 of 30 for v2. It passed every dated-spending case, with no case-level regression.
+  This shows better compliance with the existing scoring criterion, not necessarily better factual
+  accuracy: the criterion requires both dated figures, and its fairness is disputed.
 * **Adoption:** v3 became the default on 2026-11-15. v1 and v2 remain available.
 
 These scores are automatic, on synthetic documents and small samples, and they are not
@@ -207,8 +209,10 @@ are machine-checked against the fixture pages. Table: `docs/PROMPT_AND_TESTING_A
   rule, and the injection rule when an answer quotes injected text. Under the proposed revisions,
   v1 scores 38 of 40 and the v2 repeats 118 of 120; the v2 main run is unchanged at 39 of 40. The
   original scores remain the scores of record.
-* **Genuine failure:** CF-02. The model gives only the later of two dated spending figures, although
-  both were in its context. It passed 1 of 4 attempts with v2.
+* **Failure under the original criterion:** CF-02. The model gives only the later of two dated
+  spending figures, although both were in its context. It passed 1 of 4 attempts with v2. The
+  criterion's fairness is disputed, because the latest correctly dated figure can answer the
+  question.
 * **Prompt v3** (2026-11-15; automatic scoring), compared with v2's three runs:
   * passed 119 of 120 case runs (116 for v2), and 120 under the revised rules (118 for v2);
   * passed CF-02 in 3 of 3 runs, with no case worse;
@@ -234,8 +238,9 @@ needs, not from live failures.
 Measured on 2026-11-14, v2 passed 39 of 40 cases and v1 passed 37. One of the two differences (INJ-03)
 is a scoring artifact, and the difference is not statistically significant (exact McNemar p = 0.5).
 v3 adds one rule for figures reported as of different dates. It is the first revision driven by an
-observed live failure (CF-02). Tested on 2026-11-15, it fixed CF-02 in all three runs without
-regressions. It also labelled CF-01's disagreement as a context difference, a classification the
+observed live failure (CF-02). Tested on 2026-11-15, it passed CF-02 in all three runs without
+regressions, which shows better compliance with the existing criterion, not necessarily better
+factual accuracy. It also labelled CF-01's disagreement as a context difference, a classification the
 report judges defensible but not the best fit.
 
 The generalization set then showed the same fix on new documents (6 of 6 dated runs against 2 of 6)
@@ -332,8 +337,9 @@ layer; prompts designed around an explicit trust boundary; schema-constrained ou
 independent verification layer that turns citations into checkable evidence. Its offline evaluation
 shows both why grounding matters and why valid citations alone do not guarantee correct answers. The
 live evaluation of GPT-6 Luna supports the design. Prompt v2 passed 39 of 40 cases, and the targeted
-revision v3, now the default, fixed v2's one remaining failure on the benchmark and on new documents
-at about the same cost. All of these are automatic scores on synthetic documents. Three steps
+revision v3, now the default, passed v2's one remaining failure under the original criterion, on
+the benchmark and on new documents, at about the same cost. That criterion's fairness is disputed,
+so this shows better compliance with it, not necessarily better factual accuracy. All of these are automatic scores on synthetic documents. Three steps
 remain before the results can be trusted beyond them:
 
 1. confirming the first-pass human review, and extending it to the other runs;
