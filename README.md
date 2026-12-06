@@ -170,7 +170,7 @@ sidebar to use a hosted model. See the [user guide](docs/USER_GUIDE.md).
 python -m pytest
 ```
 
-All 357 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
+All 361 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
 are tested against the real SDKs with mocked HTTP; the UI is tested headlessly with Streamlit's
 AppTest.
 
@@ -272,7 +272,7 @@ src/docintel/                Application package
   qa.py, summarization.py, extraction.py, comparison.py   Task workflows
   session.py, security.py, workflow_utils.py
 prompts/                     Versioned prompt templates (QA v1, v2 and v3 (default), summary, extraction, comparison)
-tests/                       357 automated tests (offline)
+tests/                       361 automated tests (offline)
 evaluation/                  Fixtures, labelled cases, runners, scoring, scoring audit, results, review worksheet,
                              generalization set
 scripts/                     Cost estimate and project audit
@@ -308,6 +308,10 @@ assets/screenshots/          Screenshots of the running app (offline demo mode)
 * Lexical retrieval misses pure synonyms; embeddings are the planned next step.
 * No OCR for scanned pages; complex tables may extract imperfectly.
 * The citation support check is a heuristic, and the injection filter cannot catch every attack.
+* Conflict detection was measured with each test case's own documents in scope. In a live check with
+  all seven sample documents in scope, the model gave only one of the two conflicting go-live dates in
+  4 of 6 tries, although the passage with the other date was retrieved and sent to it. Limit the
+  search to the documents concerned ([evaluation report, Section 7.8](docs/EVALUATION_REPORT.md)).
 * Small synthetic evaluation set; results will not transfer directly to long real documents.
 * A single-server prototype: no authentication or multi-tenant hardening. Per-session key isolation
   is tested, but users' keys sit in the server's memory, so users must trust the operator.
