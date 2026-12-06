@@ -11,14 +11,17 @@ to. The team should edit them to match what actually happened before submission.
 
 | Tool | Role in this project | Evidence |
 |---|---|---|
-| **ChatGPT** (OpenAI) | Planning, architectural specification, prompt development, technical review and quality assurance. The master development brief given to Claude Code was prepared with ChatGPT. **[TEAM TO CONFIRM: list the specific ChatGPT sessions/outputs used and what was adopted.]** | The brief itself |
+| **ChatGPT** (OpenAI) | Planning, architectural specification, prompt development, technical review and quality assurance. The master development brief given to Claude Code was prepared with ChatGPT. **[TEAM TO CONFIRM: list the specific ChatGPT sessions/outputs used for the brief and what was adopted.]** Angelique Membrido (Marie) described her own use in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139) (2026-12-06): "AI tools: ChatGPT; I used the December 1 ChatGPT session for evaluation analysis, cross-checking numerical results, and drafting updates to Sections 5 and 8." Her web edits of 2026-12-05 changed Sections 5.12 and 8 of `docs/EVALUATION_REPORT.md` | The brief itself; Angelique's comment on issue #13 |
 | **Claude Code** (Anthropic; model Claude Opus 5.5) | Implementation: researched provider documentation, selected the architecture, wrote all application code, prompts, synthetic fixtures, labelled test cases, automated tests, evaluation tooling and documentation; ran the tests, benchmarks and offline evaluation; reviewed the UI in a browser and captured the screenshots | This repository; the development session (2026-11-13) |
 | Web fetch of official provider pages (by Claude Code) | Verified model lists, prices, structured-output features, rate limits and data policies | URLs cited in `docs/API_SELECTION_REPORT.md` |
 | Browser automation (built-in browser pane, Playwright) | Visual review of the running app; authentic screenshots in `assets/screenshots/` | Screenshots |
 | GitHub operations by Claude Code, at Robert Shifrin's direction (2026-12-05 and 2026-12-06) | From Robert's account, with his authorization: opened pull requests #7 to #15 and issue #13; wrote and posted review requests and replies, including the reply to Josue's review of #8, whose text Robert approved first; merged #7 to #12, #14 and #15 after checking each one's head commit, CI and reviews; ran a capped live smoke test and a browser walkthrough of the final app with the project's key (about $0.02) | The pull requests, their comments and merge commits; `docs/TEAM_CONTRIBUTIONS.md`, GitHub record |
 
-No other AI tools were used by Claude Code. **[TEAM TO CONFIRM: add any other tools the team used,
-e.g. for slides or proofreading.]**
+No other AI tools were used by Claude Code. Other AI tools used by team members:
+* **Angelique Membrido:** her answer on issue #13 names only ChatGPT (quoted in the ChatGPT row
+  above).
+* **Josue Sandoval and Robert Shifrin:** **[TEAM TO CONFIRM: any other tools you used, e.g. for
+  slides or proofreading; "none" is a valid answer.]**
 
 ## 2. How AI-generated work was checked
 
@@ -42,19 +45,24 @@ authorization. The checks that were actually performed:
 
 The full list of defects found and fixed is in `docs/PROMPT_AND_TESTING_APPENDIX.md`, Section I.
 
-**Human review.** **[TEAM TO CONFIRM]** Before submission each team member should record what they
-personally reviewed, for example: Robert reviewed the architecture and ran the app; Josue reviewed the
-prompts and ran the prompt comparison; Angelique Membrido (Marie) reviewed the ethics analysis. Do
+**Human review.** Each team member records, in their own words, what they personally reviewed. Do
 not record reviews that did not happen.
+* **Angelique Membrido (Marie)**, in a
+  [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139)
+  (2026-12-06): "Personal review: My evaluation work focused on the evaluation runner, saved
+  evaluation results, factual correctness, citation support, usefulness, and discrepancies between
+  automated scoring and qualitative assessment."
+* **Josue Sandoval:** **[TEAM TO CONFIRM: one sentence on what you personally reviewed.]**
+* **Robert Shifrin:** **[TEAM TO CONFIRM: one sentence on what you personally reviewed.]**
 
-What the repository shows so far (checked on 2026-12-05) does not settle this item, because each
-member still has to record their own review:
+What the repository showed on 2026-12-05 is evidence of review, not the members' own statements:
 * **Josue Sandoval:**
   * an AI-use log for his sessions, `docs/ai_use_log.md`;
   * his GitHub review of PR #2.
 * **Angelique Membrido (GitHub `angeliquemembrido`):** a first-pass review of the v2 answers in
   `docs/EVALUATION_REPORT.md` Section 8. In a comment on PR #6 she confirmed that she did it herself
-  and described her method; the date and whether a tool helped are not stated.
+  and described her method. On 2026-12-06, in her comment on issue #13, she gave its date and tool
+  use: "Section 8 assessment: December 1, 2026, with assistance from ChatGPT."
 * **Robert Shifrin:** his GitHub review requests and pull-request descriptions.
 
 ## 3. Limits of AI assistance in this project
@@ -105,3 +113,13 @@ judgements for human reviewers.
 3. What did the offline baseline's failures (near-miss answers with valid citations, quoting an
    injected instruction) teach you about "grounded" systems?
 4. Would you deploy this for real documents? What would have to change first?
+
+**Angelique Membrido (Marie)**, in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139) (2026-12-06). Her comment
+doesn't say which of the questions above it answers.
+
+> Section 6 reflection: The evaluation demonstrated that automated scoring and valid citations do
+> not necessarily guarantee factual correctness or completeness. AI-assisted evaluation was useful
+> for identifying discrepancies, but human oversight remains important, particularly when
+> interpreting ambiguous questions, conflicting information, and temporal relationships.
+
+**[TEAM TO COMPLETE: Josue Sandoval's and Robert Shifrin's paragraphs.]**
