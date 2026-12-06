@@ -18,7 +18,7 @@ documented comparison of OpenAI, Anthropic and Google models; Anthropic and Gemi
 offline extractive provider are also implemented.
 
 The project includes:
-* **Tests:** 357 passing automated tests, also run in CI on Ubuntu and Windows.
+* **Tests:** 361 passing automated tests, also run in CI on Ubuntu and Windows.
 * **Datasets:** 40 labelled benchmark cases over synthetic documents, and a separate 10-case
   generalization set.
 * **Offline evaluation:** a retrieval benchmark and an offline baseline.
@@ -187,7 +187,7 @@ are machine-checked against the fixture pages. Table: `docs/PROMPT_AND_TESTING_A
 
 ## 17. Actual results
 
-* **Automated tests:** `python -m pytest` -> 357 passed, locally and in CI on Ubuntu and Windows.
+* **Automated tests:** `python -m pytest` -> 361 passed, locally and in CI on Ubuntu and Windows.
 * **Retrieval (collection setting):** on paraphrased questions BM25 got the right page into the model's
   context for 9 of 12 questions; hybrid and character n-grams for 11 of 12. On exact-wording questions
   all methods reached 100%; BM25 ranked slightly better (MRR 0.933 vs 0.917 for hybrid).
@@ -306,6 +306,9 @@ and wrote the documentation. How the work was verified and what the team must st
 * No OCR; complex tables and multi-column layouts may extract imperfectly.
 * Chunks do not cross pages, so a sentence split by a page break is split between chunks.
 * The citation support check is lexical; the injection filter is heuristic.
+* Conflict detection was measured with each test case's own documents in scope. With all seven sample
+  documents in scope, the model gave only one of the two conflicting go-live dates in 4 of 6 live
+  tries, although the passage with the other date was retrieved (evaluation report, Section 7.8).
 * Comparison of very large documents uses a subset of passages (reported in the coverage note).
 * Small synthetic evaluation set written by the same assistant that built the system.
 * Single-server session isolation only; no authentication, persistence or audit trail.
