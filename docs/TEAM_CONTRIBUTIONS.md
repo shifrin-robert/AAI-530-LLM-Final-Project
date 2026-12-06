@@ -17,8 +17,8 @@ This section lists what GitHub shows for each account: who opened, reviewed, mer
 It doesn't show who wrote the content. Every content commit except the two web edits of
 2026-12-05 carries a `Co-Authored-By: Claude` trailer, meaning it was written with Claude Code.
 Merges and reviews were done by the account holders on GitHub, except that on 2026-12-05 and
-2026-12-06 Claude Code opened, commented on and merged pull requests from Robert's account, at his
-direction and with his authorization (AI-use document, Section 1). Each member still confirms their
+2026-12-06 Claude Code opened, edited, commented on and merged pull requests, and edited issue #13,
+from Robert's account, at his direction and with his authorization (AI-use document, Section 1). Each member still confirms their
 own row in the table above.
 
 **`shifrin-robert` (Robert Shifrin)**
@@ -27,8 +27,10 @@ own row in the table above.
     2026-12-01.
   * opened #5: Gemini key sealing, evaluation reproducibility and CI.
   * opened #6: human-review status, team contribution record and review guide. Merged 2026-12-05.
-  * opened #7 to #12, #14 and #15, and issue #13 (2026-12-05 and 2026-12-06), through Claude Code
-    at his direction. All of them are merged.
+  * opened #7 to #12, #14 to #18, and issue #13 (2026-12-05 and 2026-12-06), through Claude Code
+    at his direction. All of these pull requests are merged.
+  * edited the title and description of #17, and the issue #13 checklist (2026-12-06), through
+    Claude Code at his direction.
 * **Commits on `main`:** e5edf77, 6a93cee, a05820a, f02011b, 2a7f747 and bb72505, all with a Claude
   trailer.
 * **Reviews and merges:**
@@ -36,7 +38,7 @@ own row in the table above.
   * commented on #4 (2026-12-05);
   * merged #5 after CI passed on Ubuntu and Windows, recording the basis on the PR;
   * requested Josue's and Angelique's reviews of #6, and replied to Josue's review (2026-12-05);
-  * merged #7 to #12, #14 and #15 on 2026-12-06, through Claude Code at his direction; #14 and #15
+  * merged #7 to #12 and #14 to #18 on 2026-12-06, through Claude Code at his direction; #14 to #18
     without a teammate review, as he authorized.
 
 **`josuesandoval-beep` (Josue Sandoval)**
