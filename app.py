@@ -808,7 +808,9 @@ def ask_tab(provider: LLMProvider) -> None:
                 if len(chosen) == len(scope_names)
                 else f"Searching {len(chosen)} of {len(scope_names)} documents"
             )
-            with st.expander(label, icon=":material/filter_list:"):
+            # A key keeps the picker open while documents are chosen: without one, the changing
+            # label makes Streamlit draw a new, closed expander after every pick.
+            with st.expander(label, icon=":material/filter_list:", key="ask_scope_picker"):
                 scope = st.multiselect(
                     "Documents to search",
                     list(scope_names),

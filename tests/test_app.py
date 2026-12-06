@@ -145,6 +145,19 @@ def test_documents_added_later_are_searched_and_a_removed_choice_stays_removed(o
     assert sorted(at.multiselect[0].value) == sorted(d for d in docs if d != samples[0])
 
 
+def test_the_scope_picker_keeps_one_identity_while_documents_are_chosen(offline_env):
+    # The picker's label counts the documents searched. Without a key, Streamlit drew a new,
+    # closed expander after every pick, so narrowing the search took one reopening per document.
+    at = run_app()
+    button(at, "Load sample documents").click().run()
+    picker = next(e for e in at.expander if e.label == "Searching all documents")
+    assert picker.key == "ask_scope_picker"
+    first = at.session_state.workspace.documents[0].doc_id
+    at.multiselect[0].unselect(first).run()
+    picker = next(e for e in at.expander if e.key == "ask_scope_picker")
+    assert picker.label == "Searching 6 of 7 documents"
+
+
 def test_a_question_over_the_limit_gets_a_message_instead_of_vanishing(offline_env):
     at = run_app()
     button(at, "Load sample documents").click().run()
