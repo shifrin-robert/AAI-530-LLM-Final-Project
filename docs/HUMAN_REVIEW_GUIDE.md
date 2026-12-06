@@ -7,11 +7,11 @@ describes the repository on 2026-12-05, after PRs #4 and #6 were merged.
 
 | Item | Status on 2026-12-06 |
 |---|---|
-| First-pass assessment of the 40 prompt v2 answers (`docs/EVALUATION_REPORT.md`, Section 8) | Added by Angelique on 2026-12-05. She confirmed the same day that she made it, and how (comment on PR #6). Its date and any tool use aren't recorded |
+| First-pass assessment of the 40 prompt v2 answers (`docs/EVALUATION_REPORT.md`, Section 8) | Added by Angelique on 2026-12-05. She confirmed the same day that she made it, and how (comment on PR #6). On 2026-12-06 she gave its date and tool use: "December 1, 2026, with assistance from ChatGPT" (comment on issue #13) |
 | Worksheet: the case-by-case record of the first pass | Blank |
 | Independent review by a second team member | Not started |
 | Reference answers checked by a person | 50 of 50 (2026-12-05, reconciled 2026-12-06). All are supported by the documents; none meets every criterion of step 4 |
-| Fields left for the team to confirm or complete | 10 open (step 5) |
+| Fields left for the team to confirm or complete | 9 open (step 5). Angelique answered her row on 2026-12-06, and her parts of four shared fields |
 
 ## Who does what
 
@@ -61,7 +61,8 @@ Worksheet: `evaluation/human_review/20261114T203837Z_openai_gpt-6-luna_v2_live-v
 Build command: the one in `evaluation/human_review/README.md`, "The worksheet".
 
 1. **Record how the assessment was done.** Angelique's comment on PR #6 already gives the reviewer
-   and the method. Add this block to `docs/EVALUATION_REPORT.md` right after the opening paragraph
+   and the method, and her comment on issue #13 (2026-12-06) the date and tool use; Section 8.6
+   records both. Add this block to `docs/EVALUATION_REPORT.md` right after the opening paragraph
    of Section 8, and fill it in:
 
    ```markdown
@@ -89,7 +90,8 @@ Build command: the one in `evaluation/human_review/README.md`, "The worksheet".
    * run `python -m evaluation.make_confirmation_sheet`, which updates the first-pass columns of
      the confirmation sheet and keeps any second-review entries.
 4. In `docs/TEAM_CONTRIBUTIONS.md`, answer the [TO CONFIRM] left in your row: when the assessment
-   was done, and whether any tool helped.
+   was done, and whether any tool helped. Done on 2026-12-06: her answer on issue #13 is recorded
+   in her row.
 
 ## 2. Josue: independent review
 
@@ -196,13 +198,13 @@ On 2026-12-05 these fields were marked [TEAM TO CONFIRM], [TEAM TO COMPLETE] or 
 
 | File | Where | What is needed | Who |
 |---|---|---|---|
-| `docs/AI_USE_AND_ETHICAL_REFLECTION.md` | Section 1, ChatGPT row | Which ChatGPT sessions and outputs were used, and what was adopted | Whoever used ChatGPT |
-| same | Section 1, after the table | Any other AI tools the team used, for slides or proofreading for example | Each member |
-| same | Section 2, "Human review" | What each member personally reviewed, replacing the example sentence | Each member, one sentence each |
-| same | Section 6, Reflection ([TEAM TO COMPLETE]) | A short paragraph for each of the four questions | The team |
+| `docs/AI_USE_AND_ETHICAL_REFLECTION.md` | Section 1, ChatGPT row | Which ChatGPT sessions and outputs were used, and what was adopted | Whoever used ChatGPT. Angelique's own use is recorded (2026-12-06); the master brief's sessions are still open |
+| same | Section 1, after the table | Any other AI tools the team used, for slides or proofreading for example | Each member. Angelique: answered 2026-12-06 |
+| same | Section 2, "Human review" | What each member personally reviewed, replacing the example sentence | Each member, one sentence each. Angelique: recorded 2026-12-06 |
+| same | Section 6, Reflection ([TEAM TO COMPLETE]) | A short paragraph for each of the four questions | The team. Angelique's paragraph: recorded 2026-12-06 |
 | `docs/PRESENTATION_SCRIPT.md` | Slide 13 notes | What the team personally reviewed, once Section 2 above is settled | Josue |
 | `docs/TEAM_CONTRIBUTIONS.md` | Robert's row | Confirm or correct the text from GitHub | Robert |
-| same | Angelique's row | Answer its [TO CONFIRM]: when the assessment was done, and whether any tool helped (step 1) | Angelique |
+| same | Angelique's row | Answer its [TO CONFIRM]: when the assessment was done, and whether any tool helped (step 1) | Angelique. Done 2026-12-06 (issue #13) |
 | same | "AI contributions" table, "Reviewed by" | Who reviewed the work of ChatGPT and of Claude Code | The team |
 | `docs/REQUIREMENTS_TRACEABILITY.md` | Row 6 | Change PARTIAL to done once every item above is resolved | Robert, last |
 | `docs/TEAM_CONTRIBUTIONS.md` | "Checklist before submission" | Tick each item only when it is done | Robert, last |

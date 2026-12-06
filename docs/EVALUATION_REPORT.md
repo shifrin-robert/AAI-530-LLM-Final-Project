@@ -12,7 +12,7 @@ pre-run cost estimates and the expected cost of proposed runs, are labelled as s
 | C. End-to-end offline baseline | The full pipeline on 40 labelled cases with the extractive (non-LLM) provider | **Run** (offline, deterministic) |
 | D. Live LLM evaluation | GPT-6 Luna on the 40 cases: prompt v1 against v2 and v2 three more times (2026-11-14); prompt v3 three times (2026-11-15), the default until 2026-12-06. Prompt v4, the default since, against v3 in a separate experiment (2026-12-06) | **Run**, scored automatically (Sections 5 and 7.3). The v4 experiment's answers were also read by Claude Code (Section 7.9) |
 | E. Scoring audit | The same saved answers re-scored with revised conflict and injection rules | **Run**. The revised rules are a proposal, not adopted (Section 6) |
-| F. Human review | Correctness and citation support judged by people | **First pass recorded, not yet independently confirmed** (Section 8). It covers the 40 prompt v2 answers of 2026-11-14. Angelique has confirmed that she made it and how; its date and any tool use aren't recorded, the worksheet is still blank, and no other run has been reviewed |
+| F. Human review | Correctness and citation support judged by people | **First pass recorded, not yet independently confirmed** (Section 8). It covers the 40 prompt v2 answers of 2026-11-14. Angelique has confirmed that she made it and how, and that she made it on December 1, 2026, with assistance from ChatGPT (Section 8.6); the worksheet is still blank, and no other run has been reviewed |
 | G. Other models | A benchmark against other models | **Not run**. Needs a spending authorization (Section 10) |
 | H. Generalization set | 10 new cases, separate from the benchmark, for the situations prompt v3's rule could help or harm | **Run on 2026-11-15**: v2 and v3 three times each, scored automatically (Section 7.5). Run again on 2026-12-06: v3 and v4 once each (Section 7.9) |
 
@@ -1388,14 +1388,15 @@ Overall, the application demonstrated strong performance on direct factual quest
 ### 8.6 Record status and evidence
 
 *Added on 2026-12-05, when the documentation was reconciled, from the repository and the saved run
-files. Angelique confirmed it the same day, in a [comment on PR #6](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/pull/6#issuecomment-7444141072).*
+files. Angelique confirmed it the same day, in a [comment on PR #6](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/pull/6#issuecomment-7444141072).
+Updated on 2026-12-06 with the date and tool use she gave in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139).*
 
 Four kinds of evaluation evidence are kept apart in this report:
 
 | Kind | Status |
 |---|---|
 | Automated evaluation | Complete for every saved run: the scorer of record and the scoring audit (Sections 5 to 7) |
-| Human-written assessment of model outputs | Sections 8.1 to 8.5, for the 40 prompt v2 answers of 2026-11-14 only |
+| Human assessment of model outputs, made with assistance from ChatGPT | Sections 8.1 to 8.5, for the 40 prompt v2 answers of 2026-11-14 only |
 | Human verification of reference answers | Done for all 50 cases by Robert Shifrin (2026-12-05, reconciled 2026-12-06; Section 8.7). Every expected answer is supported by the source pages; no case meets every criterion of the review guide, so `reference_verified_by_human` is false for all 50. Both relationship-annotation files are still marked "not yet reviewed by a team member" |
 | Independent human review (a second reviewer) | None yet. The confirmation sheet in `evaluation/human_review/` is ready for it |
 
@@ -1403,7 +1404,8 @@ What the repository shows about Sections 8.1 to 8.5:
 
 | Question | Evidence |
 |---|---|
-| Who wrote it | Angelique Membrido (Marie), as two web edits on 2026-12-05 (commits `f4de217` and `a69cfb4`). In a comment on PR #6 the same day, she confirmed that she carried out the assessment herself. Neither the section nor the comment gives the date of the assessment or says whether a tool helped |
+| Who wrote it | Angelique Membrido (Marie), as two web edits on 2026-12-05 (commits `f4de217` and `a69cfb4`). In a comment on PR #6 the same day, she confirmed that she carried out the assessment herself |
+| When, and with which tools | In her words, in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139) on 2026-12-06: "Section 8 assessment: December 1, 2026, with assistance from ChatGPT." In the same comment: "AI tools: ChatGPT; I used the December 1 ChatGPT session for evaluation analysis, cross-checking numerical results, and drafting updates to Sections 5 and 8." Which judgments or passages ChatGPT contributed to isn't recorded |
 | What was assessed | The 40 answers of the main prompt v2 run of 2026-11-14, the worksheet's run. No v1, v3, replication or generalization answer |
 | Criteria | The worksheet's: correctness (correct, partially correct, incorrect), citation support (supported, partially supported, no citations) and usefulness (1 to 5) |
 | Method, as Angelique describes it | She compared the saved 2026-11-14 v2 answers with the expected answers and the supporting source documents. She judged correctness, citation support and usefulness, then compared her judgments with the automatic pass/fail results to find what the scorer missed |
@@ -1412,12 +1414,12 @@ What the repository shows about Sections 8.1 to 8.5:
 | Use of the source documents | Every detail the findings cite also appears in the worksheet's expected answers or responses. The one exception is SUM-02's remark that the milestone can be identified in the original document. The findings alone neither show nor rule out that the PDFs were checked case by case. Angelique states that she used the supporting source documents; which pages she checked for which case isn't recorded |
 | Disagreements and corrections | Section 8.5 lists four answers the automatic scorer passed but this assessment did not: CF-01, AMB-02, SUM-02 and EXT-02. AMB-02 is a case the dataset leaves to human judgment (`evaluation_method: human`): its automatic pass accepts any of three statuses. No reference answer was corrected, and there is no second reviewer to disagree with |
 
-**Status.** This is a first-pass qualitative assessment by a team member. It is consistent with
-the saved answers, and its reviewer and method are now stated. It is separate from both the
-automatic scores and a verified human evaluation. This report treats it as a first pass until:
+**Status.** This is a first-pass qualitative assessment by a team member, made with assistance
+from ChatGPT. It is consistent with the saved answers, and its reviewer, method, date and tool use
+are now stated. It is separate from both the automatic scores and a verified human evaluation.
+This report treats it as a first pass until:
 
-* the date of the assessment, any tool use and the case-by-case judgments (the worksheet) are
-  recorded;
+* the case-by-case judgments (the worksheet) are recorded;
 * a second team member confirms the judgments, using the confirmation sheet.
 
 The steps, and who does each, are in `docs/HUMAN_REVIEW_GUIDE.md`.
@@ -1505,14 +1507,15 @@ What the check found:
   from the invoice. They also depend on prompt caching, so the recorded costs of runs made at
   different times are not directly comparable; list-price costs are.
 * **Human review is a first pass.** Section 8 rates only the 40 prompt v2 answers of 2026-11-14.
-  * It doesn't record its reviewer or date.
+  * It was made with assistance from ChatGPT, in Angelique's words (Section 8.6), and the
+    worksheet's case-by-case columns are blank.
   * It is not yet independently confirmed.
   * No v1, v3, replication or generalization answer has a human rating.
 
 ## 10. Future improvements
 
-1. **Human review.** Confirm Section 8's first pass (steps in `docs/HUMAN_REVIEW_GUIDE.md`):
-   * record the date of the assessment and any tool use (the reviewer and method are stated);
+1. **Human review.** Confirm Section 8's first pass (steps in `docs/HUMAN_REVIEW_GUIDE.md`). Its
+   reviewer, method, date and tool use are stated (Section 8.6); still to do:
    * fill in the worksheet;
    * have a second reviewer check the priority cases, and report agreement between the two
      reviewers;

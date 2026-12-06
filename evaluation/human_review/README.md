@@ -15,8 +15,9 @@ The steps to finish the human review, and who does each, are in
   reviewed a case.
 * **First pass:** a qualitative assessment of these 40 answers is in `docs/EVALUATION_REPORT.md`,
   Section 8. Angelique Membrido (Marie) added it on 2026-12-05, and confirmed the same day that
-  she made it and how. Its date and any tool use aren't recorded, and no second reviewer has
-  confirmed it (Section 8.6).
+  she made it and how. On 2026-12-06 she gave its date and tool use: "December 1, 2026, with
+  assistance from ChatGPT" (comment on issue #13). No second reviewer has confirmed it
+  (Section 8.6).
 * **Confirmation sheet:** not started.
 * **Reference check:** done for all 50 cases by Robert Shifrin (2026-12-05, reconciled 2026-12-06).
   Every expected answer is supported by the documents. None meets every criterion of step 4, so
