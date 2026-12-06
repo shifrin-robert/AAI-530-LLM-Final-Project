@@ -2,7 +2,7 @@
 id: grounded_qa
 version: v3
 task: qa
-status: default (adopted 2026-11-15 after the benchmark run 20261115T053139Z_openai_gpt-6-luna_v3_live-v3-x3 and the generalization run 20261115T060343Z_openai_gpt-6-luna_v3_gen-v3-x3; see docs/EVALUATION_REPORT.md Section 7)
+status: previous default (the default from 2026-11-15, after the benchmark run 20261115T053139Z_openai_gpt-6-luna_v3_live-v3-x3 and the generalization run 20261115T060343Z_openai_gpt-6-luna_v3_gen-v3-x3, until v4 replaced it on 2026-12-06; kept to reproduce and compare earlier runs; see docs/EVALUATION_REPORT.md Section 7)
 created: 2026-11-14
 revision_of: v2 (adds one bullet to section 7 for figures reported as of different dates; reasons in docs/PROMPT_AND_TESTING_APPENDIX.md)
 ---

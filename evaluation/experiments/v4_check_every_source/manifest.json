@@ -20,6 +20,7 @@
   "batches": {
     "target_case_trials.jsonl": {"question": "CF-01, all 7 sample documents", "conditions": ["v3:samples", "v3:samples:last=December 1", "v4:samples"], "tries_each": 10, "cost_usd": 0.0058},
     "broad_scope_trials.jsonl": {"questions": 11, "tries_each": 4, "conditions": ["v3", "v4"], "cost_usd": 0.01614},
+    "narrowed_scope_trials.jsonl": {"question": "CF-01, all 7 sample documents loaded, search limited to the two catalog documents", "conditions": ["v3:samples:scope=catalog", "v4:samples:scope=catalog"], "tries_each": 4, "cost_usd": 0.00196},
     "runner": {
       "20261206T080300Z_openai_gpt-6-luna_v3_bench-v3": {"cases": 34, "cost_usd": 0.007187},
       "20261206T080432Z_openai_gpt-6-luna_v4_bench-v4": {"cases": 34, "cost_usd": 0.007605},
@@ -27,5 +28,5 @@
       "20261206T080457Z_openai_gpt-6-luna_v4_gen-v4": {"cases": 10, "cost_usd": 0.002204}
     }
   },
-  "total_cost_usd": 0.041
+  "total_cost_usd": 0.043
 }

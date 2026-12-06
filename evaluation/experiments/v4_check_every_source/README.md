@@ -109,7 +109,21 @@ dated figures, as v4's does.
 **A weaker answer.** In one v4 answer, MD-02, the "written notice" detail was missing. One try is
 not enough to tell whether this is a pattern.
 
-### 4. Not affected
+### 4. The go-live question with a narrowed search, 4 tries each
+
+The demo's step: all seven sample documents loaded, the search limited to the status report and the
+finance memo (`scope=catalog` in `scripts/trials.py`). The criterion is CF-01's, below. These tries
+ran after the others, to cover the demo's step before the default changed.
+
+| Condition | Both dates, each cited, no winner | Model's label | Median latency | Mean cost per answer |
+|---|---|---|---|---|
+| v3 | 4 of 4 | context difference 3, unclear 1 | 3.0 s | $0.00025 |
+| v4 | 4 of 4 | unclear 3, context difference 1 | 2.5 s | $0.00025 |
+
+Every answer had status `conflicting_evidence`, and every citation was valid (10 of 10 for each
+prompt).
+
+### 5. Not affected
 
 Only `qa.answer_question` reads the question-answering prompt version (`src/docintel/qa.py`).
 Summaries, extraction and comparison load their own prompts, so they were not rerun.
@@ -124,8 +138,9 @@ Summaries, extraction and comparison load their own prompts, so they were not re
   this one failing case; the other questions show no harm rather than gains.
 * **Label shift on the go-live case.** v4 called the disagreement a context difference in 8 of 10
   tries. The team's reference check preferred "unclear" for this case
-  (`evaluation/human_review/reference_check_reconciliation.md`). Labels are not scored, and the app
-  presents them as the model's classification.
+  (`evaluation/human_review/reference_check_reconciliation.md`). With the narrowed search, v4 said
+  "unclear" in 3 of 4 tries. Labels are not scored, and the app presents them as the model's
+  classification.
 * **Who read the answers.** Claude Code read them, not a person.
 
 ## Criteria for the broad-scope tries (written before they ran)
@@ -150,10 +165,11 @@ Summaries, extraction and comparison load their own prompts, so they were not re
 * **`results/`**:
   * the four runner runs (`*_bench-v3`, `*_bench-v4`, `*_gen-v3`, `*_gen-v4`);
   * `target_case_trials.jsonl`: the 30 tries of section 1;
-  * `broad_scope_trials.jsonl`: the 88 tries of section 2.
+  * `broad_scope_trials.jsonl`: the 88 tries of section 2;
+  * `narrowed_scope_trials.jsonl`: the 8 tries of section 4.
 * **`scripts/show_context.py`:** prints the passages the workflow sends for a question. No model call.
 * **`scripts/trials.py`:** repeats live tries under a condition. Run it from the repository root with
   `PYTHONPATH=src:.`; it needs an OpenAI key in `.env`.
 * **`manifest.json`:** commits, prompt hashes, settings and costs.
 
-The total cost of this experiment was $0.041.
+The total cost of this experiment was $0.043.

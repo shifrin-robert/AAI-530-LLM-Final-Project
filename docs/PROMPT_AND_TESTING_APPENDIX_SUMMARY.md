@@ -2,7 +2,7 @@
 
 DocIntel AI answers questions about uploaded PDFs, with citations to the exact page. This summary
 shows how the team shaped and tested the model's behaviour, through the main iterations only. The
-full record, with every prompt, all 40 test cases, 27 revisions and more outputs, is in
+full record, with every prompt, all 40 test cases, 28 revisions and more outputs, is in
 [PROMPT_AND_TESTING_APPENDIX.md](PROMPT_AND_TESTING_APPENDIX.md).
 
 **How to read the evidence.**
@@ -15,8 +15,9 @@ full record, with every prompt, all 40 test cases, 27 revisions and more outputs
   Section 8. Independent confirmation is pending (checked on 2026-12-05). The reference check found
   every expected answer supported, but no case meeting every criterion of the review guide
   (evaluation report, Section 8.7).
-* With 40 cases and up to three runs each, none of the differences below is statistically
-  significant. They are evidence of direction, not proof.
+* With 40 cases and up to three runs each, none of the benchmark differences below is
+  statistically significant. They are evidence of direction, not proof. The exception is prompt
+  v4's gain on one question tried 10 times per prompt (p = 0.011), which covers that question only.
 
 ## 1. The iterations at a glance
 
@@ -27,6 +28,7 @@ full record, with every prompt, all 40 test cases, 27 revisions and more outputs
 | 3 | Two competing v3 prompts (2026-11-24) | PR #1 and PR #2 each proposed a different v3 | Controlled comparison under the same conditions | Both 30/30. `josue_v3` had more consistent statuses but longer answers. `robert_v3` kept; two rules saved for later |
 | 4 | Scoring rules (2026-11-14) | Reading the failed answers showed that some "failures" were correct | Proposed source-relationship and injection-use rules | Three INJ-03 outcomes change; the original scorer is still the scorer of record |
 | 5 | Repeat on a second machine (2026-11-21) | Check that the results were not a one-off | Same cases and model, re-run on Windows | Same totals (v1 37/40, v2 x3 116/120); CF-01 and CF-02 confirmed as unstable under v2 |
+| 6 | Prompt v3 to v4 (2026-12-06) | **An observed live failure:** with all seven sample documents in scope, v3 gave only one of CF-01's two go-live dates in 4 of 6 tries, although both passages were sent to it | One added rule: before answering, check every source for other values of what the question asks | Both dates in 10 of 10 tries against 4 of 10 (p = 0.011); no change on 11 more questions, the 34 benchmark question cases or the generalization set. Adopted 2026-12-06. Answers read by Claude Code, not a person |
 
 ## 2. How the prompts shape the model
 
@@ -63,14 +65,21 @@ and fact/inference labels; citations with verbatim quotes; missing evidence; con
 ambiguous questions; confidence; output format; confidentiality of the instructions and the
 canary.
 
-**Prompt v3** (`prompts/grounded_qa_v3.md`, the default) is v2 plus this bullet in section 7. A
-test checks that nothing else differs and that no test answer appears in the prompt:
+**Prompt v3** (`prompts/grounded_qa_v3.md`, the default from 2026-11-15 to 2026-12-06) is v2 plus
+this bullet in section 7. A test checks that nothing else differs and that no test answer appears
+in the prompt:
 
 > - Figures that change over time (amounts spent to date, balances, progress, headcounts) are often
 >   reported as of different dates. If the sources give such a figure for more than one date, report
 >   every value with its own date and citation, most recent first, in one short clause each (for
 >   example "$52,000 as of 15 August [S1]; an earlier report gave $40,000 as of 30 June [S3]"). Do
 >   not keep only the latest value. Treat this as a context difference under the rules above.
+
+**Prompt v4** (`prompts/grounded_qa_v4.md`, the default since 2026-12-06) is v3 plus one more
+bullet in section 7: before answering, check every source, not only the one that answers most
+directly, for another value, plan, schedule, assumption or estimate of what the question asks,
+and report differing values, each with its own citation, as a disagreement. Its full text is in
+Section C.5 of the full appendix.
 
 The other prompts (single-pass and map-reduce summarization, extraction, comparison and an
 optional citation judge) are listed in Section A of the full appendix.
@@ -300,11 +309,16 @@ tests used three runs.
   answer supported but no case meeting every criterion of the review guide (evaluation report,
   Section 8.7). A
   passing citation check shows that the quote exists, not that it supports the claim.
-* **Small sample.** 40 + 10 cases, three runs at most; no difference is statistically significant.
+* **Small sample.** 40 + 10 cases, three runs at most; no benchmark difference is statistically
+  significant. Prompt v4's gain is, but on one question tried 10 times per prompt.
 * **One model.** Only `gpt-6-luna` was measured. The comparison with other hosted models and a
   local model was not run, because it needed spending approval.
 * **Same author.** The same AI assistant helped write the system and the first test cases. The
   generalization set, written before any run, partly addresses this.
 * **Dated-figure criterion.** v3's gain on dated figures shows better compliance with a disputed
   criterion, not necessarily better accuracy (evaluation report, Section 7.6).
-* **CF-01 label.** The default prompt still calls the go-live discrepancy a `context_difference`.
+* **CF-01 label.** The default prompt (v4, like v3) still usually calls the go-live discrepancy a
+  `context_difference` when every sample document is searched.
+* **Prompt v4's evidence.** One model, one day and small samples; the failing question and the fix
+  were developed together; the answers were read by Claude Code, not a person (evaluation report,
+  Section 7.9).

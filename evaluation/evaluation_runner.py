@@ -322,9 +322,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", default=None)
     parser.add_argument(
         "--prompt-version",
-        default="v3",
+        default="v4",
         choices=sorted(QA_PROMPTS),
-        help="QA prompt (default v3; v1 and v2 are kept to reproduce and compare earlier runs)",
+        help="QA prompt (default v4; v1 to v3 are kept to reproduce and compare earlier runs)",
     )
     parser.add_argument("--retriever", default=None, choices=["bm25", "char_ngram", "hybrid"])
     parser.add_argument("--cases", default=None, help="comma-separated case IDs (default: all)")

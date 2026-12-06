@@ -18,7 +18,7 @@ documented comparison of OpenAI, Anthropic and Google models; Anthropic and Gemi
 offline extractive provider are also implemented.
 
 The project includes:
-* **Tests:** 362 passing automated tests, also run in CI on Ubuntu and Windows.
+* **Tests:** 368 passing automated tests, also run in CI on Ubuntu and Windows.
 * **Datasets:** 40 labelled benchmark cases over synthetic documents, and a separate 10-case
   generalization set.
 * **Offline evaluation:** a retrieval benchmark and an offline baseline.
@@ -33,11 +33,17 @@ The project includes:
   against 26 of 30 for v2. It passed every dated-spending case, with no case-level regression.
   This shows better compliance with the existing scoring criterion, not necessarily better factual
   accuracy: the criterion requires both dated figures, and its fairness is disputed.
-* **Adoption:** v3 became the default on 2026-11-15. v1 and v2 remain available.
+* **Adoption:** v3 became the default on 2026-11-15.
+* **Prompt v4** (v3 plus one rule: check every source before answering): with all seven sample
+  documents in scope, it gave both conflicting go-live dates in 10 of 10 tries, against 4 of 10 for
+  v3, and matched v3 on every other question tested. It became the default on 2026-12-06; v1 to v3
+  remain available (evaluation report, Section 7.9).
 
-These scores are automatic, on synthetic documents and small samples, and they are not
-statistically significant per case. Only the 40 prompt v2 answers have a human review: a first pass,
-recorded in the evaluation report (Section 8) and not yet independently confirmed.
+These scores are automatic, except v4's tries, which Claude Code read against criteria set in
+advance. All are on synthetic documents and small samples. Apart from v4's gain on the go-live
+question (p = 0.011), no difference is statistically significant per case. Only the 40 prompt v2
+answers have a human review: a first pass, recorded in the evaluation report (Section 8) and not
+yet independently confirmed.
 
 ## 2. Real-world problem
 
@@ -111,12 +117,13 @@ falls back to the offline extractive provider and says so.
 
 ## 10. Prompt customization
 
-Nine versioned prompt files (`prompts/`). The default QA prompt (v3) defines the role, instruction
+Ten versioned prompt files (`prompts/`). The default QA prompt (v4) defines the role, instruction
 hierarchy, documents as untrusted evidence, grounding, citation and quote rules, insufficient-evidence
 handling, conflicting-evidence handling (contradiction vs context difference), ambiguity, confidence,
 output format and safety/confidentiality. v3 is v2 plus one rule: figures reported as of different
-dates are all given, each with its date. v2 (the previous default) and v1 (a minimal baseline) are
-kept for comparison.
+dates are all given, each with its date. v4 is v3 plus one rule: before answering, check every
+source for other values of what the question asks. v3 (the previous default), v2 and v1 (a minimal
+baseline) are kept for comparison.
 Version history, reasons and full text: `docs/PROMPT_AND_TESTING_APPENDIX.md`.
 
 ## 11. PDF processing
@@ -189,7 +196,7 @@ are machine-checked against the fixture pages. Table: `docs/PROMPT_AND_TESTING_A
 
 ## 17. Actual results
 
-* **Automated tests:** `python -m pytest` -> 362 passed, locally and in CI on Ubuntu and Windows.
+* **Automated tests:** `python -m pytest` -> 368 passed, locally and in CI on Ubuntu and Windows.
 * **Retrieval (collection setting):** on paraphrased questions BM25 got the right page into the model's
   context for 9 of 12 questions; hybrid and character n-grams for 11 of 12. On exact-wording questions
   all methods reached 100%; BM25 ranked slightly better (MRR 0.933 vs 0.917 for hybrid).
@@ -247,6 +254,13 @@ The generalization set then showed the same fix on new documents (6 of 6 dated r
 without regressions. The team made v3 the default on 2026-11-15. It asked that CF-01 be treated as
 an unresolved discrepancy, and that the app present conflict labels as the model's classification
 (`docs/EVALUATION_REPORT.md`, Sections 7.3 to 7.6).
+
+v4 adds one rule: before answering, check every source for other values of what the question
+asks. It is the second revision driven by an observed live failure: with all seven sample
+documents in scope, v3 often gave only one of CF-01's two go-live dates. v4 gave both in 10 of 10
+tries, against 4 of 10 for v3, and matched v3 on every other question tested. It became the
+default on 2026-12-06. Its answers were read by Claude Code, not a person (evaluation report,
+Section 7.9).
 
 ## 19. Failure analysis
 
@@ -312,8 +326,10 @@ and wrote the documentation. How the work was verified and what the team must st
 * Chunks do not cross pages, so a sentence split by a page break is split between chunks.
 * The citation support check is lexical; the injection filter is heuristic.
 * Conflict detection was measured with each test case's own documents in scope. With all seven sample
-  documents in scope, the model gave only one of the two conflicting go-live dates in 4 of 6 live
-  tries, although the passage with the other date was retrieved (evaluation report, Section 7.8).
+  documents in scope, prompt v3 gave only one of the two conflicting go-live dates in 4 of 6 live
+  tries, although the passage with the other date was retrieved. Prompt v4, the default since
+  2026-12-06, gave both in 10 of 10 tries, on this one question only (evaluation report, Sections
+  7.8 and 7.9).
 * Comparison of very large documents uses a subset of passages (reported in the coverage note).
 * Small synthetic evaluation set written by the same assistant that built the system.
 * Single-server session isolation only; no authentication, persistence or audit trail.
@@ -337,9 +353,12 @@ layer; prompts designed around an explicit trust boundary; schema-constrained ou
 independent verification layer that turns citations into checkable evidence. Its offline evaluation
 shows both why grounding matters and why valid citations alone do not guarantee correct answers. The
 live evaluation of GPT-6 Luna supports the design. Prompt v2 passed 39 of 40 cases, and the targeted
-revision v3, now the default, passed v2's one remaining failure under the original criterion, on
+revision v3 passed v2's one remaining failure under the original criterion, on
 the benchmark and on new documents, at about the same cost. That criterion's fairness is disputed,
-so this shows better compliance with it, not necessarily better factual accuracy. All of these are automatic scores on synthetic documents. Three steps
+so this shows better compliance with it, not necessarily better factual accuracy. Prompt v4, the
+default since 2026-12-06, then fixed a conflict that v3 often missed when every sample document was
+searched (10 of 10 tries against 4 of 10), with no change elsewhere. All of these are results on
+synthetic documents, scored automatically or, for v4, read by Claude Code. Three steps
 remain before the results can be trusted beyond them:
 
 1. confirming the first-pass human review, and extending it to the other runs;

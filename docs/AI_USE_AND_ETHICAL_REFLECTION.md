@@ -16,6 +16,7 @@ to. The team should edit them to match what actually happened before submission.
 | Web fetch of official provider pages (by Claude Code) | Verified model lists, prices, structured-output features, rate limits and data policies | URLs cited in `docs/API_SELECTION_REPORT.md` |
 | Browser automation (built-in browser pane, Playwright) | Visual review of the running app; authentic screenshots in `assets/screenshots/` | Screenshots |
 | GitHub operations by Claude Code, at Robert Shifrin's direction (2026-12-05 and 2026-12-06) | From Robert's account, with his authorization: opened pull requests #7 to #15 and issue #13; wrote and posted review requests and replies, including the reply to Josue's review of #8, whose text Robert approved first; merged #7 to #12, #14 and #15 after checking each one's head commit, CI and reviews; ran a capped live smoke test and a browser walkthrough of the final app with the project's key (about $0.02) | The pull requests, their comments and merge commits; `docs/TEAM_CONTRIBUTIONS.md`, GitHub record |
+| Prompt v4 experiment by Claude Code, at Robert Shifrin's request (2026-12-06) | Diagnosed why prompt v3 missed a go-live disagreement with all seven sample documents in scope; wrote prompt v4; compared it with v3 in capped live runs with the project's key ($0.043); read every answer against criteria written before the wider runs; opened pull request #17, which proposes v4 as the default. No person has reviewed the answers | `evaluation/experiments/v4_check_every_source/`; evaluation report, Section 7.9 |
 
 No other AI tools were used by Claude Code. **[TEAM TO CONFIRM: add any other tools the team used,
 e.g. for slides or proofreading.]**
@@ -28,7 +29,7 @@ authorization. The checks that were actually performed:
 
 | Check | What it caught |
 |---|---|
-| 362 automated tests, all executed (`python -m pytest`, and in CI on Ubuntu and Windows) | Logic errors in extraction, chunking, retrieval, prompts, citation checks, providers and UI flows |
+| 368 automated tests, all executed (`python -m pytest`, and in CI on Ubuntu and Windows) | Logic errors in extraction, chunking, retrieval, prompts, citation checks, providers and UI flows |
 | Dataset integrity tests: every reference fact must appear on its expected page of the real PDFs | Protects against AI-drafted reference answers that the documents do not support; caught a hyphenation bug |
 | Provider contract tests against the real SDKs with mocked HTTP | Caught an adapter importing a library the current SDK no longer uses (`httpx` vs `httpx2`) |
 | Retrieval benchmark and offline end-to-end evaluation | Measured retrieval choices; revealed a ranking regression from boilerplate removal |

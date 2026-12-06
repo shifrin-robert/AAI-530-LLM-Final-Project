@@ -73,14 +73,14 @@ output every time. We have not benchmarked other models yet, so the choice is st
   quotes, fact vs inference, insufficient evidence, conflicts, ambiguity, confidence, safety. JSON
   schema output.
 * v3 = v2 plus one rule: give every figure reported as of a different date, each with its date.
-* v3 is the default.
+* v4 = v3 plus one rule: check every source before answering. The default since 2026-12-06.
 **Notes (Josue):** "v1 just said 'use the sources and cite them'. Reviewing it against our test
 categories showed gaps: nothing stopped instructions planted in a document, no way to answer part of
 a question, no rule for conflicts. v2 adds those, and asks for a verbatim quote for every citation so
 our code can check it. Measured live, v1 passed 37 of 40 and v2 39 of 40. That difference is too
 small to be significant. Under our original criterion v2 kept failing one case, where it gave only
 the latest spending figure, so v3 adds one rule for figures reported on different dates. v3 passed
-that case, and the same kind of case on new documents, without breaking anything else, so it is now
+that case, and the same kind of case on new documents, without breaking anything else, so it became
 the default. But that criterion is disputed: the latest correctly dated figure can answer the
 question. So v3 shows better compliance with our scoring criterion, not necessarily better accuracy."
 
@@ -93,7 +93,7 @@ matched against the passage text, and the evidence panel highlights them."
 ### Slide 8: Evaluation design (0:30)
 **On slide:** 40 labelled cases in 11 categories over synthetic PDFs; 12 paraphrase retrieval
 questions; metrics: accuracy, abstention, conflicts, injection resistance, citation validity, quote
-match, cost; 362 automated tests. Reference check: all 50 expected answers supported; none meets
+match, cost; 368 automated tests. Reference check: all 50 expected answers supported; none meets
 the full review standard.
 **Notes (Angelique):** "Every reference answer is checked automatically against the actual PDF page, so
 our labels can be verified. Robert also checked all 50 against the source PDFs: every expected
@@ -108,9 +108,9 @@ content, provider disclosure, `store=false`, injection defences, human verificat
 
 ### Slide 10: Limitations (0:30)
 **On slide:** One model measured, scored automatically, human review only a first pass; scoring not
-fair in every case (no case meets the full review standard); conflicts need a narrow search (with
-all seven documents searched, one of two conflicting dates was missed in 4 of 6 live tries); small
-synthetic datasets (v3's gain rests on three similar cases); synonyms; no OCR; heuristic checks;
+fair in every case (no case meets the full review standard); conflicts are safest with a narrow
+search (with all seven documents searched, v3 missed one of two conflicting dates in 4 of 6 live
+tries; v4 found both in 10 of 10, on one question); small synthetic datasets (v3's gain rests on three similar cases); synonyms; no OCR; heuristic checks;
 prototype security.
 
 ### Slide 11: Live demonstration (7:00)
@@ -119,18 +119,21 @@ Follow `docs/DEMO_WALKTHROUGH.md`.
 ### Slide 12: Results (1:00)
 **On slide (measured, automatic scoring):**
 
-* 362 tests pass, also in CI on Ubuntu and Windows.
+* 368 tests pass, also in CI on Ubuntu and Windows.
 * Retrieval: on paraphrased questions, keyword search got the right page to the model 9 of 12
   times, hybrid 11 of 12. One synonym question ("drinks" vs "alcoholic beverages") defeats every
   lexical method.
 * End to end, on 40 cases: the offline baseline passed 23. GPT-6 Luna passed 37 with prompt v1 and
   39 with prompt v2 (38, 40 and 38 in three more runs).
-* Prompt v3, a targeted revision and now the default, passed the one case v2 kept failing under the
-  original criterion:
+* Prompt v3, a targeted revision and the default until 2026-12-06, passed the one case v2 kept
+  failing under the original criterion:
   * benchmark: 119 of 120 against v2's 116 of 120 over three runs, with CF-02 passing 3 of 3;
   * 10 new cases written to test it: 30 of 30 against 26 of 30;
   * spending reported on two dates: 6 of 6 against 2 of 6;
   * no case got worse.
+* Prompt v4, the default since 2026-12-06: with all seven documents searched, both conflicting
+  go-live dates in 10 of 10 tries against 4 of 10 for v3; no change on the other questions tested
+  (answers read by Claude Code, not a person).
 * These are automatic scores on synthetic documents, not accuracy on arbitrary documents. v3's gain
   shows better compliance with a disputed criterion (both dated figures required), not necessarily
   better factual accuracy. Only the v2 answers have a human review, a first pass not yet

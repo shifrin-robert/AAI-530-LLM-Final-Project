@@ -13,11 +13,15 @@ the live evaluation in stages.
   Section 5.12).
 * **2026-11-24:** the two prompt v3 proposals were compared on the generalization set for $0.006
   (`evaluation/experiments/v3_comparison/`).
+* **2026-12-06:** Claude Code compared prompts v3 and v4 for $0.043
+  (`evaluation/experiments/v4_check_every_source/`; evaluation report, Section 7.9). v4 then became
+  the default prompt.
 * **Human review (7d):** a first pass of the 40 v2 answers is in the evaluation report, Section 8.
   The worksheet itself is still blank.
 * **Not yet run:** the other models.
 * **Prompt versions in the commands:** every command below passes `--prompt-version` explicitly,
-  so each earlier run can be reproduced exactly. Without the flag, the runner uses v3.
+  so each earlier run can be reproduced exactly. Without the flag, the runner uses v4 (v3 before
+  2026-12-06).
 
 OpenAI dashboard labels below come from OpenAI's documentation, checked on 2026-11-14 (sources at
 the end). Screens change; if a label differs, look for the closest match.

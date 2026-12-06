@@ -60,7 +60,8 @@ or public deployment: every visitor would spend your credit.
 1. Type a question in your own words. With the sample documents loaded you can click an example.
 2. Use **Searching all documents** to limit the search to some documents. Do this when you check
    whether documents disagree: with many documents in scope, the model can miss a disagreement
-   (evaluation report, Section 7.8).
+   (evaluation report, Section 7.8). The default prompt v4 makes this less likely, but it was
+   tested on one such question only (Section 7.9).
 3. Read the answer. Its badge tells you what kind of answer it is:
    * **Answered from your documents** / **Partly answered**
    * **Not found in your documents**: the documents do not contain it; DocIntel does not guess.
@@ -118,7 +119,7 @@ answers, these are the model's classification, so check the cited pages.
 * **Model provider / Model**: OpenAI, Anthropic, Google Gemini or Offline demo. Hosted providers
   need your API key (section 1a); the model list shows prices per million tokens.
 * **Answer settings**: prompt version, search method and passages per answer.
-  * **Prompt version:** v3 is the default. v2 and v1 are kept for comparison. A server setting
+  * **Prompt version:** v4 is the default. v3, v2 and v1 are kept for comparison. A server setting
     `DOCINTEL_QA_PROMPT_VERSION` changes which one is preselected.
   * **Search method:** hybrid (default), keyword BM25 or character n-grams.
 * **Clear session** removes all documents, answers, ratings and API keys from this browser session.

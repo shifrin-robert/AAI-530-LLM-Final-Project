@@ -1,7 +1,8 @@
 """Repeated live trials of DocIntel's QA workflow under controlled conditions (fresh session each). Run from the repository root.
 
 Usage: trials.py OUT.jsonl CONDITION QUESTION_ID [QUESTION_ID ...] --n N
-CONDITION = <prompt>:<docset>[:last=<marker>]   e.g. v3:samples, v4:gen, v3:samples:last=December 1
+CONDITION = <prompt>:<docset>[:last=<marker>][:scope=<scope>]   e.g. v3:samples, v4:gen,
+v3:samples:last=December 1, v4:samples:scope=catalog (all documents loaded, search limited to the scope)
 Uses the app's own answer_question with Settings.from_env() and the server's OpenAI key (never printed).
 """
 
@@ -45,6 +46,9 @@ SETS = {
         "evaluation/fixtures/generalization",
     ),
 }
+SCOPES = {  # the documents a narrowed search keeps, as in the app's scope picker
+    "catalog": ["catalog_project_status_q3_2026.pdf", "catalog_finance_memo_oct_2026.pdf"],
+}
 QUESTIONS = {  # wording taken from the benchmark and generalization cases
     "CF-01": ("samples", "What is the planned go-live date for the catalog project?"),
     "CF-02": ("samples", "How much has been spent on the catalog project to date?"),
@@ -82,7 +86,9 @@ def main():
     a = ap.parse_args()
     parts = a.condition.split(":")
     prompt, docset = parts[0], parts[1]
-    last = parts[2].split("=", 1)[1] if len(parts) > 2 and parts[2].startswith("last=") else None
+    options = dict(p.split("=", 1) for p in parts[2:])
+    last = options.get("last")
+    scope = SCOPES[options["scope"]] if "scope" in options else None
     original = qa.select_context
     if last:
 
@@ -104,9 +110,13 @@ def main():
             assert qset == docset, (qid, docset)
             for i in range(a.n):
                 ws = DocumentWorkspace(settings)
-                for n in names:
-                    ws.add_pdf(n, (Path(folder) / n).read_bytes())
-                r = qa.answer_question(ws, provider, question, prompt_version=prompt)
+                ids = {
+                    n: ws.add_pdf(n, (Path(folder) / n).read_bytes()).record.doc_id for n in names
+                }
+                doc_ids = [ids[n] for n in scope] if scope else None
+                r = qa.answer_question(
+                    ws, provider, question, prompt_version=prompt, doc_ids=doc_ids
+                )
                 o, s = r.output, r.stats
                 rec = {
                     "condition": a.condition,

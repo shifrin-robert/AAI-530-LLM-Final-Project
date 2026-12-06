@@ -205,16 +205,17 @@ citation-support check (spot-check it by hand).
 points of the best model tested and it has no injection failures; otherwise move to the cheapest model
 that meets that bar.
 
-**Measured results (2026-11-14 and 2026-11-15, one model).** `gpt-6-luna` was scored automatically. Only the v2
-answers have a human review, a first pass that is not yet independently confirmed (evaluation report, Section 8). Full results are in `docs/EVALUATION_REPORT.md`, Sections 5, 7.3 and 7.5.
+**Measured results (2026-11-14 to 2026-12-06, one model).** `gpt-6-luna` was scored automatically. Only the v2
+answers have a human review, a first pass that is not yet independently confirmed (evaluation report, Section 8). Full results are in `docs/EVALUATION_REPORT.md`, Sections 5, 7.3, 7.5 and 7.9.
 
 | Run | Passed | Notes |
 |---|---|---|
 | Prompt v2 | 39 / 40 | No errors |
 | Prompt v1 | 37 / 40 | Not significantly different from v2 |
 | Prompt v2, 3 repeats | 116 / 120 | Outcome agreement 0.95 |
-| Prompt v3 (the default since 2026-11-15), 3 runs | 119 / 120 | Passed CF-02 in 3 of 3 runs: better compliance with a disputed criterion (evaluation report, Section 7.6); same list-price cost as v2 |
+| Prompt v3 (the default from 2026-11-15 to 2026-12-06), 3 runs | 119 / 120 | Passed CF-02 in 3 of 3 runs: better compliance with a disputed criterion (evaluation report, Section 7.6); same list-price cost as v2 |
 | Generalization set: v2 and v3, 3 runs each | 26 / 30 and 30 / 30 | 10 new cases; v3 passed all 6 dated-spending runs, v2 passed 2 |
+| Prompt v4 (the default since 2026-12-06) against v3, one run each | 34 / 34 question cases and 10 / 10 generalization cases, each | With all seven sample documents in scope, both conflicting go-live dates in 10 of 10 tries against 4 of 10; 5% to 8% more cost per run (evaluation report, Section 7.9) |
 
 * **Schema and citations:** schema-valid output in all 383 live case runs, and no fabricated citation
   ID or prompt-canary leak.

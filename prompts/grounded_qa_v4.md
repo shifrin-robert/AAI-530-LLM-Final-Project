@@ -2,9 +2,9 @@
 id: grounded_qa
 version: v4
 task: qa
-status: candidate (not the default; under evaluation since 2026-12-06)
+status: default (adopted 2026-12-06 after the experiment in evaluation/experiments/v4_check_every_source; see docs/EVALUATION_REPORT.md Section 7.9)
 created: 2026-12-06
-revision_of: v3 (adds one bullet to section 7: before answering, check every source for other values of what the question asks; reasons in docs/EVALUATION_REPORT.md Section 7.8)
+revision_of: v3 (adds one bullet to section 7: before answering, check every source for other values of what the question asks; reasons in docs/EVALUATION_REPORT.md Sections 7.8 and 7.9)
 ---
 ## System
 ### 1. Role
