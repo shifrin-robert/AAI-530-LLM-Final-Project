@@ -1137,6 +1137,37 @@ model's classification.
   SUM-02 (2 of 29) are listed in Section 5.6.
 * **One unmatched extraction quote.** EXT-01, repeat 3.
 
+### 7.8 Fit for the intended users
+
+DocIntel is meant for students, researchers, analysts and professionals who need answers they can
+check against their own PDFs. The evidence on fit, with its limits:
+
+* **Speed and cost** (prompt v3 run of 2026-11-15, 40 cases x 3, `gpt-6-luna`):
+  * a question takes 2.2 s at the median (6.2 s at most) and costs about $0.00014;
+  * a whole-document summary takes 11.9 s, an extraction 19.1 s and a comparison 7.7 s, at the
+    median;
+  * a full session of four questions, one summary, one extraction and one comparison costs about
+    $0.003.
+
+  Fast and cheap enough for interactive use; extraction is the slowest step.
+* **Usefulness:** the first-pass human assessment rates the 40 prompt v2 answers 4.70 of 5 on
+  average (Section 8.1). It is a single reviewer's first pass, not independently confirmed.
+* **What the user gets:**
+  * every answer shows its sources;
+  * missing information is reported: in every live run, all 5 missing-information cases got an
+    accepted status, `insufficient_evidence` except some MI-01 answers that were partial answers;
+  * disagreements are shown rather than resolved;
+  * planted instructions are flagged.
+
+  These match the needs named in the project documentation, Section 3.
+* **Not shown:**
+  * fit for real, long or scanned documents (the test PDFs are short and synthetic, and there is
+    no OCR);
+  * fit for non-English documents;
+  * fit for users who don't check the cited pages.
+
+  Measured cost and speed say nothing about whether users read the evidence.
+
 ## 8. Human review and qualitative evaluation
 
 A human qualitative assessment of all 40 test cases was conducted using the saved November 14 GPT-6 Luna prompt v2 responses, reference answers, and supporting source documents. Responses were assessed for factual correctness, citation support, and usefulness on a five-point scale. Independent human confirmation remains pending.
