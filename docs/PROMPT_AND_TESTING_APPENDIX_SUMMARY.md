@@ -163,6 +163,9 @@ gives both with their dates. v2 failed in 3 of 4 attempts on 2026-11-14 (and v1 
 
 > Spending to date was $118,900 as of October 10, 2026. This includes Larkspur's September invoice, received October 2, 2026. [S1]
 
+This is a failure under the benchmark's original criterion, whose fairness is disputed (evaluation
+report, Section 7.6).
+
 **Diagnosis.** An offline check showed both figures were in the context sent to the model, so the
 cause was the prompt, not retrieval. v2's conflict rules did not say what to do with one figure
 reported on two dates.
@@ -292,11 +295,15 @@ tests used three runs.
 
 * **Human review is a first pass.** Every result here is an automatic score. A first-pass human
   assessment of the 40 answers of the 2026-11-14 prompt v2 run is recorded in the evaluation
-  report, Section 8; independent confirmation and reference-answer verification are pending. A
+  report, Section 8; independent confirmation is pending. The reference check found every expected
+  answer supported but no case meeting every criterion of the review guide (evaluation report,
+  Section 8.7). A
   passing citation check shows that the quote exists, not that it supports the claim.
 * **Small sample.** 40 + 10 cases, three runs at most; no difference is statistically significant.
 * **One model.** Only `gpt-6-luna` was measured. The comparison with other hosted models and a
   local model was not run, because it needed spending approval.
 * **Same author.** The same AI assistant helped write the system and the first test cases. The
   generalization set, written before any run, partly addresses this.
+* **Dated-figure criterion.** v3's gain on dated figures shows better compliance with a disputed
+  criterion, not necessarily better accuracy (evaluation report, Section 7.6).
 * **CF-01 label.** The default prompt still calls the go-live discrepancy a `context_difference`.
