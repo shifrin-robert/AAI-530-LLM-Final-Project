@@ -1156,10 +1156,21 @@ check against their own PDFs. The evidence on fit, with its limits:
   * every answer shows its sources;
   * missing information is reported: in every live run, all 5 missing-information cases got an
     accepted status, `insufficient_evidence` except some MI-01 answers that were partial answers;
-  * disagreements are shown rather than resolved;
+  * disagreements are shown rather than resolved, when the search is limited to the documents
+    concerned (next point);
   * planted instructions are flagged.
 
   These match the needs named in the project documentation, Section 3.
+* **Measured with a narrow scope.** Each test case searches only its own documents. The app
+  searches every loaded document unless the user narrows it.
+  * **Live check, 2026-12-06** (`gpt-6-luna`, prompt v3): the go-live question of case CF-01.
+  * **Two catalog documents in scope:** both dates reported in 4 of 4 tries.
+  * **All seven sample documents in scope:** both dates reported in only 2 of 6 fresh tries. The
+    other four answered "November 17, 2026" alone, with status `answered`. In every try, the
+    finance memo's December 1 passage was among those sent to the model.
+
+  The benchmark doesn't measure this wider scope. To check whether documents disagree, limit the
+  search to the documents concerned.
 * **Not shown:**
   * fit for real, long or scanned documents (the test PDFs are short and synthetic, and there is
     no OCR);
