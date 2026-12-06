@@ -52,8 +52,8 @@ member still has to record their own review:
   * an AI-use log for his sessions, `docs/ai_use_log.md`;
   * his GitHub review of PR #2.
 * **Angelique Membrido (GitHub `angeliquemembrido`):** a first-pass review of the v2 answers in
-  `docs/EVALUATION_REPORT.md` Section 8. It doesn't state the reviewer, the date, or whether a tool
-  helped.
+  `docs/EVALUATION_REPORT.md` Section 8. In a comment on PR #6 she confirmed that she did it herself
+  and described her method; the date and whether a tool helped are not stated.
 * **Robert Shifrin:** his GitHub review requests and pull-request descriptions.
 
 ## 3. Limits of AI assistance in this project

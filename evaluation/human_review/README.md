@@ -13,8 +13,9 @@ The steps to finish the human review, and who does each, are in
 * **Worksheet:** the reviewer columns are still blank. They stay blank until someone has actually
   reviewed a case.
 * **First pass:** a qualitative assessment of these 40 answers is in `docs/EVALUATION_REPORT.md`,
-  Section 8. Angelique Membrido (Marie) added it on 2026-12-05. It doesn't record its reviewer, date
-  or method, and no second reviewer has confirmed it (Section 8.6).
+  Section 8. Angelique Membrido (Marie) added it on 2026-12-05, and confirmed the same day that
+  she made it and how. Its date and any tool use aren't recorded, and no second reviewer has
+  confirmed it (Section 8.6).
 * **Confirmation sheet and reference check:** not started.
 
 **Checks.** Each sheet has automatic columns, rebuilt from the repository's files, and columns that

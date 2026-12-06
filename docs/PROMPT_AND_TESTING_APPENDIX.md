@@ -212,8 +212,10 @@ blank template is `evaluation/human_review_template.csv`. Reviewers record:
 * usefulness (1-5);
 * notes, reviewer and review date.
 
-**Status: pending.** Checked on 2026-12-03: the reviewer columns are blank in all 40 rows, on `main`
-and on every branch. No result in this appendix is a human judgement.
+**Status: first pass only.** The evaluation report, Section 8, records a first-pass human
+assessment of the 40 answers of the 2026-11-14 prompt v2 run. Independent confirmation and
+reference-answer verification are pending, and the worksheet's reviewer columns are still blank
+(checked on 2026-12-05). No result in this appendix is a human judgement.
 
 ## G. The 40 labelled test cases
 
