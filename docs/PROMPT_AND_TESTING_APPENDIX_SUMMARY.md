@@ -22,7 +22,7 @@ full record, with every prompt, all 40 test cases, 27 revisions and more outputs
 | # | Iteration | What triggered it | What changed | Measured effect |
 |---|---|---|---|---|
 | 1 | Prompt v1 to v2 (2026-11-13) | Review of v1 against the test categories, before any live run | New sections on instruction hierarchy, untrusted documents, verbatim quotes, statuses for missing or conflicting evidence, conflict labels and confidentiality | Live, 2026-11-14: v1 37/40, v2 39/40 (McNemar p = 0.5). v2 fixed CF-01 (conflict missed) and INJ-03 (partly a scoring artifact, Section 7) |
-| 2 | Prompt v2 to v3 (2026-11-14) | **An observed live failure:** CF-02 dropped the earlier of two dated figures in 3 of 4 v2 attempts | One added rule: report every dated value, most recent first | Benchmark, 3 runs: 116 to 119 of 120, CF-02 1/3 to 3/3. New generalization set: 26 to 30 of 30. Adopted 2026-11-15 |
+| 2 | Prompt v2 to v3 (2026-11-14) | **An observed live failure under the original criterion:** CF-02 dropped the earlier of two dated figures in 3 of 4 v2 attempts. That criterion's fairness is disputed | One added rule: report every dated value, most recent first | Benchmark, 3 runs: 116 to 119 of 120, CF-02 1/3 to 3/3. New generalization set: 26 to 30 of 30. Adopted 2026-11-15. Better compliance with the criterion, not necessarily better accuracy |
 | 3 | Two competing v3 prompts (2026-11-24) | PR #1 and PR #2 each proposed a different v3 | Controlled comparison under the same conditions | Both 30/30. `josue_v3` had more consistent statuses but longer answers. `robert_v3` kept; two rules saved for later |
 | 4 | Scoring rules (2026-11-14) | Reading the failed answers showed that some "failures" were correct | Proposed source-relationship and injection-use rules | Three INJ-03 outcomes change; the original scorer is still the scorer of record |
 | 5 | Repeat on a second machine (2026-11-21) | Check that the results were not a one-off | Same cases and model, re-run on Windows | Same totals (v1 37/40, v2 x3 116/120); CF-01 and CF-02 confirmed as unstable under v2 |
@@ -163,6 +163,9 @@ gives both with their dates. v2 failed in 3 of 4 attempts on 2026-11-14 (and v1 
 
 > Spending to date was $118,900 as of October 10, 2026. This includes Larkspur's September invoice, received October 2, 2026. [S1]
 
+This is a failure under the benchmark's original criterion, whose fairness is disputed (evaluation
+report, Section 7.6).
+
 **Diagnosis.** An offline check showed both figures were in the context sent to the model, so the
 cause was the prompt, not retrieval. v2's conflict rules did not say what to do with one figure
 reported on two dates.
@@ -292,11 +295,15 @@ tests used three runs.
 
 * **Human review is a first pass.** Every result here is an automatic score. A first-pass human
   assessment of the 40 answers of the 2026-11-14 prompt v2 run is recorded in the evaluation
-  report, Section 8; independent confirmation and reference-answer verification are pending. A
+  report, Section 8; independent confirmation is pending. The reference check found every expected
+  answer supported but no case meeting every criterion of the review guide (evaluation report,
+  Section 8.7). A
   passing citation check shows that the quote exists, not that it supports the claim.
 * **Small sample.** 40 + 10 cases, three runs at most; no difference is statistically significant.
 * **One model.** Only `gpt-6-luna` was measured. The comparison with other hosted models and a
   local model was not run, because it needed spending approval.
 * **Same author.** The same AI assistant helped write the system and the first test cases. The
   generalization set, written before any run, partly addresses this.
+* **Dated-figure criterion.** v3's gain on dated figures shows better compliance with a disputed
+  criterion, not necessarily better accuracy (evaluation report, Section 7.6).
 * **CF-01 label.** The default prompt still calls the go-live discrepancy a `context_difference`.
