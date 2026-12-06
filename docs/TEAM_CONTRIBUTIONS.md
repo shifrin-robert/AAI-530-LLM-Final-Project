@@ -11,12 +11,14 @@ Do not list work that was done by an AI tool as personal work; list your review 
 | Josue | Prompt engineering, instruction customization, prompt testing | Ran the live `gpt-6-luna` evaluations of 2026-11-21 (prompt v1, v2, v2 x 3, and v3 x 3) and checked their failure reasons; proposed a v3 prompt (PR #1, kept for comparison as `josue_v3` in `evaluation/experiments/v3_comparison/`); found and fixed the Windows test failures (UTF-8 file reads, forward-slash paths); reviewed PR #2 (BYOK security, v3 comparison). Written with Claude Code; what was checked, changed and rejected is in `docs/ai_use_log.md` | Prompt customization; prompt v1 vs v2 experiment; Q&A demo segment |
 | Angelique Membrido (Marie) | Evaluation, testing, safety, limitations | **From GitHub, confirmed by Angelique on 2026-12-05 ([comment on PR #6](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/pull/6#issuecomment-7444141072)):** wrote Section 5.12 of `docs/EVALUATION_REPORT.md`, which summarizes the 2026-11-21 replication runs (every figure matches the run files). She also wrote Section 8, a first-pass qualitative assessment of the 40 prompt v2 answers whose findings match the saved answers (both on 2026-12-05). She merged PR #3. She carried out the Section 8 assessment herself, comparing the saved answers with the expected answers and the source documents (same comment). **[TO CONFIRM]** When the assessment was done, and whether any tool helped | Evaluation method and results; safety demo; limitations and responsible use |
 
-## GitHub record (checked on 2026-12-05)
+## GitHub record (checked on 2026-12-06)
 
 This section lists what GitHub shows for each account: who opened, reviewed, merged or pushed what.
 It doesn't show who wrote the content. Every content commit except the two web edits of
 2026-12-05 carries a `Co-Authored-By: Claude` trailer, meaning it was written with Claude Code.
-Merges and reviews were done by the account holders on GitHub. Each member still confirms their
+Merges and reviews were done by the account holders on GitHub, except that on 2026-12-05 and
+2026-12-06 Claude Code opened, commented on and merged pull requests from Robert's account, at his
+direction and with his authorization (AI-use document, Section 1). Each member still confirms their
 own row in the table above.
 
 **`shifrin-robert` (Robert Shifrin)**
@@ -25,13 +27,17 @@ own row in the table above.
     2026-12-01.
   * opened #5: Gemini key sealing, evaluation reproducibility and CI.
   * opened #6: human-review status, team contribution record and review guide. Merged 2026-12-05.
+  * opened #7 to #12, #14 and #15, and issue #13 (2026-12-05 and 2026-12-06), through Claude Code
+    at his direction. All of them are merged.
 * **Commits on `main`:** e5edf77, 6a93cee, a05820a, f02011b, 2a7f747 and bb72505, all with a Claude
   trailer.
 * **Reviews and merges:**
   * requested Josue's review of #2 and commented on it (2026-11-24);
   * commented on #4 (2026-12-05);
   * merged #5 after CI passed on Ubuntu and Windows, recording the basis on the PR;
-  * requested Josue's and Angelique's reviews of #6, and replied to Josue's review (2026-12-05).
+  * requested Josue's and Angelique's reviews of #6, and replied to Josue's review (2026-12-05);
+  * merged #7 to #12, #14 and #15 on 2026-12-06, through Claude Code at his direction; #14 and #15
+    without a teammate review, as he authorized.
 
 **`josuesandoval-beep` (Josue Sandoval)**
 * **Pull requests:**
@@ -44,7 +50,11 @@ own row in the table above.
   * reviewed #2 (2026-11-24). He agreed to keep `robert_v3`. He also reported the Gemini endpoint
     issue and suggested the legacy-key check; both are fixed in #5;
   * merged #2;
-  * approved #6 (2026-12-05), with two notes that were both addressed before the merge.
+  * approved #6 (2026-12-05), with two notes that were both addressed before the merge;
+  * approved #7, #9, #10, #11 and #12 (2026-12-05 and 2026-12-06). His review of #12 asked for
+    three appendix changes, made before the merge;
+  * reviewed #8: his first review found that its "yes" entries contradicted step 4 of the review
+    guide. He approved the corrected version on 2026-12-06.
 * **Main files:**
   * Windows fixes in `tests/` and `scripts/verify_project.py`;
   * live runs of 2026-11-21 in `evaluation/results/`;
@@ -57,7 +67,9 @@ own row in the table above.
 * **Commits on `main`:** f4de217 and a69cfb4, direct web edits of `docs/EVALUATION_REPORT.md` on
   2026-12-05: Section 5.12 and Section 8 (no AI trailer). Also merge commits d041ec0, b13e540 and 20ad0d1.
 * **Reviews and merges:** merged #3 (2026-12-02), and #4 and #6 (2026-12-05). Before merging #6,
-  she confirmed Section 8.6 and her row in a comment, and described how she did Section 8.
+  she confirmed Section 8.6 and her row in a comment, and described how she did Section 8. Her
+  reviews of #7 to #12, #14 and #15 were requested; none had been submitted when this was checked
+  on 2026-12-06.
 * **Main files:** `docs/EVALUATION_REPORT.md`.
 
 **Identity.** The project owner confirmed on 2026-12-05 that the account `angeliquemembrido` belongs
