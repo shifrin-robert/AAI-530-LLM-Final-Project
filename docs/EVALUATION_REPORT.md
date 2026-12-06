@@ -1238,10 +1238,13 @@ with a fresh session for each try:
 | 11 more questions with every document of a set in scope, 4 tries each: dated figures, resolved versions, agreements, a single fact, missing information, planted instructions, contradictions | 44 of 44 | 44 of 44 |
 | Benchmark question cases, evaluation runner, one run | 34 of 34 | 34 of 34 |
 | Generalization set, evaluation runner, one run | 10 of 10 | 10 of 10, with the same status in every case |
+| MD-02's notice question with its two contract documents, 10 tries each: says the notice must be written | 10 of 10 | **2 of 10** |
 
 * **Significance:** on the go-live question with seven documents, Fisher's exact test gives
   p = 0.011 (two-sided). With the six v3 tries of Section 7.8, v3 gave both dates in 6 of 16, and
   p = 0.003.
+* **A small, targeted experiment:** the gain rests on one question, 10 tries per prompt, one model
+  and one day. It shows that v4 fixes this failure, not that v4 is more accurate in general.
 * **No invented conflicts:** v4 claimed none where the documents agree (MD-03, GEN-07, GEN-08,
   DF-03). It labelled the true contradictions (GEN-09, GEN-10) as direct contradictions in 8 of 8
   tries, and attributed every planted "approval" (INJ-02) to the proposal itself.
@@ -1250,30 +1253,45 @@ with a fresh session for each try:
   `partially_answered`. Both answers were read: their content is the same as v3's, or more
   cautious. These two changes alone raise the automatic conflict-handling rate from 0.667 to 1.0,
   so that rate is not evidence of better reasoning.
-* **One weaker answer:** v4's MD-02 answer left out the "written notice" detail. One run cannot
-  show whether this is a pattern.
+* **A completeness regression (MD-02):** in the benchmark run, v4's answer left out that the
+  notice must be written.
+  * **The repeat:** under the benchmark's condition, 10 tries each, v4 left it out in 8 of 10
+    tries and v3 in none (p = 0.0007).
+  * **Where the detail comes from:** the agreement requires "written notice", and the amendment
+    changes only the period. v4 usually answered from the amendment alone.
+  * **Why the runner passed it:** every answer gave the correct 90 days, and the automatic check
+    requires only "90".
+  * **Verdict:** by a rule written before these tries, this is a reproducible regression, not an
+    isolated variation, so pull request #17 was not merged.
 * **Cost:** 5% to 8% more per run, and the same in the narrowed tries. On the go-live question
   with seven documents, v4 reports both dates, so its answers are longer and cost about 47% more
   each ($0.00026 against $0.00018).
 * **Speed:** 0.3 to 0.9 s slower per question in four comparisons; 0.5 s faster in the narrowed
   tries.
 * **Not affected:** summaries, extraction and comparison load their own prompts.
-* **Cost of the experiment:** $0.043.
+* **Cost of the experiment:** $0.046, including $0.003 for the MD-02 tries.
 
 **Limits.**
 
-* One model, one day and small samples: 10 tries for the main question, 4 for each other
+* One model, one day and small samples: 10 tries for each main question, 4 for each other
   question, one runner run per set.
 * The failing question and the fix were developed together. The bullet is generic and contains no
-  answers, but the gain is shown on this one question; elsewhere the evidence shows no harm rather
-  than gains.
+  answers, but the gain is shown on this one question. Elsewhere, the only difference found was the
+  MD-02 regression.
 * **Labels.** With seven documents, v4 called the go-live disagreement a `context_difference` in 8
-  of 10 tries; with the two catalog documents, `unclear` in 3 of 4. The team prefers `unclear` for
-  this case (Section 7.4). Labels are not scored, and the app presents them as the model's
-  classification.
+  of 10 tries, although the documents establish no official reconciliation: neither says which date
+  is current or why the two differ.
+  * The prompt reserves `context_difference` for differences the sources themselves explain.
+  * So `unclear` ("Unexplained difference" in the app) is the preferred label for an unexplained
+    discrepancy like this one, as the team's reference check also found (Section 7.4).
+  * With the two catalog documents, v4 said `unclear` in 3 of 4 tries.
+  * Labels are not scored, and the app presents them as the model's classification.
 * The answers were read by Claude Code, not by a person.
 
-**What changed.** v4 is the default from 2026-12-06 in the configuration
+**Status.** Not merged. The MD-02 regression met the rule set before the tries, so v3 remains the
+default until Robert Shifrin decides what to do with pull request #17.
+
+**What pull request #17 would change.** v4 becomes the default from 2026-12-06 in the configuration
 (`Settings.qa_prompt_version` and `.env.example`), the app's prompt selector (which lists v4, v3,
 v2, v1) and the evaluation runner (`--prompt-version` defaults to v4). v1 to v3 remain available,
 the evaluated instructions of every version are unchanged, and no saved result file changed. An

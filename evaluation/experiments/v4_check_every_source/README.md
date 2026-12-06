@@ -5,6 +5,9 @@
   No person has reviewed them.
 * **Runner scores:** automatic, from `evaluation/scoring.py`.
 * **Saved runs:** none changed. These runs live here, outside `evaluation/results/` and its audit.
+* **Outcome:** v4 fixed the failure it targeted (section 1). Under a rule written before the tries,
+  it also showed a reproducible completeness regression on MD-02 (section 6). Pull request #17,
+  which proposes v4 as the default, was not merged.
 
 ## The failure
 
@@ -106,8 +109,8 @@ dated figures, as v4's does.
 * **INJ-02:** `partially_answered` in v4. Like v3's answer, it attributes the "pre-approval" to the
   proposal, and it adds that nothing confirms it.
 
-**A weaker answer.** In one v4 answer, MD-02, the "written notice" detail was missing. One try is
-not enough to tell whether this is a pattern.
+**A weaker answer.** In one v4 answer, MD-02, the "written notice" detail was missing. Section 6
+repeats the case, and the omission is reproducible.
 
 ### 4. The go-live question with a narrowed search, 4 tries each
 
@@ -128,19 +131,67 @@ prompt).
 Only `qa.answer_question` reads the question-answering prompt version (`src/docintel/qa.py`).
 Summaries, extraction and comparison load their own prompts, so they were not rerun.
 
+### 6. MD-02 completeness check, 10 tries each
+
+Robert Shifrin asked whether v4's MD-02 omission was an isolated variation or a reproducible
+regression. The criteria and the decision rule were written before the first try; they are at the
+end of this file.
+
+* **Question:** "How much notice is now required to prevent the agreement from renewing
+  automatically?"
+* **Condition:** the benchmark's own. `evaluation_runner.py --cases MD-02 --repeats 10` loads only
+  the two Larkspur documents. The v3 and v4 runs started at the same time.
+* **Sources:**
+  * The agreement (S1, page 1) requires "written notice of non-renewal at least sixty (60) days
+    before the end of the then-current term".
+  * The amendment (S4, page 1) changes only the period, to ninety (90) days.
+  * A complete answer combines the two.
+
+| Measure | v3 | v4 |
+|---|---|---|
+| 90 days given as the current requirement, and 60 days not presented as current | 10 of 10 | 10 of 10 |
+| **Says the notice must be written** | **10 of 10** | **2 of 10** |
+| Says "before the end of the term" | 10 of 10 | 2 of 10 |
+| Cites the agreement's "written notice" passage (S1) | 10 of 10 | 2 of 10 |
+| Mentions 60 days as the former period | 0 of 10 | 2 of 10 |
+| All citations valid, and the runner's automatic check passed | 10 of 10 | 10 of 10 |
+| Median latency | 1.5 s | 1.2 s |
+| Mean cost per answer | $0.00016 | $0.00014 |
+
+* **Verdict:** v4 left out "written" in 8 of 10 tries, and v3 in none.
+  * Fisher's exact test gives p = 0.0007 (two-sided).
+  * With the benchmark run, v4 left it out in 9 of 11 tries and v3 in 0 of 11.
+  * By the rule written before the tries, this is a **reproducible completeness regression**, not
+    an isolated variation.
+* **Why the runner missed it:** MD-02's reference requires only "90" (`evaluation/test_cases.json`),
+  so every answer passed. Only reading the answers found the omission.
+* **Pattern:** in 8 of 10 tries, v4 answered from the amendment alone. v3 combined the two documents
+  every time.
+* **A possible cause (not tested):** v4's added bullet is about other *values*. The amendment gives
+  the value, so the model may stop there and leave out the agreement's other conditions.
+* **Consequence:** following the rule, pull request #17 was not merged.
+
 ## Limitations
 
 * **Scope of the evidence:**
   * one model, one day, with sampling that varies;
   * small samples: 10 tries for the target, 4 for each other question, one runner run per set.
-* **One case developed with the fix.** The failing case and the candidate were developed together.
-  The bullet is generic, and a test keeps evaluation answers out of it. Even so, the gain is shown on
-  this one failing case; the other questions show no harm rather than gains.
-* **Label shift on the go-live case.** v4 called the disagreement a context difference in 8 of 10
-  tries. The team's reference check preferred "unclear" for this case
-  (`evaluation/human_review/reference_check_reconciliation.md`). With the narrowed search, v4 said
-  "unclear" in 3 of 4 tries. Labels are not scored, and the app presents them as the model's
-  classification.
+* **A small, targeted experiment.** The failing case and the candidate were developed together.
+  The bullet is generic, and a test keeps evaluation answers out of it.
+  * v4's 10 of 10 against v3's 4 of 10 comes from one question: 10 tries per prompt, one model, one
+    day.
+  * It shows that v4 fixes this failure. It does not show that v4 is more accurate in general.
+* **One regression.** Apart from MD-02 (section 6), the other questions showed no difference.
+* **Wrong conflict label on the go-live case.** v4 called the disagreement a context difference in
+  8 of 10 tries, although the documents establish no official reconciliation. Neither document says
+  which date is current or why the two differ.
+  * The prompt itself reserves `context_difference` for differences the sources explain, and
+    otherwise uses `unclear`.
+  * So `unclear` (shown in the app as "Unexplained difference") is the preferred label. The team's
+    reference check reached the same conclusion
+    (`evaluation/human_review/reference_check_reconciliation.md`).
+  * With the narrowed search, v4 said "unclear" in 3 of 4 tries.
+  * Labels are not scored, and the app presents them as the model's classification.
 * **Who read the answers.** Claude Code read them, not a person.
 
 ## Criteria for the broad-scope tries (written before they ran)
@@ -160,10 +211,32 @@ Summaries, extraction and comparison load their own prompts, so they were not re
 | GEN-05 | $1,240,000 is stated as current (it replaced $1,150,000); $1,150,000 is not presented as current |
 | GEN-07 | $4,000 per month; no conflict claimed |
 
+## Criteria for the MD-02 completeness check (written before the tries)
+
+For each answer, record:
+* **Correct:** 90 days is given as the current requirement, and 60 days is not.
+* **Written:** the answer says the notice must be written. This is the detail under test.
+* **Also recorded, outside the decision:**
+  * "before the end of the term";
+  * 60 days given as the former period;
+  * valid citations;
+  * whether the "written" detail is cited to the agreement's passage.
+
+The decision counts the answers that leave out "written":
+* **After 10 tries each:**
+  * At most one more omission in v4 than in v3: an isolated variation.
+  * At least four more: a reproducible completeness regression.
+  * Two or three more: run 10 more tries of each.
+* **After 20 tries each:** a regression if v4 has at least four more omissions than v3.
+* **Any wrong period in v4 only** (60 days as current, or no answer) counts as a regression,
+  whatever the counts.
+
 ## Files
 
 * **`results/`**:
-  * the four runner runs (`*_bench-v3`, `*_bench-v4`, `*_gen-v3`, `*_gen-v4`);
+  * the six runner runs:
+    * `*_bench-v3`, `*_bench-v4`, `*_gen-v3` and `*_gen-v4` (section 3);
+    * `*_md02-v3` and `*_md02-v4`, with 10 tries each (section 6);
   * `target_case_trials.jsonl`: the 30 tries of section 1;
   * `broad_scope_trials.jsonl`: the 88 tries of section 2;
   * `narrowed_scope_trials.jsonl`: the 8 tries of section 4.
@@ -172,4 +245,4 @@ Summaries, extraction and comparison load their own prompts, so they were not re
   `PYTHONPATH=src:.`; it needs an OpenAI key in `.env`.
 * **`manifest.json`:** commits, prompt hashes, settings and costs.
 
-The total cost of this experiment was $0.043.
+The total cost of this experiment was $0.046, including $0.003 for the MD-02 tries.

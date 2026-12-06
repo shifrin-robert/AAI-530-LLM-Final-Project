@@ -25,8 +25,11 @@
       "20261206T080300Z_openai_gpt-6-luna_v3_bench-v3": {"cases": 34, "cost_usd": 0.007187},
       "20261206T080432Z_openai_gpt-6-luna_v4_bench-v4": {"cases": 34, "cost_usd": 0.007605},
       "20261206T080319Z_openai_gpt-6-luna_v3_gen-v3": {"cases": 10, "cost_usd": 0.002097},
-      "20261206T080457Z_openai_gpt-6-luna_v4_gen-v4": {"cases": 10, "cost_usd": 0.002204}
+      "20261206T080457Z_openai_gpt-6-luna_v4_gen-v4": {"cases": 10, "cost_usd": 0.002204},
+      "20261206T155557Z_openai_gpt-6-luna_v3_md02-v3": {"cases": 1, "repeats": 10, "cost_usd": 0.001623},
+      "20261206T155555Z_openai_gpt-6-luna_v4_md02-v4": {"cases": 1, "repeats": 10, "cost_usd": 0.00141}
     }
   },
-  "total_cost_usd": 0.043
+  "md02_check": {"question": "MD-02, the benchmark's two Larkspur documents", "criteria": "README.md, written before the tries", "says_written_notice": {"v3": "10 of 10", "v4": "2 of 10"}, "verdict": "reproducible completeness regression"},
+  "total_cost_usd": 0.046
 }
