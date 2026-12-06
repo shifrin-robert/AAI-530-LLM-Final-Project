@@ -118,8 +118,9 @@ answers, these are the model's classification, so check the cited pages.
 * **Model provider / Model**: OpenAI, Anthropic, Google Gemini or Offline demo. Hosted providers
   need your API key (section 1a); the model list shows prices per million tokens.
 * **Answer settings**: prompt version, search method and passages per answer.
-  * **Prompt version:** v3 is the default. v2 and v1 are kept for comparison. A server setting
-    `DOCINTEL_QA_PROMPT_VERSION` changes which one is preselected.
+  * **Prompt version:** v3 is the default. v4 is experimental: tested, but not adopted. v2 and v1
+    are kept for comparison. A server setting `DOCINTEL_QA_PROMPT_VERSION` changes which one is
+    preselected.
   * **Search method:** hybrid (default), keyword BM25 or character n-grams.
 * **Clear session** removes all documents, answers, ratings and API keys from this browser session.
 

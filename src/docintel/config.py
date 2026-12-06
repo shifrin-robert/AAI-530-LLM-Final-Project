@@ -28,8 +28,9 @@ KeyMode = Literal["byok", "owner"]
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
 # Question-answering prompt versions. v3 is the default since 2026-11-15; v1 and v2 are kept so
-# that earlier evaluation runs can be reproduced and compared (docs/EVALUATION_REPORT.md).
-QA_PROMPT_VERSIONS = ("v1", "v2", "v3")
+# that earlier evaluation runs can be reproduced and compared. v4 is an experimental prompt,
+# selectable but not adopted (docs/EVALUATION_REPORT.md, Section 7.9).
+QA_PROMPT_VERSIONS = ("v1", "v2", "v3", "v4")
 FIXTURES_DIR = PROJECT_ROOT / "evaluation" / "fixtures"
 
 API_KEY_ENV_VARS: dict[str, str] = {
@@ -102,7 +103,9 @@ class Settings(BaseModel):
         if self.max_file_mb <= 0 or self.max_documents < 1 or self.max_pages_per_document < 1:
             problems.append("upload limits must be positive")
         if self.qa_prompt_version not in QA_PROMPT_VERSIONS:
-            problems.append("DOCINTEL_QA_PROMPT_VERSION must be v1, v2 or v3")
+            problems.append(
+                "DOCINTEL_QA_PROMPT_VERSION must be one of " + ", ".join(QA_PROMPT_VERSIONS)
+            )
         if problems:
             raise ValueError("; ".join(problems))
         return self

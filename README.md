@@ -170,7 +170,7 @@ sidebar to use a hosted model. See the [user guide](docs/USER_GUIDE.md).
 python -m pytest
 ```
 
-All 362 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
+All 368 tests run offline in a few seconds: no network access, API keys or charges. Provider adapters
 are tested against the real SDKs with mocked HTTP; the UI is tested headlessly with Streamlit's
 AppTest.
 
@@ -256,9 +256,21 @@ that every automatic check passed on these 10 cases.
   * No case did worse, and all nine adoption criteria set before the runs were met.
   * The differences are not statistically significant on samples this small, and repeated runs of
     the same cases are not independent.
-  * v1 and v2 remain selectable in the app and the runner.
+  * v1, v2 and the experimental v4 remain selectable in the app and the runner.
   * A local `.env` copied from an older `.env.example` may still set
     `DOCINTEL_QA_PROMPT_VERSION=v2`. Change it to `v3` or remove the line.
+* **Prompt v4 was tested and not adopted** (2026-12-06). It is v3 plus one rule: before answering,
+  check every source for other values of what the question asks.
+  * With all seven sample documents in scope, it gave both conflicting go-live dates in 10 of 10
+    tries, against 4 of 10 for v3 (Fisher's exact test p = 0.011).
+  * On MD-02, a contract question, it said that notice of non-renewal must be written in only 2 of
+    10 tries, against 10 of 10 for v3 (p = 0.0007): a completeness regression.
+  * Both results come from a small, targeted experiment: one model, one day, 10 tries per
+    question. They do not show that either prompt is better overall.
+  * v3 stays the default, and v4 stays selectable as an experimental prompt. The answers were read
+    by Claude Code, not a person
+    ([experiment](evaluation/experiments/v4_check_every_source/README.md);
+    [evaluation report, Section 7.9](docs/EVALUATION_REPORT.md)).
 
 ## Repository structure
 
@@ -278,8 +290,8 @@ src/docintel/                Application package
   grounding.py               Citation validation
   qa.py, summarization.py, extraction.py, comparison.py   Task workflows
   session.py, security.py, workflow_utils.py
-prompts/                     Versioned prompt templates (QA v1, v2 and v3 (default), summary, extraction, comparison)
-tests/                       362 automated tests (offline)
+prompts/                     Versioned prompt templates (QA v1, v2, v3 (default) and v4 (experimental), summary, extraction, comparison)
+tests/                       368 automated tests (offline)
 evaluation/                  Fixtures, labelled cases, runners, scoring, scoring audit, results, review worksheet,
                              generalization set
 scripts/                     Cost estimate and project audit
@@ -322,6 +334,8 @@ assets/screenshots/          Screenshots of the running app (offline demo mode)
   all seven sample documents in scope, the model gave only one of the two conflicting go-live dates in
   4 of 6 tries, although the passage with the other date was retrieved and sent to it. Limit the
   search to the documents concerned ([evaluation report, Section 7.8](docs/EVALUATION_REPORT.md)).
+  The experimental prompt v4 fixed this case but was not adopted, because it left out a contract
+  condition in another (Section 7.9).
 * Small synthetic evaluation set; results will not transfer directly to long real documents.
 * A single-server prototype: no authentication or multi-tenant hardening. Per-session key isolation
   is tested, but users' keys sit in the server's memory, so users must trust the operator.

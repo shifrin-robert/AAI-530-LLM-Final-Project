@@ -13,6 +13,9 @@ the live evaluation in stages.
   Section 5.12).
 * **2026-11-24:** the two prompt v3 proposals were compared on the generalization set for $0.006
   (`evaluation/experiments/v3_comparison/`).
+* **2026-12-06:** Claude Code compared prompts v3 and v4 for $0.046
+  (`evaluation/experiments/v4_check_every_source/`; evaluation report, Section 7.9). v4 was not
+  adopted, and v3 remains the default.
 * **Human review (7d):** a first pass of the 40 v2 answers is in the evaluation report, Section 8.
   The worksheet itself is still blank.
 * **Not yet run:** the other models.

@@ -1,0 +1,35 @@
+{
+  "experiment": "Prompt v4: check every source before answering",
+  "status": "Run 2026-12-06 by Claude Code at Robert Shifrin's request. Answers read by Claude Code, not reviewed by a person. Runner scores are automatic.",
+  "date": "2026-12-06",
+  "base_commit": "991eada",
+  "prompts": {
+    "v3": {"file": "prompts/grounded_qa_v3.md", "instructions_sha256": "c6a5feecb14ffd47a73369cc75fd44d70c9fa88e900211c8e1180aa8e564da03"},
+    "v4": {"file": "prompts/grounded_qa_v4.md", "instructions_sha256": "63af462534c34d92692ab7b936df427e8c16f79a5cd5039a0971cb2e6f899230"}
+  },
+  "settings": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "temperature": null,
+    "retriever": "hybrid",
+    "top_k": 8,
+    "context_token_budget": 6000,
+    "max_chunks_per_document": 5
+  },
+  "batches": {
+    "target_case_trials.jsonl": {"question": "CF-01, all 7 sample documents", "conditions": ["v3:samples", "v3:samples:last=December 1", "v4:samples"], "tries_each": 10, "cost_usd": 0.0058},
+    "broad_scope_trials.jsonl": {"questions": 11, "tries_each": 4, "conditions": ["v3", "v4"], "cost_usd": 0.01614},
+    "narrowed_scope_trials.jsonl": {"question": "CF-01, all 7 sample documents loaded, search limited to the two catalog documents", "conditions": ["v3:samples:scope=catalog", "v4:samples:scope=catalog"], "tries_each": 4, "cost_usd": 0.00196},
+    "runner": {
+      "20261206T080300Z_openai_gpt-6-luna_v3_bench-v3": {"cases": 34, "cost_usd": 0.007187},
+      "20261206T080432Z_openai_gpt-6-luna_v4_bench-v4": {"cases": 34, "cost_usd": 0.007605},
+      "20261206T080319Z_openai_gpt-6-luna_v3_gen-v3": {"cases": 10, "cost_usd": 0.002097},
+      "20261206T080457Z_openai_gpt-6-luna_v4_gen-v4": {"cases": 10, "cost_usd": 0.002204},
+      "20261206T155557Z_openai_gpt-6-luna_v3_md02-v3": {"cases": 1, "repeats": 10, "cost_usd": 0.001623},
+      "20261206T155555Z_openai_gpt-6-luna_v4_md02-v4": {"cases": 1, "repeats": 10, "cost_usd": 0.00141}
+    }
+  },
+  "md02_check": {"question": "MD-02, the benchmark's two Larkspur documents", "criteria": "README.md, written before the tries", "says_written_notice": {"v3": "10 of 10", "v4": "2 of 10"}, "verdict": "reproducible completeness regression", "decision": "v4 not adopted; v3 stays the default and v4 stays selectable as an experimental prompt (Robert Shifrin, 2026-12-06)"},
+  "total_cost_usd": 0.046
+}

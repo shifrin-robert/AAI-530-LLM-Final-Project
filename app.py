@@ -502,14 +502,16 @@ def sidebar() -> tuple[Settings, LLMProvider, str | None]:
             )
         key_area = st.container()  # filled once the session's credential is resolved
         with st.expander("Answer settings"):
-            prompt_options = list(reversed(QA_PROMPT_VERSIONS))  # newest first: v3, v2, v1
+            prompt_options = list(reversed(QA_PROMPT_VERSIONS))  # newest first: v4, v3, v2, v1
             prompt_version = st.radio(
                 "Question-answering prompt",
                 prompt_options,
                 horizontal=True,
                 index=prompt_options.index(base.qa_prompt_version),
                 help="v3 is the default: v2 plus one rule for figures reported as of different dates, "
-                "adopted after the live evaluations. v2 and v1 are kept for comparison.",
+                "adopted after the live evaluations. v4 is experimental and not adopted: its rule to check "
+                "every source found a missed disagreement in tests, but it left out a contract condition "
+                "in others. v2 and v1 are kept for comparison.",
             )
             retriever = st.selectbox(
                 "Search method",

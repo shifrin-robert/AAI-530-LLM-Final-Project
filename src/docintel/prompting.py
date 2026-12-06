@@ -159,9 +159,14 @@ def format_document_list(passages: Sequence[SourcePassage]) -> str:
     )
 
 
-# v3 is the default (config.QA_PROMPT_VERSIONS); v1 and v2 stay available to reproduce and compare
-# earlier evaluation runs.
-QA_PROMPTS = {"v1": "grounded_qa_v1", "v2": "grounded_qa_v2", "v3": "grounded_qa_v3"}
+# v3 is the default (config.Settings); v1 and v2 stay available to reproduce and compare earlier
+# evaluation runs. v4 is experimental: tested on 2026-12-06 and not adopted.
+QA_PROMPTS = {
+    "v1": "grounded_qa_v1",
+    "v2": "grounded_qa_v2",
+    "v3": "grounded_qa_v3",
+    "v4": "grounded_qa_v4",
+}
 
 
 def qa_prompt(version: str) -> PromptTemplate:
