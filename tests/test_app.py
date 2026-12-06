@@ -112,6 +112,62 @@ def test_sessions_are_isolated_and_clear_session_works(offline_env):
     assert first.session_state.messages == []
 
 
+GENERALIZATION = ROOT / "evaluation" / "fixtures" / "generalization"
+
+
+def upload(at: AppTest, *paths) -> None:
+    at.sidebar.file_uploader[0].set_value(
+        [(p.name, p.read_bytes(), "application/pdf") for p in paths]
+    ).run()
+    assert not at.exception, at.exception
+
+
+def test_documents_added_later_are_searched_and_a_removed_choice_stays_removed(offline_env):
+    at = run_app()
+    button(at, "Load sample documents").click().run()
+    samples = [r.doc_id for r in at.session_state.workspace.documents]
+    assert sorted(at.multiselect[0].value) == sorted(samples)
+
+    board = GENERALIZATION / "pinecrest_board_update_aug_2026.pdf"
+    upload(at, board)
+    docs = [r.doc_id for r in at.session_state.workspace.documents]
+    assert len(docs) == 8
+    assert sorted(at.multiselect[0].value) == sorted(docs)  # the new document is searched
+    at.chat_input[0].set_value("What did the Pinecrest board adopt on August 26, 2026?").run()
+    turn = at.session_state.messages[-1]
+    assert turn["error"] is None and "3,180,000" in turn["result"].output.answer
+
+    at.multiselect[0].unselect(samples[0]).run()  # the user takes one document out
+    memo = GENERALIZATION / "meadowbrook_board_memo_may_2026.pdf"
+    upload(at, board, memo)
+    docs = [r.doc_id for r in at.session_state.workspace.documents]
+    assert len(docs) == 9
+    assert sorted(at.multiselect[0].value) == sorted(d for d in docs if d != samples[0])
+
+
+def test_a_question_over_the_limit_gets_a_message_instead_of_vanishing(offline_env):
+    at = run_app()
+    button(at, "Load sample documents").click().run()
+    # The browser drops a paste longer than a chat input's max_chars without a word, so the box
+    # sets none and the workflow's own check explains the limit.
+    assert at.chat_input[0].proto.max_chars == 0
+    at.chat_input[0].set_value("x" * 2001).run()
+    assert not at.exception
+    assert (
+        str(at.session_state.messages[-1]["error"]) == "Questions are limited to 2000 characters."
+    )
+
+
+def test_file_names_are_shown_as_typed_not_as_markdown(offline_env, fixture_bytes):
+    at = run_app()
+    name = "printing fees [draft](v2).pdf"
+    at.sidebar.file_uploader[0].set_value([(name, fixture_bytes(MSA), "application/pdf")]).run()
+    assert not at.exception
+    shown = [str(e.value) for e in at.sidebar.markdown] + [str(e.value) for e in at.sidebar.success]
+    assert any("\\[draft\\]\\(v2\\)" in s for s in shown)
+    assert not any("[draft](v2)" in s for s in shown)  # would render as a link
+
+
 # ------------------------------------------------------------------ bring your own key
 # Fake keys only. OPENAI_BASE_URL points at a closed local port, so if a key ever slipped through
 # to a real request, the request would fail on this machine instead of reaching a provider.
