@@ -285,6 +285,19 @@ def test_comparison_offline_runs_and_validates(workspace_with, offline):
     assert result.coverage.complete
 
 
+def test_offline_comparison_covers_every_selected_document(workspace_with, offline):
+    # The fee change is between the first and third documents, so a comparison that looked
+    # only at the first two would miss it while the coverage line still reports every page.
+    ws = workspace_with(MSA, STATUS, AMENDMENT)
+    ids = {r.filename: r.doc_id for r in ws.documents}
+    result = compare_documents(ws, offline, [ids[MSA], ids[STATUS], ids[AMENDMENT]])
+    filenames = {p.source_id: p.filename for p in result.sources}
+    pairs = [{filenames[s] for s in f.source_ids} for f in result.output.findings]
+    assert {MSA, AMENDMENT} in pairs
+    assert "each pair of the 3 documents" in result.output.overview
+    assert result.coverage.complete
+
+
 # ------------------------------------------------------------------ session handling
 
 
