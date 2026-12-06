@@ -1,7 +1,8 @@
 # Presentation Script (10-15 minute recorded presentation)
 
-No recording exists yet; the team records it. Timing target: **introduction 4:35** (limit 5:00),
-**live demonstration 7:00** (minimum 5:00), **results and conclusion 2:30**, total about 14 minutes.
+No recording exists yet; the team records it. Timing target: **introduction 4:55** (limit 5:00),
+**live demonstration 7:00** (minimum 5:00), **results and conclusion 2:00**, total about 14 minutes.
+The introduction covers the limitations, as the assignment asks.
 Speaker assignments follow the proposed responsibilities and can be swapped. Angelique Membrido is
 the team member the brief calls Marie.
 
@@ -17,17 +18,17 @@ before recording, present its results as confirmed.
 | # | Segment | Speaker | Time |
 |---|---|---|---|
 | 1 | Title | Robert | 0:10 |
-| 2 | The problem | Robert | 0:40 |
+| 2 | The problem | Robert | 0:35 |
 | 3 | Users and what DocIntel does | Robert | 0:25 |
-| 4 | Architecture | Robert | 0:40 |
+| 4 | Architecture | Robert | 0:35 |
 | 5 | API and model selection | Robert | 0:40 |
 | 6 | Prompt engineering | Josue | 0:40 |
 | 7 | Grounding and citation checks | Josue | 0:25 |
 | 8 | Evaluation design | Angelique | 0:30 |
 | 9 | Responsible use | Angelique | 0:25 |
-| 10 | Live demonstration (see `DEMO_WALKTHROUGH.md`) | Robert drives; Josue and Angelique narrate their parts | 7:00 |
-| 11 | Results | Angelique | 1:00 |
-| 12 | Limitations | Angelique | 0:30 |
+| 10 | Limitations | Angelique | 0:30 |
+| 11 | Live demonstration (see `DEMO_WALKTHROUGH.md`) | Robert drives; Josue and Angelique narrate their parts | 7:00 |
+| 12 | Results | Angelique | 1:00 |
 | 13 | AI-assisted development | Josue | 0:30 |
 | 14 | Future work and close | Robert | 0:30 |
 
@@ -38,7 +39,7 @@ before recording, present its results as confirmed.
 **Notes:** "We built DocIntel AI, an assistant that answers questions about your documents and shows
 you exactly where every answer comes from."
 
-### Slide 2: The problem (0:40)
+### Slide 2: The problem (0:35)
 **On slide:** Long documents, scattered facts. Chatbots answer fluently but: no sources; invented
 figures; amendments mistaken for contradictions; can be manipulated by text inside documents.
 **Notes:** Use the sample case: a contract, its amendment, a status report and a finance memo that
@@ -49,7 +50,7 @@ disagree on the go-live date. "If you rely on the answer, you need to see the ev
 Compare, with page-level evidence.
 **Notes:** One sentence per feature; the demo will show each.
 
-### Slide 4: Architecture (0:40)
+### Slide 4: Architecture (0:35)
 **On slide:** The pipeline diagram from `docs/ARCHITECTURE.md` (PDF, extraction, chunks, hybrid
 search, versioned prompt, LLM with JSON schema, citation checks, highlighted evidence).
 **Notes:** "Everything runs in one Python process. PDFs are processed in memory. We use a hybrid of
@@ -92,19 +93,30 @@ matched against the passage text, and the evidence panel highlights them."
 ### Slide 8: Evaluation design (0:30)
 **On slide:** 40 labelled cases in 11 categories over synthetic PDFs; 12 paraphrase retrieval
 questions; metrics: accuracy, abstention, conflicts, injection resistance, citation validity, quote
-match, cost; 362 automated tests.
+match, cost; 362 automated tests. Reference check: all 50 expected answers supported; none meets
+the full review standard.
 **Notes (Angelique):** "Every reference answer is checked automatically against the actual PDF page, so
-our labels can be verified."
+our labels can be verified. Robert also checked all 50 against the source PDFs: every expected
+answer is supported, but no case meets our review guide's full standard, mainly because the scorer
+matches text fragments. That judges our test cases, not the model, and we kept every historical
+score."
 
 ### Slide 9: Responsible use (0:25)
 **On slide:** Bring your own API key (per session, never shown or stored), in-memory only, no logs of
 content, provider disclosure, `store=false`, injection defences, human verification disclaimer.
 **Notes:** "The app supports a human reviewer; it does not replace one."
 
-### Slide 10: Live demonstration (7:00)
+### Slide 10: Limitations (0:30)
+**On slide:** One model measured, scored automatically, human review only a first pass; scoring not
+fair in every case (no case meets the full review standard); conflicts need a narrow search (with
+all seven documents searched, one of two conflicting dates was missed in 4 of 6 live tries); small
+synthetic datasets (v3's gain rests on three similar cases); synonyms; no OCR; heuristic checks;
+prototype security.
+
+### Slide 11: Live demonstration (7:00)
 Follow `docs/DEMO_WALKTHROUGH.md`.
 
-### Slide 11: Results (1:00)
+### Slide 12: Results (1:00)
 **On slide (measured, automatic scoring):**
 
 * 362 tests pass, also in CI on Ubuntu and Windows.
@@ -143,11 +155,6 @@ so we made it the default. What that shows is better compliance with our scoring
 necessarily better factual accuracy. These samples are small and the runs repeat the same
 questions, so the difference isn't statistically significant. Only the v2 answers have had a first human review, and
 it still needs confirming."
-
-### Slide 12: Limitations (0:30)
-**On slide:** One model measured, scored automatically, human review only a first pass; small synthetic
-datasets (v3's gain rests on three similar cases); synonyms; no OCR; heuristic checks; prototype
-security.
 
 ### Slide 13: AI-assisted development (0:30)
 **On slide:** AIAS Level 4. ChatGPT: planning and review. Claude Code: implementation, tests,

@@ -12,8 +12,9 @@ full record, with every prompt, all 40 test cases, 27 revisions and more outputs
 * All live runs used OpenAI `gpt-6-luna` with hybrid retrieval and the same settings.
 * Pass and fail are **automatic scores** (`evaluation/scoring.py`). A first-pass human assessment
   of the 40 answers of the 2026-11-14 prompt v2 run is recorded in the evaluation report,
-  Section 8. Independent confirmation and reference-answer verification are pending (checked on
-  2026-12-05).
+  Section 8. Independent confirmation is pending (checked on 2026-12-05). The reference check found
+  every expected answer supported, but no case meeting every criterion of the review guide
+  (evaluation report, Section 8.7).
 * With 40 cases and up to three runs each, none of the differences below is statistically
   significant. They are evidence of direction, not proof.
 
