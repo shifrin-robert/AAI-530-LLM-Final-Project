@@ -9,7 +9,7 @@ Do not list work that was done by an AI tool as personal work; list your review 
 |---|---|---|---|
 | Robert Shifrin | Application architecture, integration, repository coordination, technical review | **From GitHub, for Robert to confirm:** opened PR #2 (bring-your-own-key security, live evaluation, prompt v3 and the comparison of the two v3 proposals) and PR #5 (Gemini key sealing, evaluation reproducibility, CI on Ubuntu and Windows), and merged #5. Their code and documents were written with Claude Code (`Co-Authored-By: Claude` trailers). He requested Josue's review of #2 and replied to it, requested Josue's and Angelique's reviews of #6, and reviewed #4 (comment) | Introduction: problem, users, architecture, API choice; demo driver |
 | Josue | Prompt engineering, instruction customization, prompt testing | Ran the live `gpt-6-luna` evaluations of 2026-11-21 (prompt v1, v2, v2 x 3, and v3 x 3) and checked their failure reasons; proposed a v3 prompt (PR #1, kept for comparison as `josue_v3` in `evaluation/experiments/v3_comparison/`); found and fixed the Windows test failures (UTF-8 file reads, forward-slash paths); reviewed PR #2 (BYOK security, v3 comparison). Written with Claude Code; what was checked, changed and rejected is in `docs/ai_use_log.md` | Prompt customization; prompt v1 vs v2 experiment; Q&A demo segment |
-| Angelique Membrido (Marie) | Evaluation, testing, safety, limitations | **From GitHub, for Angelique to confirm:** wrote Section 5.12 of `docs/EVALUATION_REPORT.md`, which summarizes the 2026-11-21 replication runs (every figure matches the run files). She also wrote Section 8, a first-pass qualitative assessment of the 40 prompt v2 answers whose findings match the saved answers (both on 2026-12-05). She merged PR #3. **[TO CONFIRM]** Who carried out the Section 8 assessment, when and how, and whether any tool helped | Evaluation method and results; safety demo; limitations and responsible use |
+| Angelique Membrido (Marie) | Evaluation, testing, safety, limitations | **From GitHub, confirmed by Angelique on 2026-12-05 ([comment on PR #6](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/pull/6#issuecomment-7444141072)):** wrote Section 5.12 of `docs/EVALUATION_REPORT.md`, which summarizes the 2026-11-21 replication runs (every figure matches the run files). She also wrote Section 8, a first-pass qualitative assessment of the 40 prompt v2 answers whose findings match the saved answers (both on 2026-12-05). She merged PR #3. She carried out the Section 8 assessment herself, comparing the saved answers with the expected answers and the source documents (same comment). **[TO CONFIRM]** When the assessment was done, and whether any tool helped | Evaluation method and results; safety demo; limitations and responsible use |
 
 ## GitHub record (checked on 2026-12-05)
 
@@ -24,24 +24,27 @@ own row in the table above.
   * opened #2: BYOK authentication, live evaluation, prompt v3 and the v3 comparison. Merged
     2026-12-01.
   * opened #5: Gemini key sealing, evaluation reproducibility and CI.
+  * opened #6: human-review status, team contribution record and review guide. Merged 2026-12-05.
 * **Commits on `main`:** e5edf77, 6a93cee, a05820a, f02011b, 2a7f747 and bb72505, all with a Claude
   trailer.
 * **Reviews and merges:**
   * requested Josue's review of #2 and commented on it (2026-11-24);
   * commented on #4 (2026-12-05);
   * merged #5 after CI passed on Ubuntu and Windows, recording the basis on the PR;
-  * requested Josue's and Angelique's reviews of #6 (2026-12-05).
+  * requested Josue's and Angelique's reviews of #6, and replied to Josue's review (2026-12-05).
 
 **`josuesandoval-beep` (Josue Sandoval)**
 * **Pull requests:**
   * opened #1, which he closed on 2026-12-01 in favour of #2;
   * opened #3: Windows fixes, live runs and the AI-use log. Merged 2026-12-02;
-  * opened #4: appendix updates. Open.
+  * opened #4: appendix updates. Merged 2026-12-05, before the requested human-review wording
+    change was made; a follow-up pull request applied it.
 * **Commits on `main`:** 2674e51 and 6ea6176, both with a Claude trailer, and merge commit 4c25d06.
 * **Reviews and merges:**
   * reviewed #2 (2026-11-24). He agreed to keep `robert_v3`. He also reported the Gemini endpoint
     issue and suggested the legacy-key check; both are fixed in #5;
-  * merged #2.
+  * merged #2;
+  * approved #6 (2026-12-05), with two notes that were both addressed before the merge.
 * **Main files:**
   * Windows fixes in `tests/` and `scripts/verify_project.py`;
   * live runs of 2026-11-21 in `evaluation/results/`;
@@ -52,8 +55,9 @@ own row in the table above.
 **`angeliquemembrido` (Angelique Membrido, also known as Marie)**
 * **Pull requests:** none opened.
 * **Commits on `main`:** f4de217 and a69cfb4, direct web edits of `docs/EVALUATION_REPORT.md` on
-  2026-12-05: Section 5.12 and Section 8 (no AI trailer). Also merge commit d041ec0.
-* **Reviews and merges:** merged #3.
+  2026-12-05: Section 5.12 and Section 8 (no AI trailer). Also merge commits d041ec0, b13e540 and 20ad0d1.
+* **Reviews and merges:** merged #3 (2026-12-02), and #4 and #6 (2026-12-05). Before merging #6,
+  she confirmed Section 8.6 and her row in a comment, and described how she did Section 8.
 * **Main files:** `docs/EVALUATION_REPORT.md`.
 
 **Identity.** The project owner confirmed on 2026-12-05 that the account `angeliquemembrido` belongs

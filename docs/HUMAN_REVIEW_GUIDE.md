@@ -1,35 +1,34 @@
 # Human review: how to finish it
 
 This guide lists what is left of the human review, who does each step and exactly how. It
-describes the repository on 2026-12-05. None of the steps below had been done that day.
+describes the repository on 2026-12-05, after PRs #4 and #6 were merged.
 
 ## Where things stand
 
 | Item | Status on 2026-12-05 |
 |---|---|
-| First-pass assessment of the 40 prompt v2 answers (`docs/EVALUATION_REPORT.md`, Section 8) | Added by Angelique on 2026-12-05. No reviewer, date, method or tool use recorded |
+| First-pass assessment of the 40 prompt v2 answers (`docs/EVALUATION_REPORT.md`, Section 8) | Added by Angelique on 2026-12-05. She confirmed the same day that she made it, and how (comment on PR #6). Its date and any tool use aren't recorded |
 | Worksheet: the case-by-case record of the first pass | Blank |
 | Independent review by a second team member | Not started |
 | Reference answers checked by a person | 0 of 50 |
-| Fields left for the team to confirm or complete | 11 open (step 5) |
+| Fields left for the team to confirm or complete | 10 open (step 5) |
 
 ## Who does what
 
 | Step | Who | Starts | Done when |
 |---|---|---|---|
-| 1. Confirm the first pass | Angelique | after PR #6 is merged | the worksheet is filled in and Section 8 says who, when, how and with which tools |
-| 2. Independent review | Josue (proposed) | after PR #6 is merged | the confirmation sheet is filled in |
+| 1. Confirm the first pass | Angelique | now | the worksheet is filled in and Section 8 says who, when, how and with which tools |
+| 2. Independent review | Josue (proposed) | now | the confirmation sheet is filled in |
 | 3. Settle disagreements | Angelique and Josue; the third member decides what they can't settle | after steps 1 and 2 are merged | Section 8.7 of the report lists every disagreement and its outcome |
-| 4. Check the reference answers | Robert (proposed) | after PR #6 is merged | all 50 rows are filled in and the flags match |
+| 4. Check the reference answers | Robert (proposed) | now | all 50 rows are filled in and the flags match |
 | 5. Fields to confirm | the person named for each | now | the search in step 5 finds nothing |
 | 6. Update the status statements | Robert | after steps 1 to 4 | no document still calls the review an unconfirmed first pass |
 
 The names for steps 2 and 4 are proposals. The team can swap them, but the second reviewer must not
 be Angelique, who wrote the first pass.
 
-**Before you start.** Josue and Angelique review PR #6, which adds this guide, the sheets and the
-checks used below. Robert merges it once it is approved and CI passes. Angelique also reviews
-PR #4, which is waiting for her.
+**Before you start.** PR #6, which added this guide, the sheets and the checks used below, was
+merged on 2026-12-05, together with PR #4. Every step can start now.
 
 ## Rules for every step
 
@@ -61,8 +60,9 @@ PR #4, which is waiting for her.
 Worksheet: `evaluation/human_review/20261114T203837Z_openai_gpt-6-luna_v2_live-v2_human_review.csv`.
 Build command: the one in `evaluation/human_review/README.md`, "The worksheet".
 
-1. **Record how the assessment was done.** Add this block to `docs/EVALUATION_REPORT.md` right after
-   the opening paragraph of Section 8, and fill it in:
+1. **Record how the assessment was done.** Angelique's comment on PR #6 already gives the reviewer
+   and the method. Add this block to `docs/EVALUATION_REPORT.md` right after the opening paragraph
+   of Section 8, and fill it in:
 
    ```markdown
    **How this assessment was done** (recorded by Angelique Membrido on YYYY-MM-DD)
@@ -88,9 +88,8 @@ Build command: the one in `evaluation/human_review/README.md`, "The worksheet".
    * change 8.2 and 8.1 to match, and list the change under "Changes";
    * run `python -m evaluation.make_confirmation_sheet`, which updates the first-pass columns of
      the confirmation sheet and keeps any second-review entries.
-4. In Section 8.6, replace the words "For Angelique to confirm or correct." with what you confirm
-   or correct.
-5. In `docs/TEAM_CONTRIBUTIONS.md`, confirm or correct your row and answer its [TO CONFIRM].
+4. In `docs/TEAM_CONTRIBUTIONS.md`, answer the [TO CONFIRM] left in your row: when the assessment
+   was done, and whether any tool helped.
 
 ## 2. Josue: independent review
 
@@ -203,9 +202,8 @@ On 2026-12-05 these fields were marked [TEAM TO CONFIRM], [TEAM TO COMPLETE] or 
 | same | Section 6, Reflection ([TEAM TO COMPLETE]) | A short paragraph for each of the four questions | The team |
 | `docs/PRESENTATION_SCRIPT.md` | Slide 13 notes | What the team personally reviewed, once Section 2 above is settled | Josue |
 | `docs/TEAM_CONTRIBUTIONS.md` | Robert's row | Confirm or correct the text from GitHub | Robert |
-| same | Angelique's row | Confirm or correct it, and answer its [TO CONFIRM] (step 1) | Angelique |
+| same | Angelique's row | Answer its [TO CONFIRM]: when the assessment was done, and whether any tool helped (step 1) | Angelique |
 | same | "AI contributions" table, "Reviewed by" | Who reviewed the work of ChatGPT and of Claude Code | The team |
-| `docs/EVALUATION_REPORT.md` | Section 8.6, first line | Confirmation or corrections (step 1) | Angelique |
 | `docs/REQUIREMENTS_TRACEABILITY.md` | Row 6 | Change PARTIAL to done once every item above is resolved | Robert, last |
 | `docs/TEAM_CONTRIBUTIONS.md` | "Checklist before submission" | Tick each item only when it is done | Robert, last |
 
@@ -228,7 +226,7 @@ pass. Change each one to say what was done, by whom and when, and what is still 
 them:
 
 ```bash
-git grep -n -i -E "first pass|not yet confirmed|still blank|not yet reviewed|human-verified|human verification|human judgement" -- "*.md" ":(exclude)docs/HUMAN_REVIEW_GUIDE.md" ":(exclude)evaluation/audit" ":(exclude)evaluation/experiments"
+git grep -n -i -E "first pass|not yet (independently )?confirmed|still blank|not yet reviewed|human-verified|human verification|human judgement" -- "*.md" ":(exclude)docs/HUMAN_REVIEW_GUIDE.md" ":(exclude)evaluation/audit" ":(exclude)evaluation/experiments"
 ```
 
 The search leaves out the generated audit files, which are never edited by hand. On 2026-12-05 the

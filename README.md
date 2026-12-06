@@ -230,7 +230,7 @@ that every automatic check passed on these 10 cases.
 * **Citation support** is a word-overlap heuristic, not a semantic check.
 * **Human review:** a first-pass qualitative review of the 40 prompt v2 answers of 2026-11-14 is in
   the evaluation report, Section 8 (added on 2026-12-05). It is not yet independently confirmed:
-  * the reviewer and date are not recorded;
+  * Angelique has confirmed that she made it and how, but not when or whether a tool helped;
   * the worksheet in `evaluation/human_review/` is still blank;
   * no reference answer is marked as human-verified.
 

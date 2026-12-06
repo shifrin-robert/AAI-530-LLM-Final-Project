@@ -152,6 +152,18 @@ def md(text: str) -> str:
     return (text or "").replace("\\", "\\\\").replace("$", "\\$")
 
 
+_MARKDOWN_PUNCTUATION = re.compile(r"([\\`*_{}\[\]()<>#+\-.!|~$])")
+
+
+def md_literal(text: str) -> str:
+    """Escape text for st.markdown so it shows exactly as typed.
+
+    For file names and messages that contain them: a name such as "fees [draft](v2).pdf" would
+    otherwise render as a link.
+    """
+    return _MARKDOWN_PUNCTUATION.sub(r"\\\1", text or "")
+
+
 def chip_html(source_id: str) -> str:
     return f'<span class="di-chip">{html.escape(source_id)}</span>'
 
@@ -584,13 +596,13 @@ def sidebar() -> tuple[Settings, LLMProvider, str | None]:
         ):
             load_samples()
         for kind, message in st.session_state.upload_messages[-4:]:
-            {"error": st.error, "info": st.info, "success": st.success}[kind](message)
+            {"error": st.error, "info": st.info, "success": st.success}[kind](md_literal(message))
         st.session_state.upload_messages = st.session_state.upload_messages[-4:]
 
         for record in ws.documents:
             loaded = ws.get(record.doc_id)
             with st.container(border=True):
-                st.markdown(f"**{md(record.filename)}**")
+                st.markdown(f"**{md_literal(record.filename)}**")
                 st.caption(
                     f"{record.page_count} pages, {len(loaded.chunks)} passages",
                     help=" ".join(record.notes) or None,
@@ -660,7 +672,7 @@ def page_dialog(doc_id: str, page_number: int, quotes: tuple[str, ...]) -> None:
             cache.clear()
         cache[key] = render_page_png(loaded.data, page_number, list(quotes))
     st.caption(
-        f"{loaded.record.filename}, page {page_number} of {loaded.record.page_count}. "
+        f"{md_literal(loaded.record.filename)}, page {page_number} of {loaded.record.page_count}. "
         "Cited text is highlighted where it could be located on the page."
     )
     if cache[key]:
@@ -763,6 +775,25 @@ def _queue_example() -> None:
     st.session_state.example_pills = None
 
 
+def sync_ask_scope(doc_ids: list[str]) -> list[str]:
+    """Keep the Ask tab's document selection in step with the loaded documents.
+
+    A document loaded since the last run is searched by default, a removed one drops out, and a
+    document the user took out of the search stays out. The widget keeps its own value once it
+    exists, so its ``default`` alone would leave new documents unsearched.
+    """
+    known = st.session_state.get("ask_scope_known", [])
+    current = st.session_state.get("ask_scope")
+    if current is None:
+        selected = list(doc_ids)
+    else:
+        selected = [d for d in current if d in doc_ids]
+        selected += [d for d in doc_ids if d not in known and d not in selected]
+    st.session_state.ask_scope = selected
+    st.session_state.ask_scope_known = list(doc_ids)
+    return selected
+
+
 def ask_tab(provider: LLMProvider) -> None:
     ws: DocumentWorkspace = st.session_state.workspace
     left, right = st.columns([0.56, 0.44], gap="large")
@@ -771,7 +802,7 @@ def ask_tab(provider: LLMProvider) -> None:
         scope_names = {r.doc_id: r.filename for r in ws.documents}
         scope = list(scope_names)
         if len(scope_names) > 1:
-            chosen = [d for d in st.session_state.get("ask_scope", scope) if d in scope_names]
+            chosen = sync_ask_scope(scope)
             label = (
                 "Searching all documents"
                 if len(chosen) == len(scope_names)
@@ -781,15 +812,12 @@ def ask_tab(provider: LLMProvider) -> None:
                 scope = st.multiselect(
                     "Documents to search",
                     list(scope_names),
-                    default=list(scope_names),
                     format_func=scope_names.get,
                     key="ask_scope",
                 )
-        question = st.chat_input(
-            "Ask about your documents…",
-            max_chars=ws.settings.max_question_chars,
-            disabled=not ws.documents,
-        )
+        # No max_chars: the browser silently drops a longer paste, while answer_question explains
+        # the limit.
+        question = st.chat_input("Ask about your documents…", disabled=not ws.documents)
         if not question and st.session_state.pending_question:
             question = st.session_state.pending_question
         st.session_state.pending_question = None
@@ -1170,7 +1198,9 @@ def compare_tab(provider: LLMProvider) -> None:
                     }
                 )
                 st.caption(
-                    md("Sources: " + "; ".join(where)) if where else "No valid sources cited."
+                    md_literal("Sources: " + "; ".join(where))
+                    if where
+                    else "No valid sources cited."
                 )
     if not result.output.findings:
         st.caption("No findings were returned.")

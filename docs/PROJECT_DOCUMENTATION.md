@@ -195,7 +195,7 @@ are machine-checked against the fixture pages. Table: `docs/PROMPT_AND_TESTING_A
   abstention 0.600, conflict handling 0.000, injection resistance 0.750, citation ID validity 1.000,
   extraction recall 0.900.
 * **Live LLM results:** GPT-6 Luna, automatic scoring. The v2 answers also have a first-pass human
-  review, which is not yet confirmed.
+  review, which is not yet independently confirmed.
   * Prompt v2 passed 39 of 40 cases.
   * Its other metrics: answer accuracy 0.962, correct abstention 1.000, false abstention 0.000,
     citation ID validity 1.000, quote match 1.000, heuristic support 0.964 (word overlap) and
@@ -301,7 +301,7 @@ and wrote the documentation. How the work was verified and what the team must st
 ## 25. Known limitations
 
 * Live LLM behavior is measured for one model (`gpt-6-luna`) on 40 synthetic cases, with automatic
-  scoring. Human review so far is a first pass of the v2 answers, not yet confirmed.
+  scoring. Human review so far is a first pass of the v2 answers, not yet independently confirmed.
 * Lexical retrieval misses pure synonyms (measured: "drinks" vs "alcoholic beverages").
 * No OCR; complex tables and multi-column layouts may extract imperfectly.
 * Chunks do not cross pages, so a sentence split by a page break is split between chunks.
