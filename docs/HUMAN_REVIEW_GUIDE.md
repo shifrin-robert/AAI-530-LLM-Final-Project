@@ -11,7 +11,7 @@ describes the repository on 2026-12-05, after PRs #4 and #6 were merged.
 | Worksheet: the case-by-case record of the first pass | Blank |
 | Independent review by a second team member | Not started |
 | Reference answers checked by a person | 50 of 50 (2026-12-05, reconciled 2026-12-06). All are supported by the documents; none meets every criterion of step 4 |
-| Fields left for the team to confirm or complete | 9 open (step 5). Angelique answered her row on 2026-12-06, and her parts of four shared fields |
+| Fields left for the team to confirm or complete | 9 open (step 5). On 2026-12-06 Angelique answered her row and her parts of four shared fields, and Josue his parts of four |
 
 ## Who does what
 
@@ -198,14 +198,14 @@ On 2026-12-05 these fields were marked [TEAM TO CONFIRM], [TEAM TO COMPLETE] or 
 
 | File | Where | What is needed | Who |
 |---|---|---|---|
-| `docs/AI_USE_AND_ETHICAL_REFLECTION.md` | Section 1, ChatGPT row | Which ChatGPT sessions and outputs were used, and what was adopted | Whoever used ChatGPT. Angelique's own use is recorded (2026-12-06); the master brief's sessions are still open |
-| same | Section 1, after the table | Any other AI tools the team used, for slides or proofreading for example | Each member. Angelique: answered 2026-12-06 |
-| same | Section 2, "Human review" | What each member personally reviewed, replacing the example sentence | Each member, one sentence each. Angelique: recorded 2026-12-06 |
+| `docs/AI_USE_AND_ETHICAL_REFLECTION.md` | Section 1, ChatGPT row | Which ChatGPT sessions and outputs were used, and what was adopted | Whoever used ChatGPT. Angelique's own use is recorded (2026-12-06); Josue: not applicable, he didn't use ChatGPT (2026-12-06); the master brief's sessions are still open |
+| same | Section 1, after the table | Any other AI tools the team used, for slides or proofreading for example | Each member. Angelique and Josue: answered 2026-12-06 |
+| same | Section 2, "Human review" | What each member personally reviewed, replacing the example sentence | Each member, one sentence each. Angelique and Josue: recorded 2026-12-06 |
 | same | Section 6, Reflection ([TEAM TO COMPLETE]) | A short paragraph for each of the four questions | The team. Angelique's paragraph: recorded 2026-12-06 |
 | `docs/PRESENTATION_SCRIPT.md` | Slide 13 notes | What the team personally reviewed, once Section 2 above is settled | Josue |
 | `docs/TEAM_CONTRIBUTIONS.md` | Robert's row | Confirm or correct the text from GitHub | Robert |
 | same | Angelique's row | Answer its [TO CONFIRM]: when the assessment was done, and whether any tool helped (step 1) | Angelique. Done 2026-12-06 (issue #13) |
-| same | "AI contributions" table, "Reviewed by" | Who reviewed the work of ChatGPT and of Claude Code | The team |
+| same | "AI contributions" table, "Reviewed by" | Who reviewed the work of ChatGPT and of Claude Code | The team. Josue: answered for both rows (2026-12-06) |
 | `docs/REQUIREMENTS_TRACEABILITY.md` | Row 6 | Change PARTIAL to done once every item above is resolved | Robert, last |
 | `docs/TEAM_CONTRIBUTIONS.md` | "Checklist before submission" | Tick each item only when it is done | Robert, last |
 

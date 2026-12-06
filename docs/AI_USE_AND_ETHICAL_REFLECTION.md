@@ -11,18 +11,22 @@ to. The team should edit them to match what actually happened before submission.
 
 | Tool | Role in this project | Evidence |
 |---|---|---|
-| **ChatGPT** (OpenAI) | Planning, architectural specification, prompt development, technical review and quality assurance. The master development brief given to Claude Code was prepared with ChatGPT. **[TEAM TO CONFIRM: list the specific ChatGPT sessions/outputs used for the brief and what was adopted.]** Angelique Membrido (Marie) described her own use in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139) (2026-12-06): "AI tools: ChatGPT; I used the December 1 ChatGPT session for evaluation analysis, cross-checking numerical results, and drafting updates to Sections 5 and 8." Her web edits of 2026-12-05 changed Sections 5.12 and 8 of `docs/EVALUATION_REPORT.md` | The brief itself; Angelique's comment on issue #13 |
+| **ChatGPT** (OpenAI) | Planning, architectural specification, prompt development, technical review and quality assurance. The master development brief given to Claude Code was prepared with ChatGPT. **[TEAM TO CONFIRM: list the specific ChatGPT sessions/outputs used for the brief and what was adopted.]** Angelique Membrido (Marie) described her own use in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139) (2026-12-06): "AI tools: ChatGPT; I used the December 1 ChatGPT session for evaluation analysis, cross-checking numerical results, and drafting updates to Sections 5 and 8." Her web edits of 2026-12-05 changed Sections 5.12 and 8 of `docs/EVALUATION_REPORT.md`. Josue Sandoval, on this row, in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7463045995) (2026-12-06): "not applicable to me. I didn't use ChatGPT." | The brief itself; Angelique's and Josue's comments on issue #13 |
 | **Claude Code** (Anthropic; model Claude Opus 5.5) | Implementation: researched provider documentation, selected the architecture, wrote all application code, prompts, synthetic fixtures, labelled test cases, automated tests, evaluation tooling and documentation; ran the tests, benchmarks and offline evaluation; reviewed the UI in a browser and captured the screenshots | This repository; the development session (2026-11-13) |
 | Web fetch of official provider pages (by Claude Code) | Verified model lists, prices, structured-output features, rate limits and data policies | URLs cited in `docs/API_SELECTION_REPORT.md` |
 | Browser automation (built-in browser pane, Playwright) | Visual review of the running app; authentic screenshots in `assets/screenshots/` | Screenshots |
-| GitHub operations by Claude Code, at Robert Shifrin's direction (2026-12-05 and 2026-12-06) | From Robert's account, with his authorization: opened pull requests #7 to #19 and issue #13; wrote and posted review requests, replies and a status update on issue #13, including the reply to Josue's review of #8, whose text Robert approved first; edited the title and description of #17 to report the MD-02 result and his decision to keep v3 as the default; edited the issue #13 checklist on 2026-12-06 to record Angelique's answers and Josue's approvals of #8 and #12; merged #7 to #12 and #14 to #19 after checking each one's head commit, CI and reviews, #14 to #19 without a teammate review, as he authorized; ran a capped live smoke test and a browser walkthrough of the final app with the project's key (about $0.02) | The pull requests, their comments, edit histories and merge commits; issue #13 and its edit history; `docs/TEAM_CONTRIBUTIONS.md`, GitHub record |
+| GitHub operations by Claude Code, at Robert Shifrin's direction (2026-12-05 and 2026-12-06) | From Robert's account, with his authorization: opened pull requests #7 to #20 and issue #13; wrote and posted review requests, replies and a status update on issue #13, including the reply to Josue's review of #8, whose text Robert approved first; edited the title and description of #17 to report the MD-02 result and his decision to keep v3 as the default; edited the issue #13 checklist on 2026-12-06 to record Angelique's and Josue's answers and Josue's approvals of #8 and #12; merged #7 to #12 and #14 to #20 after checking each one's head commit, CI and reviews, #14 to #20 without a teammate review, as he authorized; ran a capped live smoke test and a browser walkthrough of the final app with the project's key (about $0.02) | The pull requests, their comments, edit histories and merge commits; issue #13 and its edit history; `docs/TEAM_CONTRIBUTIONS.md`, GitHub record |
 | Prompt v4 experiment by Claude Code, at Robert Shifrin's request (2026-12-06) | Diagnosed why prompt v3 missed a go-live disagreement with all seven sample documents in scope; wrote prompt v4; compared it with v3 in capped live runs with the project's key ($0.046); read every answer against criteria written before the runs; repeated MD-02 before merging, which showed a completeness regression; ran a live smoke test of the app (about $0.001); opened pull request #17. Robert Shifrin then decided to keep v3 as the default and v4 as a selectable experimental prompt. No person has reviewed the answers | `evaluation/experiments/v4_check_every_source/`; evaluation report, Section 7.9 |
 
 No other AI tools were used by Claude Code. Other AI tools used by team members:
 * **Angelique Membrido:** her answer on issue #13 names only ChatGPT (quoted in the ChatGPT row
   above).
-* **Josue Sandoval and Robert Shifrin:** **[TEAM TO CONFIRM: any other tools you used, e.g. for
-  slides or proofreading; "none" is a valid answer.]**
+* **Josue Sandoval**, in a
+  [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7463045995)
+  (2026-12-06): "Claude Code (Claude Opus 5.5) only, the same tool already listed. I used no other
+  AI tools."
+* **Robert Shifrin:** **[TEAM TO CONFIRM: any other tools you used, e.g. for slides or
+  proofreading; "none" is a valid answer.]**
 
 ## 2. How AI-generated work was checked
 
@@ -53,7 +57,12 @@ not record reviews that did not happen.
   (2026-12-06): "Personal review: My evaluation work focused on the evaluation runner, saved
   evaluation results, factual correctness, citation support, usefulness, and discrepancies between
   automated scoring and qualitative assessment."
-* **Josue Sandoval:** **[TEAM TO CONFIRM: one sentence on what you personally reviewed.]**
+* **Josue Sandoval**, in a
+  [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7463045995)
+  (2026-12-06): "Josue reviewed the prompts and ran the live prompt comparisons (2026-11-21). He
+  also reviewed pull requests #2 and #6 to #12, using Claude Code to run the checks and draft the
+  review text, and decided each outcome; his review of #8 led to the reference check being
+  corrected."
 * **Robert Shifrin:** **[TEAM TO CONFIRM: one sentence on what you personally reviewed.]**
 
 What the repository showed on 2026-12-05 is evidence of review, not the members' own statements:
