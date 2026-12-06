@@ -9,7 +9,7 @@ Do not list work that was done by an AI tool as personal work; list your review 
 |---|---|---|---|
 | Robert Shifrin | Application architecture, integration, repository coordination, technical review | **From GitHub, for Robert to confirm:** opened PR #2 (bring-your-own-key security, live evaluation, prompt v3 and the comparison of the two v3 proposals) and PR #5 (Gemini key sealing, evaluation reproducibility, CI on Ubuntu and Windows), and merged #5. Their code and documents were written with Claude Code (`Co-Authored-By: Claude` trailers). He requested Josue's review of #2 and replied to it, requested Josue's and Angelique's reviews of #6, and reviewed #4 (comment) | Introduction: problem, users, architecture, API choice; demo driver |
 | Josue | Prompt engineering, instruction customization, prompt testing | Ran the live `gpt-6-luna` evaluations of 2026-11-21 (prompt v1, v2, v2 x 3, and v3 x 3) and checked their failure reasons; proposed a v3 prompt (PR #1, kept for comparison as `josue_v3` in `evaluation/experiments/v3_comparison/`); found and fixed the Windows test failures (UTF-8 file reads, forward-slash paths); reviewed PR #2 (BYOK security, v3 comparison). Written with Claude Code; what was checked, changed and rejected is in `docs/ai_use_log.md` | Prompt customization; prompt v1 vs v2 experiment; Q&A demo segment |
-| Angelique Membrido (Marie) | Evaluation, testing, safety, limitations | **From GitHub, confirmed by Angelique on 2026-12-05 ([comment on PR #6](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/pull/6#issuecomment-7444141072)):** wrote Section 5.12 of `docs/EVALUATION_REPORT.md`, which summarizes the 2026-11-21 replication runs (every figure matches the run files). She also wrote Section 8, a first-pass qualitative assessment of the 40 prompt v2 answers whose findings match the saved answers (both on 2026-12-05). She merged PR #3. She carried out the Section 8 assessment herself, comparing the saved answers with the expected answers and the source documents (same comment). **[TO CONFIRM]** When the assessment was done, and whether any tool helped | Evaluation method and results; safety demo; limitations and responsible use |
+| Angelique Membrido (Marie) | Evaluation, testing, safety, limitations | **From GitHub, confirmed by Angelique on 2026-12-05 ([comment on PR #6](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/pull/6#issuecomment-7444141072)):** wrote Section 5.12 of `docs/EVALUATION_REPORT.md`, which summarizes the 2026-11-21 replication runs (every figure matches the run files). She also wrote Section 8, a first-pass qualitative assessment of the 40 prompt v2 answers whose findings match the saved answers (both on 2026-12-05). She merged PR #3. She carried out the Section 8 assessment herself, comparing the saved answers with the expected answers and the source documents (same comment). **In her words, in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139) (2026-12-06):** "Section 8 assessment: December 1, 2026, with assistance from ChatGPT." and "AI tools: ChatGPT; I used the December 1 ChatGPT session for evaluation analysis, cross-checking numerical results, and drafting updates to Sections 5 and 8." | Evaluation method and results; safety demo; limitations and responsible use |
 
 ## GitHub record (checked on 2026-12-06)
 
@@ -65,11 +65,15 @@ own row in the table above.
 **`angeliquemembrido` (Angelique Membrido, also known as Marie)**
 * **Pull requests:** none opened.
 * **Commits on `main`:** f4de217 and a69cfb4, direct web edits of `docs/EVALUATION_REPORT.md` on
-  2026-12-05: Section 5.12 and Section 8 (no AI trailer). Also merge commits d041ec0, b13e540 and 20ad0d1.
+  2026-12-05: Section 5.12 and Section 8 (no AI trailer; her row above quotes the ChatGPT use she
+  describes). Also merge commits d041ec0, b13e540 and 20ad0d1.
 * **Reviews and merges:** merged #3 (2026-12-02), and #4 and #6 (2026-12-05). Before merging #6,
   she confirmed Section 8.6 and her row in a comment, and described how she did Section 8. Her
   reviews of #7 to #12, #14 and #15 were requested; none had been submitted when this was checked
   on 2026-12-06.
+* **Comments:** on 2026-12-06 she answered the team-input questions in a
+  [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139), recorded
+  in her row above and in the AI-use document, Sections 1, 2 and 6.
 * **Main files:** `docs/EVALUATION_REPORT.md`.
 
 **Identity.** The project owner confirmed on 2026-12-05 that the account `angeliquemembrido` belongs
@@ -80,7 +84,7 @@ Membrido (Marie)" on first mention and "Angelique" after that.
 
 | Tool | Contribution | Reviewed by (fill in) |
 |---|---|---|
-| ChatGPT | Planning, architecture specification, prompt development guidance, review, quality assurance (as described by the team) | |
+| ChatGPT | Planning, architecture specification, prompt development guidance, review, quality assurance (as described by the team). Angelique Membrido: "the December 1 ChatGPT session for evaluation analysis, cross-checking numerical results, and drafting updates to Sections 5 and 8" (her comment on issue #13) | |
 | Claude Code | Implementation of the application, prompts, fixtures, labelled cases, tests, evaluation tooling, documentation and presentation materials; executed tests and offline evaluations (development session of 2026-11-13) | |
 
 ## Checklist before submission

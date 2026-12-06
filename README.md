@@ -230,7 +230,8 @@ that every automatic check passed on these 10 cases.
 * **Citation support** is a word-overlap heuristic, not a semantic check.
 * **Human review:** a first-pass qualitative review of the 40 prompt v2 answers of 2026-11-14 is in
   the evaluation report, Section 8 (added on 2026-12-05). It is not yet independently confirmed:
-  * Angelique has confirmed that she made it and how, but not when or whether a tool helped;
+  * Angelique has confirmed that she made it and how, and that she made it on December 1, 2026,
+    with assistance from ChatGPT (her comment on issue #13);
   * the worksheet in `evaluation/human_review/` is still blank.
 
   The steps to finish it are in [docs/HUMAN_REVIEW_GUIDE.md](docs/HUMAN_REVIEW_GUIDE.md).
@@ -354,7 +355,7 @@ These are the proposed responsibilities; the verified record is in
 
 ## Future improvements
 
-Confirm the human review (record the reviewer and date, fill in the worksheet, add a second reviewer); extend the generalization set with team-written cases and real
+Confirm the human review (fill in the worksheet, add a second reviewer); extend the generalization set with team-written cases and real
 documents; benchmark other models; add embedding
 retrieval; optional OCR; semantic citation checking; a larger independent evaluation set; prompt caching and streaming; authentication
 for multi-user deployment.
