@@ -37,15 +37,14 @@ authorization. The checks that were actually performed:
 | Staged live evaluation of `gpt-6-luna` under an authorized budget (203 case runs, $0.056 computed from token counts) | One genuine failure: an earlier dated figure left out (CF-02). Also showed where automatic scores disagree with the cases' criteria |
 | Prompt v3 test and a separate 10-case generalization set, with cases and pass criteria written before any model run (another $0.043 under separate authorizations) | Confirmed the targeted fix for dated figures on new documents (v3: 30 of 30 case runs; v2: 26 of 30) without regressions. These are automatic scores, not human verification |
 | Scoring audit: original scores reproduced exactly from the saved answers; revised rules tested on made-up examples written separately from the fixtures | Two automatic rules stricter than the cases' own criteria (conflict handling; injection answers that quote the planted text in order to flag it) |
-| Robert Shifrin's check of all 50 reference answers against the source PDFs, case by case (2026-12-05). Claude Code showed each case with its source pages and wrote each decision to `evaluation/human_review/reference_answer_check.csv` only after he confirmed it; the judgments are his | All 50 reference answers hold. His notes record weaknesses of the automatic scorer (text-fragment matching, lenient statuses, unchecked conflict labels, gaps in injection coverage), source pages missing from some cases, and a PDF table whose extracted text comes out in the wrong order |
+| Robert Shifrin's check of the 50 reference answers against the source PDFs, case by case (2026-12-05). Claude Code assisted throughout. It had drafted all 50 reference answers. For each case it organized the source evidence: the expected answer, the source pages as the app's extractor reads them, which required facts appear on each page, and a rendered page image where the extracted text was out of order. It listed the claims to check and identified possible concerns about how the case is scored. It recorded each decision and note in `evaluation/human_review/reference_answer_check.csv` only after he confirmed it, leaving out sentences addressed to Claude Code rather than about the case and telling him each time. It then set the flags with `python -m evaluation.make_reference_sheet --set-flags`. Each decision, and the content of each note, is his: Claude Code made no decision and did not verify the answers independently | He recorded all 50 as Correct: each reference answer is supported by the evidence he reviewed. That does not show that the automatic scoring rules are correct or reliable. His notes, many taking up concerns Claude Code raised, record weaknesses of the automatic scorer (text-fragment matching, lenient statuses, unchecked conflict labels, gaps in injection coverage), source pages missing from some cases, and a PDF table whose extracted text comes out in the wrong order |
 
 The full list of defects found and fixed is in `docs/PROMPT_AND_TESTING_APPENDIX.md`, Section I.
 
 **Human review.** **[TEAM TO CONFIRM]** Before submission each team member should record what they
 personally reviewed, for example: Robert reviewed the architecture and ran the app; Josue reviewed the
-prompts and ran the prompt comparison; Angelique Membrido (Marie) reviewed the test cases (setting
-`reference_verified_by_human` to true) and the ethics analysis. Do not record reviews that did not
-happen.
+prompts and ran the prompt comparison; Angelique Membrido (Marie) reviewed the ethics analysis. Do
+not record reviews that did not happen.
 
 What the repository shows so far (checked on 2026-12-05) does not settle this item, because each
 member still has to record their own review:
