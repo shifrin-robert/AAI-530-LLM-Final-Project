@@ -508,8 +508,10 @@ def sidebar() -> tuple[Settings, LLMProvider, str | None]:
                 prompt_options,
                 horizontal=True,
                 index=prompt_options.index(base.qa_prompt_version),
-                help="v4 is the default: v3 plus one rule to check every source for other values before "
-                "answering, adopted after a live experiment. v3, v2 and v1 are kept for comparison.",
+                help="v3 is the default: v2 plus one rule for figures reported as of different dates, "
+                "adopted after the live evaluations. v4 is experimental and not adopted: its rule to check "
+                "every source found a missed disagreement in tests, but it left out a contract condition "
+                "in others. v2 and v1 are kept for comparison.",
             )
             retriever = st.selectbox(
                 "Search method",

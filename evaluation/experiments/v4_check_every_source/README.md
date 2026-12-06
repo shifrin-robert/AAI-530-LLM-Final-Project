@@ -6,8 +6,8 @@
 * **Runner scores:** automatic, from `evaluation/scoring.py`.
 * **Saved runs:** none changed. These runs live here, outside `evaluation/results/` and its audit.
 * **Outcome:** v4 fixed the failure it targeted (section 1). Under a rule written before the tries,
-  it also showed a reproducible completeness regression on MD-02 (section 6). Pull request #17,
-  which proposes v4 as the default, was not merged.
+  it also showed a reproducible completeness regression on MD-02 (section 6). It was not adopted:
+  Robert Shifrin decided to keep v3 as the default, with v4 selectable as an experimental prompt.
 
 ## The failure
 
@@ -169,7 +169,8 @@ end of this file.
   every time.
 * **A possible cause (not tested):** v4's added bullet is about other *values*. The amendment gives
   the value, so the model may stop there and leave out the agreement's other conditions.
-* **Consequence:** following the rule, pull request #17 was not merged.
+* **Consequence:** following the rule, v4 did not become the default. Robert Shifrin decided to keep
+  v3, and to keep v4 selectable as an experimental prompt.
 
 ## Limitations
 

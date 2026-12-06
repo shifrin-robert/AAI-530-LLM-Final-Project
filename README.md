@@ -47,7 +47,7 @@ understand long documents and verify what they will act on.
   mode that needs no key.
 * **Evaluation suite:** 40 labelled cases, a retrieval benchmark, a cost-guarded live evaluation
   with GPT-6 Luna (scored automatically), a scoring audit, a separate 10-case generalization set and
-  a human review worksheet. The default question-answering prompt is v4.
+  a human review worksheet. The default question-answering prompt is v3.
 
 | Prompt-injection document, flagged | Cited page with highlight |
 |---|---|
@@ -215,7 +215,7 @@ Results are written to `evaluation/results/` and reported in
 | GPT-6 Luna, prompt v1 | 37 / 40 | Live, automatic scoring |
 | GPT-6 Luna, prompt v2 (the previous default) | 39 / 40 | Live, automatic scoring |
 | GPT-6 Luna, prompt v2, three repeats | 116 / 120 | Live, automatic scoring |
-| GPT-6 Luna, prompt v3 (the default until 2026-12-06), three runs | 119 / 120 | Live, automatic scoring |
+| GPT-6 Luna, prompt v3 (the default), three runs | 119 / 120 | Live, automatic scoring |
 
 | Generalization set (10 new cases, 3 runs per prompt) | Prompt v2 | Prompt v3 |
 |---|---|---|
@@ -246,8 +246,8 @@ that every automatic check passed on these 10 cases.
 * **Scoring audit** (`python -m evaluation.scoring_audit`): it found two automatic rules stricter
   than the cases' own criteria, for conflicts and for quoted injections. It re-scores the saved
   answers with proposed revisions without changing any result file.
-* **Prompt v3 was the default** from 2026-11-15 to 2026-12-06. It is v2 plus one rule for figures
-  reported as of different dates.
+* **Prompt v3 is the default** (since 2026-11-15). It is v2 plus one rule for figures reported as
+  of different dates.
   * It passed CF-02 in 3 of 3 runs, and the same kind of case on new documents (2 of 6 runs with
     v2, 6 of 6 with v3). CF-02 was v2's one remaining failure under the original benchmark
     criterion. That criterion's fairness is disputed, because the latest correctly dated spending
@@ -256,21 +256,21 @@ that every automatic check passed on these 10 cases.
   * No case did worse, and all nine adoption criteria set before the runs were met.
   * The differences are not statistically significant on samples this small, and repeated runs of
     the same cases are not independent.
-* **Prompt v4 is the default** (since 2026-12-06). It is v3 plus one rule: before answering,
+  * v1, v2 and the experimental v4 remain selectable in the app and the runner.
+  * A local `.env` copied from an older `.env.example` may still set
+    `DOCINTEL_QA_PROMPT_VERSION=v2`. Change it to `v3` or remove the line.
+* **Prompt v4 was tested and not adopted** (2026-12-06). It is v3 plus one rule: before answering,
   check every source for other values of what the question asks.
   * With all seven sample documents in scope, it gave both conflicting go-live dates in 10 of 10
-    tries, against 4 of 10 for v3 (Fisher's exact test p = 0.011). v3 often gave only the status
-    report's date, although the finance memo's passage was retrieved and sent to it.
-  * It matched v3 everywhere else tested: 11 more questions with every document in scope (44 of 44
-    tries each), the 34 benchmark question cases and the 10 generalization cases. It invented no
-    conflict where the documents agree.
-  * It costs 5% to 8% more per run. The evidence is one model on one day, and the answers were
-    read by Claude Code, not a person
+    tries, against 4 of 10 for v3 (Fisher's exact test p = 0.011).
+  * On MD-02, a contract question, it said that notice of non-renewal must be written in only 2 of
+    10 tries, against 10 of 10 for v3 (p = 0.0007): a completeness regression.
+  * Both results come from a small, targeted experiment: one model, one day, 10 tries per
+    question. They do not show that either prompt is better overall.
+  * v3 stays the default, and v4 stays selectable as an experimental prompt. The answers were read
+    by Claude Code, not a person
     ([experiment](evaluation/experiments/v4_check_every_source/README.md);
     [evaluation report, Section 7.9](docs/EVALUATION_REPORT.md)).
-  * v1, v2 and v3 remain selectable in the app and the runner.
-  * A local `.env` copied from an older `.env.example` may still set
-    `DOCINTEL_QA_PROMPT_VERSION` to `v2` or `v3`. Change it to `v4` or remove the line.
 
 ## Repository structure
 
@@ -290,7 +290,7 @@ src/docintel/                Application package
   grounding.py               Citation validation
   qa.py, summarization.py, extraction.py, comparison.py   Task workflows
   session.py, security.py, workflow_utils.py
-prompts/                     Versioned prompt templates (QA v1 to v4 (v4 default), summary, extraction, comparison)
+prompts/                     Versioned prompt templates (QA v1, v2, v3 (default) and v4 (experimental), summary, extraction, comparison)
 tests/                       368 automated tests (offline)
 evaluation/                  Fixtures, labelled cases, runners, scoring, scoring audit, results, review worksheet,
                              generalization set
@@ -331,11 +331,11 @@ assets/screenshots/          Screenshots of the running app (offline demo mode)
 * No OCR for scanned pages; complex tables may extract imperfectly.
 * The citation support check is a heuristic, and the injection filter cannot catch every attack.
 * Conflict detection was measured with each test case's own documents in scope. In a live check with
-  all seven sample documents in scope, prompt v3 gave only one of the two conflicting go-live dates
-  in 4 of 6 tries, although the passage with the other date was retrieved and sent to it. Prompt v4,
-  the default since 2026-12-06, gave both in 10 of 10 tries, but on this one question only. Limiting
-  the search to the documents concerned remains the safer choice ([evaluation report, Sections 7.8
-  and 7.9](docs/EVALUATION_REPORT.md)).
+  all seven sample documents in scope, the model gave only one of the two conflicting go-live dates in
+  4 of 6 tries, although the passage with the other date was retrieved and sent to it. Limit the
+  search to the documents concerned ([evaluation report, Section 7.8](docs/EVALUATION_REPORT.md)).
+  The experimental prompt v4 fixed this case but was not adopted, because it left out a contract
+  condition in another (Section 7.9).
 * Small synthetic evaluation set; results will not transfer directly to long real documents.
 * A single-server prototype: no authentication or multi-tenant hardening. Per-session key isolation
   is tested, but users' keys sit in the server's memory, so users must trust the operator.

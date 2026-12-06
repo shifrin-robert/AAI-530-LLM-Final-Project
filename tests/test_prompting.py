@@ -140,7 +140,7 @@ def test_prompts_directory_contains_only_expected_files():
     assert sorted(p.stem for p in PROMPTS_DIR.glob("*.md")) == sorted(ALL_PROMPTS)
 
 
-# ------------------------------------------------------------------ prompt versions and the default
+# ------------------------------------------------- prompt versions: v3 the default, v4 experimental
 
 
 def test_v3_adds_only_the_dated_figures_rule_to_v2():
@@ -153,8 +153,8 @@ def test_v3_adds_only_the_dated_figures_rule_to_v2():
     assert "Do not keep only the latest value." in added
 
 
-def test_v4_is_the_default_and_earlier_versions_remain_available():
-    assert Settings().qa_prompt_version == "v4"
+def test_v3_is_the_default_and_v4_is_selectable_but_experimental():
+    assert Settings().qa_prompt_version == "v3"
     assert set(QA_PROMPTS) == set(QA_PROMPT_VERSIONS) == {"v1", "v2", "v3", "v4"}
     for version in QA_PROMPT_VERSIONS:
         assert Settings(qa_prompt_version=version).qa_prompt_version == version
@@ -165,9 +165,9 @@ def test_v4_is_the_default_and_earlier_versions_remain_available():
     def status(name):
         return (PROMPTS_DIR / f"{name}.md").read_text(encoding="utf-8").split("---")[1]
 
-    assert "status: default" in status("grounded_qa_v4")
-    for previous in ("grounded_qa_v3", "grounded_qa_v2"):
-        assert "status: previous default" in status(previous)
+    assert "status: default" in status("grounded_qa_v3")
+    assert "status: previous default" in status("grounded_qa_v2")
+    assert "status: experimental, not adopted" in status("grounded_qa_v4")
 
 
 def test_v4_adds_only_the_check_every_source_rule_to_v3():

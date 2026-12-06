@@ -2,7 +2,7 @@
 id: grounded_qa
 version: v4
 task: qa
-status: default (adopted 2026-12-06 after the experiment in evaluation/experiments/v4_check_every_source; see docs/EVALUATION_REPORT.md Section 7.9)
+status: experimental, not adopted (tested on 2026-12-06 in evaluation/experiments/v4_check_every_source; it gave both go-live dates in 10 of 10 tries against 4 of 10 for v3, but said that notice of non-renewal must be written in only 2 of 10 MD-02 tries against 10 of 10 for v3; v3 remains the default; see docs/EVALUATION_REPORT.md Section 7.9)
 created: 2026-12-06
 revision_of: v3 (adds one bullet to section 7: before answering, check every source for other values of what the question asks; reasons in docs/EVALUATION_REPORT.md Sections 7.8 and 7.9)
 ---

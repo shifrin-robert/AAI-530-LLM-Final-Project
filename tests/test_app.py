@@ -332,15 +332,15 @@ def prompt_selector(at: AppTest):
     return next(r for r in at.radio if r.label == "Question-answering prompt")
 
 
-def test_prompt_selector_defaults_to_v4_and_keeps_earlier_versions(offline_env):
+def test_prompt_selector_defaults_to_v3_and_offers_experimental_v4(offline_env):
     at = run_app()
     assert prompt_selector(at).options == ["v4", "v3", "v2", "v1"]
-    assert prompt_selector(at).value == "v4"
+    assert prompt_selector(at).value == "v3"
     button(at, "Load sample documents").click().run()
     question = "What is the monthly service fee in the master services agreement?"
     at.chat_input[0].set_value(question).run()
-    assert at.session_state.messages[-1]["result"].prompt_label == "grounded_qa@v4"
-    for version in ("v3", "v2", "v1"):
+    assert at.session_state.messages[-1]["result"].prompt_label == "grounded_qa@v3"
+    for version in ("v4", "v2", "v1"):
         prompt_selector(at).set_value(version).run()
         at.chat_input[0].set_value(question).run()
         assert not at.exception

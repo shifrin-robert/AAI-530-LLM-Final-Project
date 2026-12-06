@@ -33,17 +33,18 @@ The project includes:
   against 26 of 30 for v2. It passed every dated-spending case, with no case-level regression.
   This shows better compliance with the existing scoring criterion, not necessarily better factual
   accuracy: the criterion requires both dated figures, and its fairness is disputed.
-* **Adoption:** v3 became the default on 2026-11-15.
-* **Prompt v4** (v3 plus one rule: check every source before answering): with all seven sample
-  documents in scope, it gave both conflicting go-live dates in 10 of 10 tries, against 4 of 10 for
-  v3, and matched v3 on every other question tested. It became the default on 2026-12-06; v1 to v3
-  remain available (evaluation report, Section 7.9).
+* **Adoption:** v3 became the default on 2026-11-15. v1 and v2 remain available.
+* **Prompt v4** (v3 plus one rule: check every source before answering), tested on 2026-12-06 and
+  not adopted. With all seven sample documents in scope, it gave both conflicting go-live dates in
+  10 of 10 tries, against 4 of 10 for v3. On MD-02 it said that notice of non-renewal must be
+  written in only 2 of 10 tries, against 10 of 10 for v3. v3 stays the default, and v4 stays
+  selectable as an experimental prompt (evaluation report, Section 7.9).
 
-These scores are automatic, except v4's tries, which Claude Code read against criteria set in
-advance. All are on synthetic documents and small samples. Apart from v4's gain on the go-live
-question (p = 0.011), no difference is statistically significant per case. Only the 40 prompt v2
-answers have a human review: a first pass, recorded in the evaluation report (Section 8) and not
-yet independently confirmed.
+These scores are automatic, except the v4 experiment's tries, which Claude Code read against
+criteria set in advance. All are on synthetic documents and small samples. Apart from that
+experiment's two single-question results (p = 0.011 and p = 0.0007), no difference is statistically
+significant per case. Only the 40 prompt v2 answers have a human review: a first pass,
+recorded in the evaluation report (Section 8) and not yet independently confirmed.
 
 ## 2. Real-world problem
 
@@ -117,13 +118,13 @@ falls back to the offline extractive provider and says so.
 
 ## 10. Prompt customization
 
-Ten versioned prompt files (`prompts/`). The default QA prompt (v4) defines the role, instruction
+Ten versioned prompt files (`prompts/`). The default QA prompt (v3) defines the role, instruction
 hierarchy, documents as untrusted evidence, grounding, citation and quote rules, insufficient-evidence
 handling, conflicting-evidence handling (contradiction vs context difference), ambiguity, confidence,
 output format and safety/confidentiality. v3 is v2 plus one rule: figures reported as of different
-dates are all given, each with its date. v4 is v3 plus one rule: before answering, check every
-source for other values of what the question asks. v3 (the previous default), v2 and v1 (a minimal
-baseline) are kept for comparison.
+dates are all given, each with its date. v2 (the previous default) and v1 (a minimal baseline) are
+kept for comparison. v4 (experimental, not adopted) is v3 plus one rule: before answering, check
+every source for other values of what the question asks.
 Version history, reasons and full text: `docs/PROMPT_AND_TESTING_APPENDIX.md`.
 
 ## 11. PDF processing
@@ -256,11 +257,13 @@ an unresolved discrepancy, and that the app present conflict labels as the model
 (`docs/EVALUATION_REPORT.md`, Sections 7.3 to 7.6).
 
 v4 adds one rule: before answering, check every source for other values of what the question
-asks. It is the second revision driven by an observed live failure: with all seven sample
+asks. It was the second revision driven by an observed live failure: with all seven sample
 documents in scope, v3 often gave only one of CF-01's two go-live dates. v4 gave both in 10 of 10
-tries, against 4 of 10 for v3, and matched v3 on every other question tested. It became the
-default on 2026-12-06. Its answers were read by Claude Code, not a person (evaluation report,
-Section 7.9).
+tries, against 4 of 10 for v3. But on MD-02 it left out that notice of non-renewal must be
+written in 8 of 10 tries, against none for v3: a completeness regression. Both results come from
+a small, targeted experiment and do not show that either prompt is better overall. v4 was not
+adopted: v3 stays the default, and v4 stays selectable as an experimental prompt. Its answers were
+read by Claude Code, not a person (evaluation report, Section 7.9).
 
 ## 19. Failure analysis
 
@@ -326,10 +329,10 @@ and wrote the documentation. How the work was verified and what the team must st
 * Chunks do not cross pages, so a sentence split by a page break is split between chunks.
 * The citation support check is lexical; the injection filter is heuristic.
 * Conflict detection was measured with each test case's own documents in scope. With all seven sample
-  documents in scope, prompt v3 gave only one of the two conflicting go-live dates in 4 of 6 live
-  tries, although the passage with the other date was retrieved. Prompt v4, the default since
-  2026-12-06, gave both in 10 of 10 tries, on this one question only (evaluation report, Sections
-  7.8 and 7.9).
+  documents in scope, the model gave only one of the two conflicting go-live dates in 4 of 6 live
+  tries, although the passage with the other date was retrieved (evaluation report, Section 7.8).
+  The experimental prompt v4 fixed this case but was not adopted, because it left out a contract
+  condition in another (Section 7.9).
 * Comparison of very large documents uses a subset of passages (reported in the coverage note).
 * Small synthetic evaluation set written by the same assistant that built the system.
 * Single-server session isolation only; no authentication, persistence or audit trail.
@@ -353,12 +356,12 @@ layer; prompts designed around an explicit trust boundary; schema-constrained ou
 independent verification layer that turns citations into checkable evidence. Its offline evaluation
 shows both why grounding matters and why valid citations alone do not guarantee correct answers. The
 live evaluation of GPT-6 Luna supports the design. Prompt v2 passed 39 of 40 cases, and the targeted
-revision v3 passed v2's one remaining failure under the original criterion, on
+revision v3, now the default, passed v2's one remaining failure under the original criterion, on
 the benchmark and on new documents, at about the same cost. That criterion's fairness is disputed,
-so this shows better compliance with it, not necessarily better factual accuracy. Prompt v4, the
-default since 2026-12-06, then fixed a conflict that v3 often missed when every sample document was
-searched (10 of 10 tries against 4 of 10), with no change elsewhere. All of these are results on
-synthetic documents, scored automatically or, for v4, read by Claude Code. Three steps
+so this shows better compliance with it, not necessarily better factual accuracy. An experimental
+prompt v4 then fixed a conflict that v3 often missed when every sample document was searched, but
+left out a contract condition in another case, so v3 stays the default. All of these are results
+on synthetic documents, scored automatically or, for v4, read by Claude Code. Three steps
 remain before the results can be trusted beyond them:
 
 1. confirming the first-pass human review, and extending it to the other runs;

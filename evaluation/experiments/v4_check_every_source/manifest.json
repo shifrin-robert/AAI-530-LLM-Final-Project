@@ -30,6 +30,6 @@
       "20261206T155555Z_openai_gpt-6-luna_v4_md02-v4": {"cases": 1, "repeats": 10, "cost_usd": 0.00141}
     }
   },
-  "md02_check": {"question": "MD-02, the benchmark's two Larkspur documents", "criteria": "README.md, written before the tries", "says_written_notice": {"v3": "10 of 10", "v4": "2 of 10"}, "verdict": "reproducible completeness regression"},
+  "md02_check": {"question": "MD-02, the benchmark's two Larkspur documents", "criteria": "README.md, written before the tries", "says_written_notice": {"v3": "10 of 10", "v4": "2 of 10"}, "verdict": "reproducible completeness regression", "decision": "v4 not adopted; v3 stays the default and v4 stays selectable as an experimental prompt (Robert Shifrin, 2026-12-06)"},
   "total_cost_usd": 0.046
 }

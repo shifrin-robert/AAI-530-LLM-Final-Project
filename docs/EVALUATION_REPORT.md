@@ -10,7 +10,7 @@ pre-run cost estimates and the expected cost of proposed runs, are labelled as s
 | A. Automated tests (`pytest`) | The code does what it claims: parsing, chunking, retrieval, prompts, citation checks, providers, UI, scoring | **Run: 368 passed**, locally and in CI on Ubuntu and Windows |
 | B. Retrieval benchmark | How well each search method puts the right page in front of the model | **Run** (offline, deterministic) |
 | C. End-to-end offline baseline | The full pipeline on 40 labelled cases with the extractive (non-LLM) provider | **Run** (offline, deterministic) |
-| D. Live LLM evaluation | GPT-6 Luna on the 40 cases: prompt v1 against v2 and v2 three more times (2026-11-14); prompt v3 three times (2026-11-15), the default until 2026-12-06. Prompt v4, the default since, against v3 in a separate experiment (2026-12-06) | **Run**, scored automatically (Sections 5 and 7.3). The v4 experiment's answers were also read by Claude Code (Section 7.9) |
+| D. Live LLM evaluation | GPT-6 Luna on the 40 cases: prompt v1 against v2 and v2 three more times (2026-11-14); prompt v3 three times (2026-11-15), now the default. Prompt v4 against v3 in a separate experiment (2026-12-06); v4 was not adopted | **Run**, scored automatically (Sections 5 and 7.3). The v4 experiment's answers were also read by Claude Code (Section 7.9) |
 | E. Scoring audit | The same saved answers re-scored with revised conflict and injection rules | **Run**. The revised rules are a proposal, not adopted (Section 6) |
 | F. Human review | Correctness and citation support judged by people | **First pass recorded, not yet independently confirmed** (Section 8). It covers the 40 prompt v2 answers of 2026-11-14. Angelique has confirmed that she made it and how, and that she made it on December 1, 2026, with assistance from ChatGPT (Section 8.6); the worksheet is still blank, and no other run has been reviewed |
 | G. Other models | A benchmark against other models | **Not run**. Needs a spending authorization (Section 10) |
@@ -26,9 +26,9 @@ pre-run cost estimates and the expected cost of proposed runs, are labelled as s
 | Human-reviewed | Judged by a person. **Only Section 8 contains human judgments**: a first pass of the prompt v2 answers, not yet independently confirmed |
 | Unverified | A hypothesis or expectation that no run has tested. It is marked as such where it appears |
 
-**Current configuration.** The default question-answering prompt is v4, adopted on 2026-12-06
-after the experiment in Section 7.9. v3 was the default from 2026-11-15 (Section 7.6). v1 to v3
-remain available for comparison.
+**Current configuration.** The default question-answering prompt is v3, adopted on 2026-11-15
+after the evaluations in Section 7 (Section 7.6). v1 and v2 remain available for comparison. v4,
+tested on 2026-12-06, is selectable as an experimental prompt but was not adopted (Section 7.9).
 
 **Limits of every result here.** These are automatic scores on synthetic test documents written for
 this project:
@@ -652,7 +652,7 @@ including prompt v3's three runs.*
 * **Status: proposed.** The original scorer remains the scorer of record. No historical result was
   relabelled, and no result file was changed.
 
-## 7. Remaining failures and prompts v3 and v4
+## 7. Remaining failures, prompt v3 (the default) and the v4 experiment
 
 ### 7.1 CF-02: an earlier dated figure is left out
 
@@ -708,11 +708,11 @@ and nothing else changed. A test checks this:
 estimator. That is about 5% of a v2 question's average 2,303 input tokens, or about $0.0004 per
 40-case run at the uncached input price.
 
-**Status: the default from 2026-11-15 to 2026-12-06** (Sections 7.6 and 7.9). It was evaluated on
-the benchmark (Section 7.3) and on the generalization set (Section 7.5).
+**Status: the default since 2026-11-15** (Section 7.6). It was evaluated on the benchmark
+(Section 7.3) and on the generalization set (Section 7.5).
 
-* **Where it is available:** the app's prompt selector lists v4, v3, v2 and v1, and
-  `DOCINTEL_QA_PROMPT_VERSION` and the runner's `--prompt-version` accept all four.
+* **Where it is available:** the app's prompt selector lists v4 (experimental, Section 7.9), v3,
+  v2 and v1, and `DOCINTEL_QA_PROMPT_VERSION` and the runner's `--prompt-version` accept all four.
 * **Side effects:** the ones anticipated before the run were longer answers, changed statuses for
   dated values, and superseded values being repeated. Their measured size is in Sections 7.3 and
   7.5.
@@ -867,7 +867,8 @@ team's explicit approval; this report does not make it.
 * the generalization set met all its criteria (Section 7.5);
 * the team approved the switch, treating CF-01 as an unresolved discrepancy (Section 7.4).
 
-v3 became the default (Section 7.6). Prompt v4 replaced it on 2026-12-06 (Section 7.9).
+v3 is now the default (Section 7.6). Prompt v4, tested on 2026-12-06, was not adopted
+(Section 7.9).
 
 ### 7.4 CF-01: is "context difference" a defensible label?
 
@@ -1099,10 +1100,7 @@ GEN-01 and GEN-02, regressed none.
 caching pattern (about 60% of input cached in the first run, 100% afterwards), so their recorded
 costs compare directly. v3 cost 11% more, because its answers are slightly longer.
 
-### 7.6 Decision: prompt v3 becomes the default (2026-11-15)
-
-This records the decision of 2026-11-15. v3 stayed the default until 2026-12-06, when prompt v4
-replaced it (Section 7.9).
+### 7.6 Decision: prompt v3 is the default (2026-11-15)
 
 **Basis.**
 
@@ -1118,9 +1116,9 @@ model's classification.
 
 **What changed.**
 
-* **The default:** v3 became the default in the configuration (`Settings.qa_prompt_version` and
-  `.env.example`), in the app's prompt selector (which then listed v3, v2, v1) and in the
-  evaluation runner (`--prompt-version` defaulted to v3).
+* **The default:** v3 is now the default in the configuration (`Settings.qa_prompt_version` and
+  `.env.example`), in the app's prompt selector (which lists v3, v2 and v1, and since 2026-12-06
+  the experimental v4) and in the evaluation runner (`--prompt-version` defaults to v3).
 * **Older prompts:** v1 and v2 remain available in the app and the runner, so earlier runs can be
   reproduced and compared.
 * **Local overrides:** an explicit `DOCINTEL_QA_PROMPT_VERSION` setting still overrides the
@@ -1166,9 +1164,7 @@ check against their own PDFs. The evidence on fit, with its limits:
   * a whole-document summary takes 11.9 s, an extraction 19.1 s and a comparison 7.7 s, at the
     median;
   * a full session of four questions, one summary, one extraction and one comparison costs about
-    $0.003;
-  * prompt v4, the default since 2026-12-06, costs 5% to 8% more per run than v3 and was up to
-    0.9 s slower per question (Section 7.9).
+    $0.003.
 
   Fast and cheap enough for interactive use; extraction is the slowest step.
 * **Usefulness:** the first-pass human assessment rates the 40 prompt v2 answers 4.70 of 5 on
@@ -1190,12 +1186,11 @@ check against their own PDFs. The evidence on fit, with its limits:
     other four answered "November 17, 2026" alone, with status `answered`. In every try, the
     finance memo's December 1 passage was among those sent to the model.
   * **Prompt v4, later the same day:** both dates in 10 of 10 tries with all seven documents in
-    scope, against 4 of 10 for v3 in a rerun, and in 4 of 4 with the two catalog documents
-    (Section 7.9).
+    scope, against 4 of 10 for v3 in a rerun, and in 4 of 4 with the two catalog documents. It
+    was not adopted, because it left out a contract condition in another case (Section 7.9).
 
-  The benchmark doesn't measure this wider scope, and v4's result covers one question. To check
-  whether documents disagree, limiting the search to the documents concerned remains the safer
-  choice.
+  The benchmark doesn't measure this wider scope. To check whether documents disagree, limit the
+  search to the documents concerned.
 * **Not shown:**
   * fit for real, long or scanned documents (the test PDFs are short and synthetic, and there is
     no OCR);
@@ -1204,7 +1199,7 @@ check against their own PDFs. The evidence on fit, with its limits:
 
   Measured cost and speed say nothing about whether users read the evidence.
 
-### 7.9 Prompt v4: checking every source (2026-12-06)
+### 7.9 Prompt v4: checking every source (2026-12-06, not adopted)
 
 **Why.** With all seven sample documents in scope, v3 often gave only one of CF-01's two go-live
 dates (Section 7.8). This experiment asked why, and whether a small prompt change fixes it without
@@ -1262,7 +1257,7 @@ with a fresh session for each try:
   * **Why the runner passed it:** every answer gave the correct 90 days, and the automatic check
     requires only "90".
   * **Verdict:** by a rule written before these tries, this is a reproducible regression, not an
-    isolated variation, so pull request #17 was not merged.
+    isolated variation.
 * **Cost:** 5% to 8% more per run, and the same in the narrowed tries. On the go-live question
   with seven documents, v4 reports both dates, so its answers are longer and cost about 47% more
   each ($0.00026 against $0.00018).
@@ -1288,15 +1283,16 @@ with a fresh session for each try:
   * Labels are not scored, and the app presents them as the model's classification.
 * The answers were read by Claude Code, not by a person.
 
-**Status.** Not merged. The MD-02 regression met the rule set before the tries, so v3 remains the
-default until Robert Shifrin decides what to do with pull request #17.
+**Decision (2026-12-06).** v4 was not adopted. Robert Shifrin decided to keep v3 as the default,
+because the MD-02 result is a material completeness regression for contract analysis. The
+experiment shows a gain on one question and a loss on another, so it does not establish that
+either prompt is better overall.
 
-**What pull request #17 would change.** v4 becomes the default from 2026-12-06 in the configuration
-(`Settings.qa_prompt_version` and `.env.example`), the app's prompt selector (which lists v4, v3,
-v2, v1) and the evaluation runner (`--prompt-version` defaults to v4). v1 to v3 remain available,
-the evaluated instructions of every version are unchanged, and no saved result file changed. An
-explicit `DOCINTEL_QA_PROMPT_VERSION` still overrides the default: a local `.env` that says `v3`
-keeps v3 until it is changed to `v4` or the line is deleted.
+* **Where v4 remains:** it is an explicitly selectable experimental prompt in the app's prompt
+  selector (which lists v4, v3, v2, v1, with v3 preselected), in `DOCINTEL_QA_PROMPT_VERSION` and
+  in the runner's `--prompt-version`.
+* **What did not change:** the default (v3) everywhere, the evaluated instructions of every
+  version, and every saved result file.
 
 ## 8. Human review and qualitative evaluation
 
@@ -1558,5 +1554,5 @@ python -m evaluation.evaluation_runner --provider mock --prompt-version v2 --out
 
 The last command reproduces the committed offline baseline case for case, so pass the prompt
 version recorded in a run when reproducing it. The baseline doesn't read prompts, so with the
-default v4 its answers and scores are the same; only the estimated input tokens differ, because
-the v4 prompt is longer.
+default v3 its answers and scores are the same; only the estimated input tokens differ, because
+the v3 prompt is longer.

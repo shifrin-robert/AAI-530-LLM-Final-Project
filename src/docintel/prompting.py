@@ -159,8 +159,8 @@ def format_document_list(passages: Sequence[SourcePassage]) -> str:
     )
 
 
-# v4 is the default (config.Settings); v1 to v3 stay available to reproduce and compare earlier
-# evaluation runs.
+# v3 is the default (config.Settings); v1 and v2 stay available to reproduce and compare earlier
+# evaluation runs. v4 is experimental: tested on 2026-12-06 and not adopted.
 QA_PROMPTS = {
     "v1": "grounded_qa_v1",
     "v2": "grounded_qa_v2",
