@@ -3,8 +3,10 @@
 No recording exists yet; the team records it. Timing target: **introduction 4:55** (limit 5:00),
 **live demonstration 7:00** (minimum 5:00), **results and conclusion 2:00**, total about 14 minutes.
 The introduction covers the limitations, as the assignment asks.
-Speaker assignments follow the proposed responsibilities and can be swapped. Angelique Membrido is
-the team member the brief calls Marie.
+Speaking assignments are not decided yet. The speakers below are a proposal that gives each member
+a similar share: about 4:45 for Angelique, 4:25 for Josue and 4:35 for Robert, plus the shared
+title. The team decides before recording. Angelique Membrido is the team member the brief calls
+Marie.
 
 The live evaluation was run on 2026-11-14, so the results slide uses its measured numbers from
 `docs/EVALUATION_REPORT.md`. Never present estimates as results.
@@ -15,19 +17,19 @@ before recording, present its results as confirmed.
 
 ## Running order
 
-| # | Segment | Speaker | Time |
+| # | Segment | Speaker (proposed) | Time |
 |---|---|---|---|
-| 1 | Title | Robert | 0:10 |
+| 1 | Title | Each member says their name | 0:10 |
 | 2 | The problem | Robert | 0:35 |
 | 3 | Users and what DocIntel does | Robert | 0:25 |
 | 4 | Architecture | Robert | 0:35 |
-| 5 | API and model selection | Robert | 0:40 |
+| 5 | API and model selection | Josue | 0:40 |
 | 6 | Prompt engineering | Josue | 0:40 |
 | 7 | Grounding and citation checks | Josue | 0:25 |
 | 8 | Evaluation design | Angelique | 0:30 |
 | 9 | Responsible use | Angelique | 0:25 |
 | 10 | Limitations | Angelique | 0:30 |
-| 11 | Live demonstration (see `DEMO_WALKTHROUGH.md`) | Robert drives; Josue and Angelique narrate their parts | 7:00 |
+| 11 | Live demonstration (see `DEMO_WALKTHROUGH.md`) | Robert 0:00-2:30, Josue 2:30-4:40, Angelique 4:40-7:00 | 7:00 |
 | 12 | Results | Angelique | 1:00 |
 | 13 | AI-assisted development | Josue | 0:30 |
 | 14 | Future work and close | Robert | 0:30 |
@@ -114,7 +116,10 @@ synthetic datasets (v3's gain rests on three similar cases); synonyms; no OCR; h
 prototype security.
 
 ### Slide 11: Live demonstration (7:00)
-Follow `docs/DEMO_WALKTHROUGH.md`.
+Follow `docs/DEMO_WALKTHROUGH.md`. Proposed narration: Robert from 0:00 to 2:30 (the app, the sample
+documents, the scanned PDF, the first question and its page); Josue from 2:30 to 4:40 (information
+that isn't there, the planted instructions, the go-live dates); Angelique from 4:40 to 7:00
+(Summarize, Extract, Compare and the Evaluation tab). One person can operate the app throughout.
 
 ### Slide 12: Results (1:00)
 **On slide (measured, automatic scoring):**

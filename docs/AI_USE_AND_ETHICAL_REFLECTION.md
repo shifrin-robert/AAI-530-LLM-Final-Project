@@ -4,29 +4,34 @@ AAI-530 places this project at **Level 4 of the AI Assessment Scale (AIAS)**: AI
 intentional, extensive and documented. This document records which AI tools did what, how their work
 was checked, and the ethical risks of the application itself.
 
-Statements marked **[TEAM TO CONFIRM]** describe human activity that the AI assistant cannot attest
-to. The team should edit them to match what actually happened before submission.
+Statements about human activity, which the AI assistant cannot attest to, come from the team
+members themselves. Each is quoted in their own words, with its source and date.
 
 ## 1. AI tools used and their roles
 
 | Tool | Role in this project | Evidence |
 |---|---|---|
-| **ChatGPT** (OpenAI) | Planning, architectural specification, prompt development, technical review and quality assurance. The master development brief given to Claude Code was prepared with ChatGPT. **[TEAM TO CONFIRM: list the specific ChatGPT sessions/outputs used for the brief and what was adopted.]** Angelique Membrido (Marie) described her own use in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139) (2026-12-06): "AI tools: ChatGPT; I used the December 1 ChatGPT session for evaluation analysis, cross-checking numerical results, and drafting updates to Sections 5 and 8." Her web edits of 2026-12-05 changed Sections 5.12 and 8 of `docs/EVALUATION_REPORT.md`. Josue Sandoval, on this row, in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7463045995) (2026-12-06): "not applicable to me. I didn't use ChatGPT." | The brief itself; Angelique's and Josue's comments on issue #13 |
+| **ChatGPT** (OpenAI) | Planning, architectural specification, prompt development, technical review and quality assurance. The master development brief given to Claude Code was prepared with ChatGPT by Robert Shifrin, who describes his use below the table. The dates of his sessions and the passages adopted from them can't be verified, so they aren't listed. Angelique Membrido (Marie) described her own use in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139) (2026-12-06): "AI tools: ChatGPT; I used the December 1 ChatGPT session for evaluation analysis, cross-checking numerical results, and drafting updates to Sections 5 and 8." Her web edits of 2026-12-05 changed Sections 5.12 and 8 of `docs/EVALUATION_REPORT.md`. Josue Sandoval, on this row, in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7463045995) (2026-12-06): "not applicable to me. I didn't use ChatGPT." | The brief itself; Robert's statement of 2026-12-06; Angelique's and Josue's comments on issue #13 |
 | **Claude Code** (Anthropic; model Claude Opus 5.5) | Implementation: researched provider documentation, selected the architecture, wrote all application code, prompts, synthetic fixtures, labelled test cases, automated tests, evaluation tooling and documentation; ran the tests, benchmarks and offline evaluation; reviewed the UI in a browser and captured the screenshots | This repository; the development session (2026-11-13) |
 | Web fetch of official provider pages (by Claude Code) | Verified model lists, prices, structured-output features, rate limits and data policies | URLs cited in `docs/API_SELECTION_REPORT.md` |
 | Browser automation (built-in browser pane, Playwright) | Visual review of the running app; authentic screenshots in `assets/screenshots/` | Screenshots |
-| GitHub operations by Claude Code, at Robert Shifrin's direction (2026-12-05 and 2026-12-06) | From Robert's account, with his authorization: opened pull requests #7 to #20 and issue #13; wrote and posted review requests, replies and a status update on issue #13, including the reply to Josue's review of #8, whose text Robert approved first; edited the title and description of #17 to report the MD-02 result and his decision to keep v3 as the default; edited the issue #13 checklist on 2026-12-06 to record Angelique's and Josue's answers and Josue's approvals of #8 and #12; merged #7 to #12 and #14 to #20 after checking each one's head commit, CI and reviews, #14 to #20 without a teammate review, as he authorized; ran a capped live smoke test and a browser walkthrough of the final app with the project's key (about $0.02) | The pull requests, their comments, edit histories and merge commits; issue #13 and its edit history; `docs/TEAM_CONTRIBUTIONS.md`, GitHub record |
+| GitHub operations by Claude Code, at Robert Shifrin's direction (2026-12-05 and 2026-12-06) | From Robert's account, with his authorization: opened pull requests #7 to #21 and issue #13; wrote and posted review requests, replies and a status update on issue #13, including the reply to Josue's review of #8, whose text Robert approved first; edited the title and description of #17 to report the MD-02 result and his decision to keep v3 as the default; edited the issue #13 checklist on 2026-12-06 to record the three members' answers and Josue's approvals of #8 and #12; merged #7 to #12 and #14 to #21 after checking each one's head commit, CI and reviews, #14 to #21 without a teammate review, as he authorized; ran a capped live smoke test and a browser walkthrough of the final app with the project's key (about $0.02) | The pull requests, their comments, edit histories and merge commits; issue #13 and its edit history; `docs/TEAM_CONTRIBUTIONS.md`, GitHub record |
 | Prompt v4 experiment by Claude Code, at Robert Shifrin's request (2026-12-06) | Diagnosed why prompt v3 missed a go-live disagreement with all seven sample documents in scope; wrote prompt v4; compared it with v3 in capped live runs with the project's key ($0.046); read every answer against criteria written before the runs; repeated MD-02 before merging, which showed a completeness regression; ran a live smoke test of the app (about $0.001); opened pull request #17. Robert Shifrin then decided to keep v3 as the default and v4 as a selectable experimental prompt. No person has reviewed the answers | `evaluation/experiments/v4_check_every_source/`; evaluation report, Section 7.9 |
 
-No other AI tools were used by Claude Code. Other AI tools used by team members:
+No other AI tools were used by Claude Code. The AI tools each team member used:
 * **Angelique Membrido:** her answer on issue #13 names only ChatGPT (quoted in the ChatGPT row
   above).
 * **Josue Sandoval**, in a
   [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7463045995)
   (2026-12-06): "Claude Code (Claude Opus 5.5) only, the same tool already listed. I used no other
   AI tools."
-* **Robert Shifrin:** **[TEAM TO CONFIRM: any other tools you used, e.g. for slides or
-  proofreading; "none" is a valid answer.]**
+* **Robert Shifrin**, in a statement he confirmed on 2026-12-06
+  ([pull request #21](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/pull/21)): "I used
+  ChatGPT and Claude Code. ChatGPT helped me establish the initial project foundation and
+  development brief, analyze implementation decisions, interpret evaluation results, investigate
+  prompt-engineering trade-offs, and prioritize improvements. Claude Code assisted with coding,
+  debugging, testing, evaluation experiments, documentation, and GitHub operations under my
+  direction and authorization."
 
 ## 2. How AI-generated work was checked
 
@@ -63,7 +68,16 @@ not record reviews that did not happen.
   also reviewed pull requests #2 and #6 to #12, using Claude Code to run the checks and draft the
   review text, and decided each outcome; his review of #8 led to the reference check being
   corrected."
-* **Robert Shifrin:** **[TEAM TO CONFIRM: one sentence on what you personally reviewed.]**
+* **Robert Shifrin**, in a statement he confirmed on 2026-12-06
+  ([pull request #21](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/pull/21)): "I
+  reviewed the 50 reference answers against the source PDFs, evaluated scoring limitations, reviewed
+  testing results, and directed corrections to the application and documentation. I also coordinated
+  AI-assisted implementation and integration, evaluated reported results, and made decisions about
+  which changes to adopt." The implementation, testing, documentation and GitHub operations he
+  directed were done with Claude Code (Section 1).
+
+These statements cover what each person names. Together they are not an independent human check of
+all the AI-generated code or results; most of the checks in the table above are automated.
 
 What the repository showed on 2026-12-05 is evidence of review, not the members' own statements:
 * **Josue Sandoval:**
@@ -116,13 +130,16 @@ judgements for human reviewers.
 
 ## 6. Reflection
 
-**[TEAM TO COMPLETE]** Suggested prompts for a short team reflection (a paragraph each):
+Suggested questions for a short team reflection:
 
 1. Where did AI assistance save the most time, and where did it need the most correction?
 2. Which AI-generated artifact did you trust least, and how did you check it?
 3. What did the offline baseline's failures (near-miss answers with valid citations, quoting an
    injected instruction) teach you about "grounded" systems?
 4. Would you deploy this for real documents? What would have to change first?
+
+Each team member wrote one paragraph, in their own words. No paragraph names question 1 or
+question 3.
 
 **Angelique Membrido (Marie)**, in a [comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7460174139) (2026-12-06). Her comment
 doesn't say which of the questions above it answers.
@@ -132,4 +149,24 @@ doesn't say which of the questions above it answers.
 > for identifying discrepancies, but human oversight remains important, particularly when
 > interpreting ambiguous questions, conflicting information, and temporal relationships.
 
-**[TEAM TO COMPLETE: Josue Sandoval's and Robert Shifrin's paragraphs.]**
+**Josue Sandoval**, answering question 2, in a
+[comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7463467130)
+(2026-12-06):
+
+> The artifact I trusted least was the set of 50 labelled test cases that Claude Code wrote,
+> especially their reference answers and scoring rules. They looked reliable because an automated
+> test confirmed that every required fact appeared on its expected PDF page, but that test didn't
+> check whether the scoring was fair. Robert checked each case against the source PDFs; I compared
+> his notes with the review guide's six criteria and tested sample answers against the scorer, with
+> Claude Code's help. A follow-up check of 66 examples confirmed the scoring problems, and all 50
+> cases failed at least one criterion, so all were marked "no" even though their facts were
+> verified. As a result, v3's gains on CF-02, GEN-01 and GEN-02 are now described as partly
+> reflecting closer compliance with the scoring criterion, not necessarily greater accuracy.
+
+**Robert Shifrin**, answering question 4, in a statement he confirmed on 2026-12-06
+([pull request #21](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/pull/21)):
+
+> The most important lesson was that an AI-generated answer can appear reliable because it includes
+> valid citations while still missing important information. The conflict-detection and
+> evaluation-scoring problems showed why human review and controlled testing are necessary before
+> trusting the system with consequential documents.

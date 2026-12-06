@@ -316,9 +316,9 @@ or screen-reader test was performed.
 ## 24. AI-assisted development
 
 ChatGPT supported planning, specification and review; Claude Code implemented and tested the system
-and wrote the documentation. How the work was verified and what the team must still confirm:
-`docs/AI_USE_AND_ETHICAL_REFLECTION.md`. Proposed responsibilities and a fill-in contribution record:
-`docs/TEAM_CONTRIBUTIONS.md`.
+and wrote the documentation. How the work was verified, with each member's own statements:
+`docs/AI_USE_AND_ETHICAL_REFLECTION.md`. Each member's contributions, from GitHub and their own
+statements: `docs/TEAM_CONTRIBUTIONS.md`.
 
 ## 25. Known limitations
 

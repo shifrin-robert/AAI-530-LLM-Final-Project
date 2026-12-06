@@ -360,12 +360,13 @@ direction. Details and the team's verification record:
 
 ## Team
 
-These are the proposed responsibilities; the verified record is in
+The three members are equally recognized contributors. These are their proposed responsibilities,
+listed alphabetically by surname; the verified record is in
 [docs/TEAM_CONTRIBUTIONS.md](docs/TEAM_CONTRIBUTIONS.md).
 
-* **Robert Shifrin:** architecture, integration and repository coordination.
-* **Josue Sandoval:** prompt engineering and testing.
 * **Angelique Membrido, also known as Marie:** evaluation, testing, safety and limitations.
+* **Josue Sandoval:** prompt engineering and testing.
+* **Robert Shifrin:** architecture, integration and repository coordination.
 
 ## Future improvements
 

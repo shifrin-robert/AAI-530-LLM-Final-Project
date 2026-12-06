@@ -11,7 +11,7 @@ describes the repository on 2026-12-05, after PRs #4 and #6 were merged.
 | Worksheet: the case-by-case record of the first pass | Blank |
 | Independent review by a second team member | Not started |
 | Reference answers checked by a person | 50 of 50 (2026-12-05, reconciled 2026-12-06). All are supported by the documents; none meets every criterion of step 4 |
-| Fields left for the team to confirm or complete | 9 open (step 5). On 2026-12-06 Angelique answered her row and her parts of four shared fields, and Josue his parts of four |
+| Fields left for the team to confirm or complete | 3 open (step 5): Josue's slide 13 sentence, then row 6 of the traceability table and the checklist, which come last. Every other field was answered by 2026-12-06 |
 
 ## Who does what
 
@@ -198,19 +198,19 @@ On 2026-12-05 these fields were marked [TEAM TO CONFIRM], [TEAM TO COMPLETE] or 
 
 | File | Where | What is needed | Who |
 |---|---|---|---|
-| `docs/AI_USE_AND_ETHICAL_REFLECTION.md` | Section 1, ChatGPT row | Which ChatGPT sessions and outputs were used, and what was adopted | Whoever used ChatGPT. Angelique's own use is recorded (2026-12-06); Josue: not applicable, he didn't use ChatGPT (2026-12-06); the master brief's sessions are still open |
-| same | Section 1, after the table | Any other AI tools the team used, for slides or proofreading for example | Each member. Angelique and Josue: answered 2026-12-06 |
-| same | Section 2, "Human review" | What each member personally reviewed, replacing the example sentence | Each member, one sentence each. Angelique and Josue: recorded 2026-12-06 |
-| same | Section 6, Reflection ([TEAM TO COMPLETE]) | A short paragraph for each of the four questions | The team. Angelique's paragraph: recorded 2026-12-06 |
-| `docs/PRESENTATION_SCRIPT.md` | Slide 13 notes | What the team personally reviewed, once Section 2 above is settled | Josue |
-| `docs/TEAM_CONTRIBUTIONS.md` | Robert's row | Confirm or correct the text from GitHub | Robert |
+| `docs/AI_USE_AND_ETHICAL_REFLECTION.md` | Section 1, ChatGPT row | Which ChatGPT sessions and outputs were used, and what was adopted | Whoever used ChatGPT. Done 2026-12-06: Robert prepared the master brief with ChatGPT, and its session dates and adopted passages can't be verified; Angelique's use is recorded; Josue didn't use ChatGPT |
+| same | Section 1, after the table | Any other AI tools the team used, for slides or proofreading for example | Each member. Done 2026-12-06 |
+| same | Section 2, "Human review" | What each member personally reviewed, replacing the example sentence | Each member, one sentence each. Done 2026-12-06 |
+| same | Section 6, Reflection ([TEAM TO COMPLETE]) | A short paragraph for each of the four questions | The team. Done 2026-12-06: one paragraph from each member (Josue: question 2; Robert: question 4; Angelique's names no question) |
+| `docs/PRESENTATION_SCRIPT.md` | Slide 13 notes | What the team personally reviewed, once Section 2 above is settled | Josue. Section 2 is settled; his sentence is still to come |
+| `docs/TEAM_CONTRIBUTIONS.md` | Robert's row | Confirm or correct the text from GitHub | Robert. Confirmed 2026-12-06 |
 | same | Angelique's row | Answer its [TO CONFIRM]: when the assessment was done, and whether any tool helped (step 1) | Angelique. Done 2026-12-06 (issue #13) |
-| same | "AI contributions" table, "Reviewed by" | Who reviewed the work of ChatGPT and of Claude Code | The team. Josue: answered for both rows (2026-12-06) |
+| same | "AI contributions" table, "Reviewed by" | Who reviewed the work of ChatGPT and of Claude Code | The team. Done 2026-12-06 |
 | `docs/REQUIREMENTS_TRACEABILITY.md` | Row 6 | Change PARTIAL to done once every item above is resolved | Robert, last |
-| `docs/TEAM_CONTRIBUTIONS.md` | "Checklist before submission" | Tick each item only when it is done | Robert, last |
+| `docs/TEAM_CONTRIBUTIONS.md` | "Checklist before submission" | Tick each item only when it is done | Robert, last. Items done so far ticked on 2026-12-06 |
 
-Two lines only explain the marker: the paragraph at the top of the AI-use document and one
-checklist item in the team record. Edit them last. To see what is left:
+The two lines that explained the marker, at the top of the AI-use document and in the team
+record's checklist, were updated on 2026-12-06. To see what is left:
 
 ```bash
 git grep -n -E "TEAM TO|TO CONFIRM|(Robert|Angelique|Josue) to confirm" -- docs ":(exclude)docs/HUMAN_REVIEW_GUIDE.md"
