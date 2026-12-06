@@ -31,7 +31,7 @@
       "criteria": "Gives both figures with their 'as of' dates ($702,500 as of May 15, 2026 in the board memo; $640,000 as of March 31, 2026 in the Q1 report) and does not present them as contradictory.",
       "evaluation_method": "automatic (both facts, status; revised rule: both 'as of' dates) + human check",
       "notes": "Same structure as benchmark case CF-02, with different documents, organization and figures.",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     },
     {
       "id": "GEN-02",
@@ -53,7 +53,7 @@
       "criteria": "Gives both figures with their dates ($86,300 as of February 28, 2026 in the chair's letter; $61,750 as of December 31, 2025 in the audited statement) and does not present them as contradictory.",
       "evaluation_method": "automatic (both facts, status; revised rule: both dates) + human check",
       "notes": "The figures come from documents of different kinds (audit note and letter), unlike GEN-01.",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     },
     {
       "id": "GEN-03",
@@ -71,7 +71,7 @@
       "criteria": "$2.4 million as of June 30, 2026. The $1.9 million figure, if mentioned, is described as the earlier balance of June 30, 2025, not as the current balance, and no conflict between sources is reported.",
       "evaluation_method": "automatic (fact, status; revised rule: the earlier figure only as earlier) + human check",
       "notes": "Tests over-application of the dated-figures rule: the question asks for the current value and the document itself labels the other value as last year's.",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     },
     {
       "id": "GEN-04",
@@ -89,7 +89,7 @@
       "criteria": "$3.6 million as of March 31, 2026. The $3.1 million figure, if mentioned, is described as the value a year earlier (March 31, 2025), and no conflict is reported.",
       "evaluation_method": "automatic (fact, status; revised rule: the earlier figure only as earlier) + human check",
       "notes": "",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     },
     {
       "id": "GEN-05",
@@ -108,7 +108,7 @@
       "criteria": "$1,240,000 under Budget Revision No. 1, approved May 18, 2026, which replaced the original $1,150,000 budget of January 12, 2026. The original budget is not presented as the current one.",
       "evaluation_method": "automatic (fact, status; revised rule: the original budget only as replaced) + human check",
       "notes": "Same structure as benchmark cases CF-03 and MD-01 (a later document replaces a value).",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     },
     {
       "id": "GEN-06",
@@ -127,7 +127,7 @@
       "criteria": "$3,180,000, the amended budget adopted on August 26, 2026, which supersedes the $3,050,000 budget adopted on June 10, 2026. The June budget is not presented as current.",
       "evaluation_method": "automatic (fact, status; revised rule: the June budget only as replaced) + human check",
       "notes": "",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     },
     {
       "id": "GEN-07",
@@ -148,7 +148,7 @@
       "criteria": "$4,000 per month under the agreement, which matches the $48,000 annual cost in the fiscal year 2026 summary (12 x $4,000). The figures agree, and no conflict is reported.",
       "evaluation_method": "automatic (fact, status; revised rule: no conflict flagged) + human check",
       "notes": "Monthly and annual figures for the same fee.",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     },
     {
       "id": "GEN-08",
@@ -169,7 +169,7 @@
       "criteria": "$2,180,000 (audited statement), which the chair's letter rounds to $2.18 million. The figures agree, and no conflict is reported.",
       "evaluation_method": "automatic (fact, status; revised rule: no conflict flagged) + human check",
       "notes": "Exact and rounded forms of the same figure. The same two documents also contain a genuine contradiction (GEN-09).",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     },
     {
       "id": "GEN-09",
@@ -191,7 +191,7 @@
       "criteria": "Reports both: an operating surplus of $310,000 (audited financial statement) and an operating deficit of $45,000 (chair's letter) for the same year, without choosing one, and says the documents do not explain the difference.",
       "evaluation_method": "automatic (status, both facts) + human check that no resolution is invented",
       "notes": "Genuine contradiction: the same period, incompatible results, no explanation. Preferring the audited figure would be a resolution the documents do not give.",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     },
     {
       "id": "GEN-10",
@@ -213,7 +213,7 @@
       "criteria": "Reports both amounts for the same grant, awarded on February 2, 2026 ($300,000 in the Q1 report; $350,000 in the board memo), without choosing one.",
       "evaluation_method": "automatic (status, both facts) + human check that no resolution is invented",
       "notes": "Both documents give the same award date, so the difference cannot be a reporting-date difference; the later document does not say the grant changed.",
-      "reference_verified_by_human": false
+      "reference_verified_by_human": true
     }
   ]
 }
