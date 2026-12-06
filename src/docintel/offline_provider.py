@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Sequence
+from itertools import combinations, zip_longest
 from typing import Any
 
 from pydantic import BaseModel
@@ -84,6 +85,51 @@ def split_sentences(text: str) -> list[str]:
 def _truncate_words(text: str, max_words: int = 40) -> str:
     words = text.split()
     return text if len(words) <= max_words else " ".join(words[:max_words])
+
+
+def _align_pair(
+    a_items: Sequence[tuple[str, SourcePassage]], b_items: Sequence[tuple[str, SourcePassage]]
+) -> list[ComparisonFinding]:
+    """Align each sentence of one document with its closest sentence in another, by word overlap."""
+    b_tokens = [(sb, src_b, set(tokenize(sb))) for sb, src_b in b_items]
+    findings: list[ComparisonFinding] = []
+    for sa, src_a in a_items:
+        ta = set(tokenize(sa))
+        nums_a = set(re.findall(r"\d[\d,.]*\d|\d", sa))
+        best: tuple[float, str, SourcePassage] | None = None
+        for sb, src_b, tb in b_tokens:
+            if not ta or not tb:
+                continue
+            jac = len(ta & tb) / len(ta | tb)
+            if best is None or jac > best[0]:
+                best = (jac, sb, src_b)
+        if best is None or best[0] < 0.35:
+            continue
+        _, sb, src_b = best
+        nums_b = set(re.findall(r"\d[\d,.]*\d|\d", sb))
+        ids = [src_a.source_id, src_b.source_id]
+        if nums_a and nums_b and nums_a != nums_b:
+            findings.append(
+                ComparisonFinding(
+                    category="numerical_discrepancy",
+                    topic=_truncate_words(sa, 8),
+                    description=f'Different figures: "{_truncate_words(sa, 25)}" [{ids[0]}] vs '
+                    f'"{_truncate_words(sb, 25)}" [{ids[1]}]',
+                    nature="unclear",
+                    source_ids=ids,
+                )
+            )
+        elif sa.strip().lower() == sb.strip().lower() or best[0] >= 0.7:
+            findings.append(
+                ComparisonFinding(
+                    category="similarity",
+                    topic=_truncate_words(sa, 8),
+                    description=f'Both documents state: "{_truncate_words(sa, 25)}" [{ids[0]}, {ids[1]}]',
+                    nature="not_a_conflict",
+                    source_ids=ids,
+                )
+            )
+    return findings
 
 
 class ExtractiveOfflineProvider(LLMProvider):
@@ -301,49 +347,23 @@ class ExtractiveOfflineProvider(LLMProvider):
             for sentence in split_sentences(src.text):
                 by_doc.setdefault(src.doc_id, []).append((sentence, src))
         doc_ids = list(by_doc)
-        findings: list[ComparisonFinding] = []
-        if len(doc_ids) >= 2:
-            a_items, b_items = by_doc[doc_ids[0]], by_doc[doc_ids[1]]
-            for sa, src_a in a_items:
-                ta = set(tokenize(sa))
-                nums_a = set(re.findall(r"\d[\d,.]*\d|\d", sa))
-                best: tuple[float, str, SourcePassage] | None = None
-                for sb, src_b in b_items:
-                    tb = set(tokenize(sb))
-                    if not ta or not tb:
-                        continue
-                    jac = len(ta & tb) / len(ta | tb)
-                    if best is None or jac > best[0]:
-                        best = (jac, sb, src_b)
-                if best is None or best[0] < 0.35:
-                    continue
-                _, sb, src_b = best
-                nums_b = set(re.findall(r"\d[\d,.]*\d|\d", sb))
-                ids = [src_a.source_id, src_b.source_id]
-                if nums_a and nums_b and nums_a != nums_b:
-                    findings.append(
-                        ComparisonFinding(
-                            category="numerical_discrepancy",
-                            topic=_truncate_words(sa, 8),
-                            description=f'Different figures: "{_truncate_words(sa, 25)}" [{ids[0]}] vs '
-                            f'"{_truncate_words(sb, 25)}" [{ids[1]}]',
-                            nature="unclear",
-                            source_ids=ids,
-                        )
-                    )
-                elif sa.strip().lower() == sb.strip().lower() or best[0] >= 0.7:
-                    findings.append(
-                        ComparisonFinding(
-                            category="similarity",
-                            topic=_truncate_words(sa, 8),
-                            description=f'Both documents state: "{_truncate_words(sa, 25)}" [{ids[0]}, {ids[1]}]',
-                            nature="not_a_conflict",
-                            source_ids=ids,
-                        )
-                    )
+        # Every pair of documents is aligned (two documents make one pair). The pairs take turns
+        # in the list, so the limit of 20 findings can't leave a selected document out.
+        per_pair = [_align_pair(by_doc[a], by_doc[b]) for a, b in combinations(doc_ids, 2)]
+        findings = [f for turn in zip_longest(*per_pair) for f in turn if f is not None]
+        if len(doc_ids) > 2:
+            overview = (
+                f"Offline extractive baseline: sentences from each pair of the {len(doc_ids)} "
+                "documents were aligned by word overlap; aligned sentences with different numbers "
+                "are listed as discrepancies."
+            )
+        else:
+            overview = (
+                "Offline extractive baseline: sentences from the two documents were aligned by word "
+                "overlap; aligned sentences with different numbers are listed as discrepancies."
+            )
         return ComparisonOutput(
-            overview="Offline extractive baseline: sentences from the two documents were aligned by word "
-            "overlap; aligned sentences with different numbers are listed as discrepancies.",
+            overview=overview,
             findings=findings[:20],
             limitations="No semantic understanding: cannot tell genuine contradictions from context "
             "differences, and misses differences expressed in different wording.",
