@@ -33,6 +33,8 @@ after the evaluations in Section 7 (Section 7.6). v1 and v2 remain available for
 this project:
 
 * none is independently human-verified (Section 8 is a first pass of the prompt v2 answers only);
+* the automatic scoring has known weaknesses: a team member's check of the 50 test cases found none
+  fully fair to the model, mainly because answers are matched by text fragments (Section 8.7);
 * none shows how the system performs on arbitrary documents;
 * a 100% pass rate on a small set of cases means the automatic checks passed on those cases, and
   nothing more.
@@ -69,8 +71,10 @@ Each case has an ID, category, task, documents, question or focus, required fact
 alternatives), forbidden phrases, acceptable statuses, expected evidence pages, criteria, evaluation
 method and notes. **Reference answers are human-verifiable**: they are copied from the fixture text,
 and `tests/test_evaluation_dataset.py` checks automatically that every required fact actually appears
-on the expected evidence page of the real extracted PDFs. The cases were drafted by Claude Code; each
-has `reference_verified_by_human: false` until a team member reviews it.
+on the expected evidence page of the real extracted PDFs. The cases were drafted by Claude Code. A team
+member has checked all 50 reference answers against the PDFs: every expected answer is supported,
+but no case meets every criterion of the review guide, so `reference_verified_by_human` is false for
+each (Section 8.7).
 
 **Paraphrase set** (`evaluation/retrieval_paraphrase_cases.json`): 12 questions worded away from the
 document text ("drinks at the hotel bar" vs "alcoholic beverages"), for retrieval only.
@@ -238,7 +242,8 @@ file's metadata:
 **Test data.** The 40 cases and 8 fixture documents of Section 1 (dataset 1.0.0), unchanged since
 2026-11-13. Every run used the same cases, documents and settings. Only the prompt (v1 or v2) and the
 repeat differ. The reference answers are copied from the fixture text and machine-checked against
-the PDFs, but no team member has verified them yet (`reference_verified_by_human: false`).
+the PDFs. A team member's check found every expected answer supported, and no case meeting every
+criterion of the review guide, mainly because of how answers are scored (Section 8.7).
 
 **Scoring.** Every case was scored automatically by `evaluation/scoring.py` with the definitions in
 Section 2. Section 6 re-scores the same saved answers with revised rules. The two sets of scores are
@@ -979,7 +984,8 @@ was run on them. The set covers:
   benchmark or from the v3 example. A test checks the example values.
 * **A lesson applied:** date markers accept day-first and month-first dates. The CF-02 markers in
   the benchmark are left unchanged.
-* **Not yet reviewed:** the cases are not human-verified.
+* **Reference check:** the expected answers are supported by the documents, but none of the 10 cases
+  meets every criterion of the review guide (Section 8.7).
 
 **Checks done offline before the run** (`tests/test_generalization_set.py`):
 
@@ -1286,7 +1292,7 @@ Four kinds of evaluation evidence are kept apart in this report:
 |---|---|
 | Automated evaluation | Complete for every saved run: the scorer of record and the scoring audit (Sections 5 to 7) |
 | Human-written assessment of model outputs | Sections 8.1 to 8.5, for the 40 prompt v2 answers of 2026-11-14 only |
-| Human verification of reference answers | None. `reference_verified_by_human` is false for all 50 cases, and both relationship-annotation files are marked "not yet reviewed by a team member". The reference-check sheet in `evaluation/human_review/` is ready for it |
+| Human verification of reference answers | Done for all 50 cases by Robert Shifrin (2026-12-05, reconciled 2026-12-06; Section 8.7). Every expected answer is supported by the source pages; no case meets every criterion of the review guide, so `reference_verified_by_human` is false for all 50. Both relationship-annotation files are still marked "not yet reviewed by a team member" |
 | Independent human review (a second reviewer) | None yet. The confirmation sheet in `evaluation/human_review/` is ready for it |
 
 What the repository shows about Sections 8.1 to 8.5:
@@ -1311,6 +1317,39 @@ automatic scores and a verified human evaluation. This report treats it as a fir
 * a second team member confirms the judgments, using the confirmation sheet.
 
 The steps, and who does each, are in `docs/HUMAN_REVIEW_GUIDE.md`.
+
+### 8.7 Reference-answer check
+
+*Robert Shifrin, 2026-12-05. Reconciled with the review guide on 2026-12-06, after Josue Sandoval's
+review of PR #8.*
+* **Entries:** `evaluation/human_review/reference_answer_check.csv`.
+* **Mapping and decisions:** `evaluation/human_review/reference_check_reconciliation.md`.
+
+Robert checked the 50 reference answers (40 benchmark and 10 generalization cases) against the
+source PDFs. Step 4 of `docs/HUMAN_REVIEW_GUIDE.md` says a reference holds only if all six criteria
+hold:
+* it is right and complete;
+* it is fair to the model;
+* its statuses, pages and conflict type are right.
+
+What the check found:
+
+* **All 50 expected answers are supported by the source evidence.** Their figures, dates and names
+  are on the cited pages.
+* **None of the 50 cases meets every criterion of step 4**, so `reference_verified_by_human` is
+  false for all 50. The definition was not changed.
+* **The main failure is scoring fairness, in all 50 cases.** Answers are matched by text fragments.
+  * A wrong figure that contains the right one passes: "$14,500" contains "4,500".
+  * Correct wording can fail: "within 60 minutes" doesn't match "1 hour".
+  * Some cases also accept the wrong statuses (8), leave out source pages (8) or are incomplete
+    (4).
+* **This is not an accuracy rate for the model.** The check judges the test cases and how they are
+  scored, not the model's answers. It does not mean the model answered no case correctly. Sections
+  8.1 to 8.5 judge the answers.
+* **The automatic scores in this report are unchanged.** They remain the results of the original
+  scorer. Read them with these limits: an answer can pass on a fragment match, and a correct
+  answer can fail. Correcting the cases and the scorer is left to a separately versioned revision
+  (Section 10).
 
 ## 9. Threats to validity
 
@@ -1373,7 +1412,8 @@ The steps, and who does each, are in `docs/HUMAN_REVIEW_GUIDE.md`.
    * fill in the worksheet;
    * have a second reviewer check the priority cases, and report agreement between the two
      reviewers;
-   * set `reference_verified_by_human` for the reference answers that were checked.
+   * act on the reference check (Section 8.7): correct the unfair cases and scoring rules in a
+     separately versioned revision, without changing saved runs.
 
    Section 8 already reports agreement with the automatic scores (90%).
 2. **Adopt the revised scoring.** After the team has reviewed it, have the runner record both rule

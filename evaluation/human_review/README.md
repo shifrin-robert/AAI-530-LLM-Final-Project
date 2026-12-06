@@ -8,6 +8,7 @@ The steps to finish the human review, and who does each, are in
 | `20261114T203837Z_openai_gpt-6-luna_v2_live-v2_human_review.csv` (the worksheet) | The first pass, case by case: the 40 answers of the main live run (GPT-6 Luna, prompt v2, 2026-11-14) |
 | `20261114T203837Z_openai_gpt-6-luna_v2_live-v2_confirmation_sheet.csv` | The same cases for a second reviewer, with the first-pass judgments in the last three columns |
 | `reference_answer_check.csv` | The reference answers of all 50 labelled cases, for a person to check |
+| `reference_check_reconciliation.md` | How each reference-check note maps onto the criteria of step 4, with the decisions (2026-12-06) |
 
 **Status.**
 * **Worksheet:** the reviewer columns are still blank. They stay blank until someone has actually
@@ -16,7 +17,10 @@ The steps to finish the human review, and who does each, are in
   Section 8. Angelique Membrido (Marie) added it on 2026-12-05, and confirmed the same day that
   she made it and how. Its date and any tool use aren't recorded, and no second reviewer has
   confirmed it (Section 8.6).
-* **Confirmation sheet and reference check:** not started.
+* **Confirmation sheet:** not started.
+* **Reference check:** done for all 50 cases by Robert Shifrin (2026-12-05, reconciled 2026-12-06).
+  Every expected answer is supported by the documents. None meets every criterion of step 4, so
+  `reference_verified_by_human` is false for all 50 (`docs/EVALUATION_REPORT.md`, Section 8.7).
 
 **Checks.** Each sheet has automatic columns, rebuilt from the repository's files, and columns that
 only a person fills in. The tests require:

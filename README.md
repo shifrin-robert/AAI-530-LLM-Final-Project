@@ -231,13 +231,16 @@ that every automatic check passed on these 10 cases.
 * **Human review:** a first-pass qualitative review of the 40 prompt v2 answers of 2026-11-14 is in
   the evaluation report, Section 8 (added on 2026-12-05). It is not yet independently confirmed:
   * Angelique has confirmed that she made it and how, but not when or whether a tool helped;
-  * the worksheet in `evaluation/human_review/` is still blank;
-  * no reference answer is marked as human-verified.
+  * the worksheet in `evaluation/human_review/` is still blank.
 
   The steps to finish it are in [docs/HUMAN_REVIEW_GUIDE.md](docs/HUMAN_REVIEW_GUIDE.md).
 
   Every other answer is scored automatically only: v1, v3, the replication runs and the
   generalization set.
+* **Reference check:** all 50 expected answers are supported by the source documents, but none of
+  the 50 test cases meets every criterion of the review guide, mainly because answers are scored by
+  text-fragment matching. That judges the test cases, not the model's accuracy (evaluation report,
+  Section 8.7).
 * **Prompts:** v1 and v2 do not differ significantly on 40 cases.
 * **Scoring audit** (`python -m evaluation.scoring_audit`): it found two automatic rules stricter
   than the cases' own criteria, for conflicts and for quoted injections. It re-scores the saved
@@ -308,6 +311,9 @@ assets/screenshots/          Screenshots of the running app (offline demo mode)
   automatically. Only the v2 answers have a human review, and it is a first pass, not yet
   confirmed. Prompt v3's gain on dated figures rests on three
   similar cases (CF-02, GEN-01, GEN-02).
+* The automatic scores are unchanged, but a team member's check found none of the 50 test cases
+  fully fair to the model: text-fragment matching can pass a wrong figure that contains the right
+  one, or fail correct wording (evaluation report, Section 8.7).
 * Lexical retrieval misses pure synonyms; embeddings are the planned next step.
 * No OCR for scanned pages; complex tables may extract imperfectly.
 * The citation support check is a heuristic, and the injection filter cannot catch every attack.

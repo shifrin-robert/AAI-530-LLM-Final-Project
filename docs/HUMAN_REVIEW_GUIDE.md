@@ -5,12 +5,12 @@ describes the repository on 2026-12-05, after PRs #4 and #6 were merged.
 
 ## Where things stand
 
-| Item | Status on 2026-12-05 |
+| Item | Status on 2026-12-06 |
 |---|---|
 | First-pass assessment of the 40 prompt v2 answers (`docs/EVALUATION_REPORT.md`, Section 8) | Added by Angelique on 2026-12-05. She confirmed the same day that she made it, and how (comment on PR #6). Its date and any tool use aren't recorded |
 | Worksheet: the case-by-case record of the first pass | Blank |
 | Independent review by a second team member | Not started |
-| Reference answers checked by a person | 0 of 50 |
+| Reference answers checked by a person | 50 of 50 (2026-12-05, reconciled 2026-12-06). All are supported by the documents; none meets every criterion of step 4 |
 | Fields left for the team to confirm or complete | 10 open (step 5) |
 
 ## Who does what
