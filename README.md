@@ -364,7 +364,7 @@ The three members are equally recognized contributors. These are their proposed 
 listed alphabetically by surname; the verified record is in
 [docs/TEAM_CONTRIBUTIONS.md](docs/TEAM_CONTRIBUTIONS.md).
 
-* **Angelique Membrido, also known as Marie:** evaluation, testing, safety and limitations.
+* **Angelique Membrido:** evaluation, testing, safety and limitations.
 * **Josue Sandoval:** prompt engineering and testing.
 * **Robert Shifrin:** architecture, integration and repository coordination.
 
