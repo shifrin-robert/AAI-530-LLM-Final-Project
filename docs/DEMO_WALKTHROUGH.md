@@ -21,6 +21,9 @@ Two modes:
 
 ## Script
 
+Narration is split three ways, provisionally (see `docs/PRESENTATION_SCRIPT.md`): Robert from 0:00,
+Josue from 2:30 and Angelique from 4:40. One person can operate the app throughout.
+
 | Time | Action | Say | What to look for |
 |---|---|---|---|
 | 0:00 | Show the empty app and sidebar | "This is DocIntel. On the left: model, documents and how data is handled." | Provider/model; data-handling notice |
@@ -41,7 +44,7 @@ Two modes:
 
 | Problem during recording | Response |
 |---|---|
-| API error, rate limit or quota message | Switch the sidebar provider to "Offline demo" and continue; say that offline answers are extractive. Re-record the segment later if needed |
+| API error, rate limit or quota message | Switch the sidebar provider to "Offline demo (no API calls)" and continue; say that offline answers are extractive. Re-record the segment later if needed |
 | A live answer differs from the rehearsal | Narrate what is on screen honestly; use the evidence panel to check it live, which is the point of the tool |
 | App will not start | Run `pip install -e ".[dev]"` again; otherwise present the screenshots in `assets/screenshots/` in the order above |
 | Slow responses | Pre-record the demo segment as a backup video in the same session as the rehearsal |

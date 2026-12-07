@@ -11,7 +11,7 @@ describes the repository on 2026-12-05, after PRs #4 and #6 were merged.
 | Worksheet: the case-by-case record of the first pass | Blank |
 | Independent review by a second team member | Not started |
 | Reference answers checked by a person | 50 of 50 (2026-12-05, reconciled 2026-12-06). All are supported by the documents; none meets every criterion of step 4 |
-| Fields left for the team to confirm or complete | 3 open (step 5): Josue's slide 13 sentence, then row 6 of the traceability table and the checklist, which come last. Every other field was answered by 2026-12-06 |
+| Fields left for the team to confirm or complete | None in step 5: the last, Josue's slide 13 sentence, was answered on 2026-12-06, and row 6 of the traceability table is complete. Two checklist items stay open: the independent review of Section 8, and the speaking assignments, which are provisional |
 
 ## Who does what
 
@@ -202,11 +202,11 @@ On 2026-12-05 these fields were marked [TEAM TO CONFIRM], [TEAM TO COMPLETE] or 
 | same | Section 1, after the table | Any other AI tools the team used, for slides or proofreading for example | Each member. Done 2026-12-06 |
 | same | Section 2, "Human review" | What each member personally reviewed, replacing the example sentence | Each member, one sentence each. Done 2026-12-06 |
 | same | Section 6, Reflection ([TEAM TO COMPLETE]) | A short paragraph for each of the four questions | The team. Done 2026-12-06: one paragraph from each member (Josue: question 2; Robert: question 4; Angelique's names no question) |
-| `docs/PRESENTATION_SCRIPT.md` | Slide 13 notes | What the team personally reviewed, once Section 2 above is settled | Josue. Section 2 is settled; his sentence is still to come |
+| `docs/PRESENTATION_SCRIPT.md` | Slide 13 notes | What the team personally reviewed, once Section 2 above is settled | Josue. Done 2026-12-06: recorded word for word |
 | `docs/TEAM_CONTRIBUTIONS.md` | Robert's row | Confirm or correct the text from GitHub | Robert. Confirmed 2026-12-06 |
 | same | Angelique's row | Answer its [TO CONFIRM]: when the assessment was done, and whether any tool helped (step 1) | Angelique. Done 2026-12-06 (issue #13) |
 | same | "AI contributions" table, "Reviewed by" | Who reviewed the work of ChatGPT and of Claude Code | The team. Done 2026-12-06 |
-| `docs/REQUIREMENTS_TRACEABILITY.md` | Row 6 | Change PARTIAL to done once every item above is resolved | Robert, last |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Row 6 | Change PARTIAL to done once every item above is resolved | Robert, last. Done 2026-12-06: every item above is resolved |
 | `docs/TEAM_CONTRIBUTIONS.md` | "Checklist before submission" | Tick each item only when it is done | Robert, last. Items done so far ticked on 2026-12-06 |
 
 The two lines that explained the marker, at the top of the AI-use document and in the team
@@ -218,7 +218,7 @@ git grep -n -E "TEAM TO|TO CONFIRM|(Robert|Angelique|Josue) to confirm" -- docs 
 
 Two more open items have no marker:
 * the speaking assignments in `docs/PRESENTATION_SCRIPT.md` must match who will present (an item on
-  the checklist);
+  the checklist). They're provisional until Josue and Angelique agree;
 * the presentation recording: nothing in the repository shows one yet.
 
 ## 6. Robert: update the status statements
