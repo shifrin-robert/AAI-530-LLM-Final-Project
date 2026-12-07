@@ -11,7 +11,7 @@ describes the repository on 2026-12-05, after PRs #4 and #6 were merged.
 | Worksheet: the case-by-case record of the first pass | Blank |
 | Independent review by a second team member | Not started |
 | Reference answers checked by a person | 50 of 50 (2026-12-05, reconciled 2026-12-06). All are supported by the documents; none meets every criterion of step 4 |
-| Fields left for the team to confirm or complete | None in step 5: the last, Josue's slide 13 sentence, was answered on 2026-12-06, and row 6 of the traceability table is complete. Two checklist items stay open: the independent review of Section 8, and the speaking assignments, which are provisional |
+| Fields left for the team to confirm or complete | None in step 5: the last, Josue's slide 13 sentence, was answered on 2026-12-06, and row 6 of the traceability table is complete. One checklist item stays open: the independent review of Section 8. The speaking format was agreed on 2026-12-07; Josue and Angelique still confirm the details marked in `docs/PRESENTATION_SCRIPT.md` |
 
 ## Who does what
 
@@ -217,8 +217,8 @@ git grep -n -E "TEAM TO|TO CONFIRM|(Robert|Angelique|Josue) to confirm" -- docs 
 ```
 
 Two more open items have no marker:
-* the speaking assignments in `docs/PRESENTATION_SCRIPT.md` must match who will present (an item on
-  the checklist). They're provisional until Josue and Angelique agree;
+* the details of the speaking assignments in `docs/PRESENTATION_SCRIPT.md`: the team agreed on three
+  consecutive speakers on 2026-12-07, and Josue and Angelique still confirm the details marked there;
 * the presentation recording: nothing in the repository shows one yet.
 
 ## 6. Robert: update the status statements
