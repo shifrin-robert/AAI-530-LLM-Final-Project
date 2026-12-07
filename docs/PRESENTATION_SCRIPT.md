@@ -3,10 +3,11 @@
 No recording exists yet; the team records it. Timing target: **introduction 4:55** (limit 5:00),
 **live demonstration 7:00** (minimum 5:00), **results and conclusion 2:00**, total about 14 minutes.
 The introduction covers the limitations, as the assignment asks.
-Speaking assignments are not decided yet. The speakers below are a proposal that gives each member
-a similar share: about 4:45 for Angelique, 4:25 for Josue and 4:35 for Robert, plus the shared
-title. The team decides before recording. Angelique Membrido is the team member the brief calls
-Marie.
+The speaking assignments below are **provisional**. Robert approved them as a proposal on
+2026-12-06; Josue and Angelique haven't agreed to them yet. They give each member a similar share:
+about 4:45 for Angelique, 4:25 for Josue and 4:35 for Robert, plus the title slide, where everyone
+introduces themselves. Once Josue and Angelique agree, remove "provisional" here, on the slides and
+in `docs/TEAM_CONTRIBUTIONS.md`. Angelique Membrido is the team member the brief calls Marie.
 
 The live evaluation was run on 2026-11-14, so the results slide uses its measured numbers from
 `docs/EVALUATION_REPORT.md`. Never present estimates as results.
@@ -17,9 +18,9 @@ before recording, present its results as confirmed.
 
 ## Running order
 
-| # | Segment | Speaker (proposed) | Time |
+| # | Segment | Speaker (provisional) | Time |
 |---|---|---|---|
-| 1 | Title | Each member says their name | 0:10 |
+| 1 | Title | Everyone introduces themselves | 0:10 |
 | 2 | The problem | Robert | 0:35 |
 | 3 | Users and what DocIntel does | Robert | 0:25 |
 | 4 | Architecture | Robert | 0:35 |
@@ -38,8 +39,8 @@ before recording, present its results as confirmed.
 
 ### Slide 1: DocIntel AI (0:10)
 **On slide:** DocIntel AI. Grounded answers from your PDFs. AAI-530 Final Project. Robert, Josue, Angelique.
-**Notes:** "We built DocIntel AI, an assistant that answers questions about your documents and shows
-you exactly where every answer comes from."
+**Notes:** Each member introduces themselves. Then: "We built DocIntel AI, an assistant that answers
+questions about your documents and shows you exactly where every answer comes from."
 
 ### Slide 2: The problem (0:35)
 **On slide:** Long documents, scattered facts. Chatbots answer fluently but: no sources; invented
@@ -93,10 +94,10 @@ question. So v3 shows better compliance with our scoring criterion, not necessar
 matched against the passage text, and the evidence panel highlights them."
 
 ### Slide 8: Evaluation design (0:30)
-**On slide:** 40 labelled cases in 11 categories over synthetic PDFs; 12 paraphrase retrieval
-questions; metrics: accuracy, abstention, conflicts, injection resistance, citation validity, quote
-match, cost; 368 automated tests. Reference check: all 50 expected answers supported; none meets
-the full review standard.
+**On slide:** 40 labelled cases in 11 categories over synthetic PDFs; 10 generalization cases on new
+documents; 12 paraphrase retrieval questions; metrics: accuracy, abstention, conflicts, injection
+resistance, citation validity, quote match, cost; 368 automated tests. Reference check: all 50
+expected answers supported; none meets the full review standard.
 **Notes (Angelique):** "Every reference answer is checked automatically against the actual PDF page, so
 our labels can be verified. Robert also checked all 50 against the source PDFs: every expected
 answer is supported, but no case meets our review guide's full standard, mainly because the scorer
@@ -116,10 +117,11 @@ synthetic datasets (v3's gain rests on three similar cases); synonyms; no OCR; h
 prototype security.
 
 ### Slide 11: Live demonstration (7:00)
-Follow `docs/DEMO_WALKTHROUGH.md`. Proposed narration: Robert from 0:00 to 2:30 (the app, the sample
-documents, the scanned PDF, the first question and its page); Josue from 2:30 to 4:40 (information
-that isn't there, the planted instructions, the go-live dates); Angelique from 4:40 to 7:00
-(Summarize, Extract, Compare and the Evaluation tab). One person can operate the app throughout.
+Follow `docs/DEMO_WALKTHROUGH.md`. Provisional narration, by the numbered steps on the slide: Robert
+from 0:00 to 2:30 (steps 1 to 3: the app, the sample documents, the scanned PDF, the first question
+and its page); Josue from 2:30 to 4:40 (steps 4 to 6: information that isn't there, the planted
+instructions, the go-live dates); Angelique from 4:40 to 7:00 (steps 7 to 10: Summarize, Extract,
+Compare and the Evaluation tab). One person can operate the app throughout.
 
 ### Slide 12: Results (1:00)
 **On slide (measured, automatic scoring):**
@@ -164,14 +166,19 @@ it still needs confirming."
 ### Slide 13: AI-assisted development (0:30)
 **On slide:** AIAS Level 4. ChatGPT: planning and review. Claude Code: implementation, tests,
 documentation. Verification: tests, contract tests, benchmarks, visual review, our own review.
-**Notes (Josue):** mention one concrete bug the tests caught (hyphenation corrupting
-"cross-sectional", or the SDK dependency change) and what the team personally reviewed
-**[TEAM TO CONFIRM]**.
+**Notes (Josue)**, in his own words from his
+[comment on issue #13](https://github.com/shifrin-robert/AAI-530-LLM-Final-Project/issues/13#issuecomment-7467602310) (2026-12-06):
+
+> Our tests caught real bugs in the AI-written code: for example, a text clean-up step turned
+> "cross-sectional" into "crosssectional", so quotes stopped matching. Each of us also reviewed part
+> of the work ourselves: Robert checked the 50 reference answers against the PDFs, Angelique assessed
+> the evaluation results, and I reviewed the prompts, ran the live prompt comparisons and, with
+> Claude Code's help, reviewed the pull requests.
 
 ### Slide 14: Future work and close (0:30)
-**On slide:** Human review; team-written cases over real documents; other models; embedding
-retrieval; OCR;
-semantic citation checking; bigger independent test set.
+**On slide:** An independent second review of the answers; a versioned scoring revision;
+team-written cases over real documents; benchmarks of other models; embedding retrieval and OCR;
+semantic citation checking.
 **Notes:** "DocIntel turns citations into evidence you can check. Thank you."
 
 ## Recording tips
